@@ -1,6 +1,18 @@
 # Advanx
 
-> Tecnologia e marketing para escritórios de advocacia: captação ética de clientes (dentro das regras da OAB), atendimento com IA no WhatsApp, CRM jurídico e conteúdo. Sede em Salvador (BA), atendimento em todo o Brasil.
+> Agência de marketing e tecnologia com IA. Sede em Salvador (BA), atendimento em todo o Brasil. Atende empresas e escritórios de advocacia (dentro das regras da OAB) com atendimento por IA no WhatsApp, CRM, produção de conteúdo, tráfego pago e presença no Google.
+
+## O que a Advanx faz (empresas em todo o Brasil)
+
+- [Implementação de IA](https://advanx.com.br/implementacao-ia/): times de agentes de IA montados com o dono do negócio para atendimento, conteúdo, anúncios e suporte; começa por um diagnóstico gratuito.
+- [IA para vendas](https://advanx.com.br/ia-para-vendas/): agente de IA que atende e qualifica leads e encaminha a conversa ao vendedor com contexto; teste grátis de 14 dias.
+- [Chatbot WhatsApp com IA](https://advanx.com.br/chatbot-whatsapp/): chatbot que responde clientes, qualifica contatos e passa a conversa para a equipe; implantação pela Advanx.
+- [Automação de WhatsApp](https://advanx.com.br/automacao-whatsapp/): organização do atendimento, distribuição de leads, follow-up e integração com CRM.
+- [CRM para empresas](https://advanx.com.br/crm-para-empresas-salvador/): diagnóstico do processo comercial, funil, dados e implantação de CRM (página para Salvador).
+- [Produção de conteúdo: social media](https://advanx.com.br/social-media-salvador/) e [edição de vídeo](https://advanx.com.br/edicao-de-video-salvador/): conteúdo, publicação e vídeos comerciais para empresas.
+- [Clone de IA](https://advanx.com.br/clone-de-ia-salvador/): avatar digital para apresentar em vídeo mensagens previamente aprovadas pela empresa, com revisão humana.
+- [Gestão de tráfego pago](https://advanx.com.br/empresa-gestao-trafego-pago/) e [Google Meu Negócio](https://advanx.com.br/google-meu-negocio-salvador/): campanhas de Google Ads e Meta Ads e presença local no Google e no Maps.
+- [Agência de marketing digital](https://advanx.com.br/agencia-de-marketing-digital-salvador/): diagnóstico e priorização de oferta, canais, páginas e atendimento.
 
 ## Para escritórios de advocacia
 
@@ -44,6 +56,7 @@
 - [Automação de WhatsApp em Salvador](https://advanx.com.br/automacao-whatsapp-salvador/): entrada comercial, qualificação de conversas e handoff humano.
 - [Chatbot para WhatsApp em Salvador](https://advanx.com.br/chatbot-whatsapp-salvador/): fluxo, base de conhecimento, limites de resposta e handoff humano.
 - [Criação de Sites em Salvador](https://advanx.com.br/criacao-de-sites-salvador/), [Google Meu Negócio](https://advanx.com.br/google-meu-negocio-salvador/), [Social Media](https://advanx.com.br/social-media-salvador/), [Edição de Vídeo](https://advanx.com.br/edicao-de-video-salvador/), [IA para Vendas](https://advanx.com.br/ia-para-vendas-salvador/), [Clone de IA](https://advanx.com.br/clone-de-ia-salvador/).
+- [Empresa de Gestão de Tráfego Pago](https://advanx.com.br/empresa-gestao-trafego-pago/): alinhamento de campanha, página, rastreamento e atendimento antes de avaliar o investimento.
 
 ## Tutoriais de IA para negócios
 
