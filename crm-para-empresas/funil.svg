@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="100" viewBox="0 0 360 100">
+<rect x=".5" y=".5" width="359" height="99" rx="14" fill="#fafafa" stroke="#ccc"/>
+<g fill="none" stroke="#888" stroke-width="1.4" stroke-linejoin="round"><path d="M65 36h32l-4-4m4 4-4 4m59-4h32l-4-4m4 4-4 4m60-4h32l-4-4m4 4-4 4"/></g>
+<g fill="white" stroke="#aaa"><circle cx="42" cy="36" r="19"/><circle cx="129" cy="36" r="19"/><circle cx="217" cy="36" r="19"/><circle cx="306" cy="36" r="19"/></g>
+<g fill="none" stroke="#222" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="32" r="4"/><path d="M34 44q1-8 8-8t8 8m71-16h17v12h-9l-5 4v-4h-3Zm90-1h9l4 4v15h-13Zm9 0v5h4m-10 5h7m-7 4h5"/><path d="M300 27v18m0-17h12l-3 4 3 4h-12"/></g>
+<g text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#222"><text x="42" y="77">Lead</text><text x="129" y="77">Atendimento</text><text x="217" y="77">Proposta</text><text x="306" y="77">Fechamento</text></g></svg>

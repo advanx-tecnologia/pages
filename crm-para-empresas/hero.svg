@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280">
+<defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".8" fill="#bababa"/></pattern></defs>
+<rect x=".5" y=".5" width="439" height="279" rx="14" fill="#f4f4f4" stroke="#ccc"/>
+<rect x="14" y="14" width="412" height="252" fill="url(#grid)"/>
+<g transform="rotate(-5 220 140)" stroke="#aaa"><rect x="61" y="44" width="287" height="174" rx="8" fill="#ddd"/><rect x="71" y="52" width="287" height="174" rx="8" fill="#eee"/></g>
+<rect x="79" y="62" width="287" height="174" rx="8" fill="white" stroke="#777"/>
+<path d="M79 99h287" stroke="#ccc"/><rect x="98" y="77" width="65" height="6" rx="3" fill="#333"/>
+<circle cx="340" cy="80" r="4" fill="none" stroke="#777"/>
+<circle cx="130" cy="147" r="30" fill="#202020"/>
+<g fill="none" stroke="#fff" stroke-width="2"><circle cx="130" cy="141" r="7"/><path d="M116 161q1-13 14-13t14 13"/></g>
+<path d="M180 135h118m-118 16h82" fill="none" stroke="#777" stroke-width="5" stroke-linecap="round"/>
+<path d="M106 203h232" stroke="#aaa" stroke-width="2"/><g stroke="#222" stroke-width="2"><circle cx="106" cy="203" r="5" fill="#222"/><circle cx="183" cy="203" r="8" fill="white"/><circle cx="183" cy="203" r="3" fill="#222"/><circle cx="260" cy="203" r="5" fill="white"/><circle cx="338" cy="203" r="5" fill="white"/></g></svg>
