@@ -10,7 +10,7 @@
   var ACCESS_STORAGE_KEY = 'advanx_blog_article_session_access_v2';
   var PENDING_STORAGE_KEY = 'advanx_blog_pending_leads_v1';
   // Textos aprovados (form-textos.md, Sarabi, 20/11). Entrega sem área do negócio (Rafael, 27/11).
-  var WHATSAPP_OFICIAL = '5571981897865'; // API oficial (pedido do Rafael, 20/11)
+  var WHATSAPP_URL = 'https://wa.advanx.com.br/r'; // link único: o número da API oficial fica só no /r (Rafael, 02/12)
   var OPT_IN_TEXTO ='Quer receber um diagnóstico de onde aplicar IA no seu negócio, com garantia?';
   var gateActive = false;
   var previousFocus = null;
@@ -96,7 +96,7 @@
   // Depois do formulário (fora da página de entrega): WhatsApp da API oficial, com as respostas na mensagem.
   // O botão flutuante sem formulário (leadName vazio) usa o mesmo número.
   function commercialUrl(leadName, answer) {
-    var url = new URL('https://wa.me/' + WHATSAPP_OFICIAL);
+    var url = new URL(WHATSAPP_URL);
     var lines = ['Olá! ' + (leadName ? 'Sou ' + leadName + '. ' : '') + 'Vim pelo artigo "' + currentArticle().title + '" do blog da Advanx.'];
     if (answer) lines.push('Especialidade: ' + answer);
     lines.push('Quero conhecer as soluções.');
