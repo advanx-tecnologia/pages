@@ -13,6 +13,9 @@
   var WHATSAPP_URL = 'https://wa.advanx.com.br/r'; // link único: o número da API oficial fica só no /r (Rafael, 02/12)
   var OPT_IN_TEXTO ='Quer receber um diagnóstico de onde aplicar IA no seu negócio, com garantia?';
   var gateActive = false;
+  // Página em outro idioma define window.ADVANX_FORM_I18N = { "texto em pt": "tradução" }; sem ela, tudo fica em pt.
+  var I18N = window.ADVANX_FORM_I18N || {};
+  function t(pt) { return I18N[pt] || pt; }
   var previousFocus = null;
   var previousOverflow = '';
   var inertElements = [];
@@ -41,8 +44,8 @@
   function configureForm() {
     var overlay = document.getElementById('auf-overlay');
     var entrega = gateActive && !!entregaMaterial();
-    overlay.querySelector('h2').textContent = entrega ? 'Falta um passo para ver o tutorial' : gateActive ? 'Conteúdo gratuito' : 'Fale com um Especialista Advanx';
-    overlay.querySelector('.auf-sub').textContent = entrega ? 'Com o seu contato, o passo a passo abre aqui mesmo, nesta página.' : gateActive ? 'Preencha para continuar pelo WhatsApp.' : 'Preencha para conversar com nossa equipe.';
+    overlay.querySelector('h2').textContent = entrega ? 'Falta um passo para ver o tutorial' : gateActive ? 'Conteúdo gratuito' : t('Fale com um Especialista Advanx');
+    overlay.querySelector('.auf-sub').textContent = entrega ? 'Com o seu contato, o passo a passo abre aqui mesmo, nesta página.' : gateActive ? 'Preencha para continuar pelo WhatsApp.' : t('Preencha para conversar com nossa equipe.');
     overlay.querySelector('.auf-note').textContent = entrega ? '' : gateActive ? 'Após preencher, você será direcionado ao WhatsApp. Sem spam. Sem custos.' : '';
     // Opt-in só na entrega: desmarcado por padrão, não obrigatório (LGPD: consentimento livre).
     overlay.querySelector('.auf-optin').hidden = !entrega;
@@ -57,10 +60,12 @@
   }
 
   function submitLabel() {
-    return gateActive ? (entregaMaterial() ? 'Quero ver o tutorial' : 'Continuar no WhatsApp') : 'Quero conhecer as soluções →';
+    return gateActive ? (entregaMaterial() ? 'Quero ver o tutorial' : 'Continuar no WhatsApp') : t('Quero conhecer as soluções →');
   }
 
   function installArticleGate() {
+    // <meta name="advanx:sem-gate">: página com liberação própria (guia do Codex), sem pop-up ao abrir.
+    if (document.querySelector('meta[name="advanx:sem-gate"]')) return;
     if (!isArticle() || !isTouchReader() || /bot|crawler|spider|lighthouse/i.test(navigator.userAgent) || hasArticleAccess()) return;
     gateActive = true;
     configureForm();
@@ -110,7 +115,7 @@
     button.id = 'auf-whatsapp';
     button.href = commercialUrl();
     button.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.52 3.48A11.89 11.89 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.94 11.94 0 0 0 5.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.18-3.48-8.41ZM12.05 21.82h-.01a9.91 9.91 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.89 9.89 0 0 1-1.51-5.27c0-5.48 4.46-9.94 9.94-9.94a9.88 9.88 0 0 1 7.03 2.91 9.88 9.88 0 0 1 2.9 7.04c0 5.48-4.46 9.94-9.99 9.94Zm5.45-7.44c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.71.22 1.35.19 1.86.11.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>';
-    button.setAttribute('aria-label', 'Conversar no WhatsApp comercial sobre este artigo');
+    button.setAttribute('aria-label', t('Conversar no WhatsApp comercial sobre este artigo'));
     button.setAttribute('data-commercial-direct', 'true');
     document.body.appendChild(button);
   }
@@ -127,10 +132,43 @@
     return saved;
   }
 
+  // País do WhatsApp (02/12): bandeira + DDI; padrão pelo idioma da página. Brasil segue a regra do celular com DDD e 9.
+  // Fora do Brasil o número vai como +DDI nos dois destinos. "Outro": número completo com DDI (E.164).
+  var PAISES = [
+    { id: 'BR', flag: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.5 27.5 10 15 17.5 2.5 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/></svg>', ddi: '55', nome: 'Brasil' },
+    { id: 'US', flag: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M0 0h30v1.54H0zM0 3.08h30v1.54H0zM0 6.15h30v1.54H0zM0 9.23h30v1.54H0zM0 12.31h30v1.54H0zM0 15.38h30v1.54H0zM0 18.46h30V20H0z" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg>', ddi: '1', nome: 'Estados Unidos', re: /^[2-9]\d{2}[2-9]\d{6}$/, grupos: [3, 3, 4], ex: '415 555 0123' },
+    { id: 'ES', flag: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg>', ddi: '34', nome: 'Espanha', re: /^[67]\d{8}$/, grupos: [3, 2, 2, 2], ex: '612 34 56 78' },
+    { id: 'PT', flag: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="20" fill="#f00"/><rect width="12" height="20" fill="#060"/><circle cx="12" cy="10" r="3.6" fill="#ff0"/></svg>', ddi: '351', nome: 'Portugal', re: /^9\d{8}$/, grupos: [3, 3, 3], ex: '912 345 678' },
+    { id: 'XX', flag: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><g fill="none" stroke="#555" stroke-width="1.4"><circle cx="15" cy="10" r="8"/><ellipse cx="15" cy="10" rx="3.5" ry="8"/><path d="M7 10h16"/></g></svg>', ddi: '', nome: 'Outro país', re: /^[1-9]\d{7,14}$/, grupos: [15], ex: '+44 7400 123456' }
+  ];
+  function paisPadrao() {
+    var l = (document.documentElement.lang || '').toLowerCase();
+    return l.indexOf('en') === 0 ? 'US' : l.indexOf('es') === 0 ? 'ES' : 'BR';
+  }
+  function paisAtual() {
+    var s = document.getElementById('auf-cc');
+    return PAISES.filter(function (p) { return p.id === (s && s.value); })[0] || PAISES[0];
+  }
+  function mascara(p, d) {
+    var out = [], i = 0;
+    p.grupos.forEach(function (n) { if (i < d.length) { out.push(d.slice(i, i + n)); i += n; } });
+    return (p.id === 'XX' && d ? '+' : '') + out.join(' ');
+  }
+  function erroTelefone(p) {
+    return p.id === 'BR' ? t('Confira o celular com DDD. Ex.: (11) 91234-5678') : t('Confira o número de WhatsApp. Ex.:') + ' ' + p.ex;
+  }
+  // Número como os destinos guardam: Brasil { crm: '55DDD9…', sb: 'DDD9…' }; fora { crm e sb: '+DDI…' }. null = inválido.
+  function telefoneFinal(p, valor) {
+    if (p.id === 'BR') { var b = normalizePhone(valor); return isMobile(b) ? { crm: '55' + b, sb: b } : null; }
+    var d = String(valor || '').replace(/\D/g, '');
+    if (!p.re.test(d) || /^(\d)\1+$/.test(d) || (p.id === 'XX' && d.indexOf('55') === 0)) return null; // +55: usar a bandeira do Brasil
+    return { crm: '+' + p.ddi + d, sb: '+' + p.ddi + d };
+  }
+
   function field(label, id, type, required, placeholder) {
     return '<div class="auf-field">' +
       '<input id="' + id + '" type="' + type + '" ' + (required ? 'required ' : '') +
-      'placeholder="' + placeholder + '" aria-label="' + label + (required ? ' obrigatório' : '') + '" autocomplete="' + (type === 'email' ? 'email' : type === 'tel' ? 'tel' : 'name') + '"></div>';
+      'placeholder="' + t(placeholder) + '" aria-label="' + t(label) + (required ? t(' obrigatório') : '') + '" autocomplete="' + (type === 'email' ? 'email' : type === 'tel' ? 'tel' : 'name') + '"></div>';
   }
 
   function installStyles() {
@@ -142,7 +180,7 @@
       '.auf-close{position:absolute;right:8px;top:8px;min-width:44px;min-height:44px;border:0;background:none;font-size:23px;color:var(--muted);cursor:pointer}.auf-box h2{font-family:var(--font-display);font-size:1.3rem;margin:0 32px 7px 0;color:var(--text)}.auf-sub{margin:0 0 20px;color:var(--text-soft);font-size:1rem;line-height:1.55}' +
       '.auf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.auf-field:first-child{grid-column:1/-1}' +
       '.auf-field input,.auf-field select{width:100%;padding:11px 13px;border:1.5px solid var(--input-border);border-radius:var(--radius-md);font:inherit;font-size:16px;color:var(--text);background:var(--input-bg);box-sizing:border-box}.auf-field input:focus,.auf-field select:focus{border-color:var(--focus)}' +
-      '#auf-overlay [hidden]{display:none!important}.auf-specialty,.auf-other,.auf-optin{grid-column:1/-1}.auf-optin{display:flex;gap:10px;align-items:flex-start;min-height:44px;color:var(--text-soft);font-size:.9rem;line-height:1.4;cursor:pointer}.auf-optin input{width:20px;height:20px;margin:1px 0 0;flex:none}.article-gate .auf-note{color:var(--focus)}.auf-field [aria-invalid="true"]{border-color:var(--danger)}' +
+      '#auf-overlay [hidden]{display:none!important}.auf-specialty,.auf-other,.auf-optin{grid-column:1/-1}.auf-optin{display:flex;gap:10px;align-items:flex-start;min-height:44px;color:var(--text-soft);font-size:.9rem;line-height:1.4;cursor:pointer}.auf-optin input{width:20px;height:20px;margin:1px 0 0;flex:none}.article-gate .auf-note{color:var(--focus)}.auf-field [aria-invalid="true"]{border-color:var(--danger)}.auf-grid .auf-tel,.auf-grid .auf-field:nth-child(2){grid-column:1/-1}.auf-tel{display:flex;gap:8px}.auf-field.auf-tel select{width:auto;min-width:104px;flex:none;padding-left:46px;padding-right:6px}#auf-overlay .auf-field.auf-tel select{padding-left:46px;padding-right:8px;background-image:var(--auf-flag)!important;background-repeat:no-repeat!important;background-position:12px center!important;background-size:26px 18px!important}.auf-tel input{min-width:0;flex:1}' +
       '.auf-submit{width:100%;margin-top:14px;padding:14px;border:0;border-radius:var(--radius-md);background:var(--button-primary-bg);color:var(--button-primary-fg);font-weight:700;font-size:1rem;cursor:pointer}.auf-submit[disabled]{opacity:.65;cursor:wait}' +
       '.auf-note{text-align:left;color:var(--muted);font-size:.8rem;margin:0 0 20px;line-height:1.5}.auf-note:empty{display:none}.article-gate .auf-sub{margin-bottom:8px}.article-gate .auf-grid{grid-template-columns:1fr}.auf-error{display:none;margin-top:12px;padding:10px 12px;border:1px solid var(--danger);border-radius:var(--radius-sm);background:var(--surface-raised);color:var(--danger);font-size:.875rem}' +
       '.auf-inline{display:flex;justify-content:center;align-items:center;min-height:54px}.auf-open{border:0;border-radius:var(--radius-md);background:var(--button-primary-bg);color:var(--button-primary-fg);padding:13px 20px;font:600 16px var(--font-body);cursor:pointer}' +
@@ -160,12 +198,16 @@
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-labelledby', 'auf-title');
     overlay.setAttribute('aria-describedby', 'auf-subtitle');
-    overlay.innerHTML = '<div class="auf-box"><button class="auf-close" type="button" aria-label="Fechar">×</button>' +
+    overlay.innerHTML = '<div class="auf-box"><button class="auf-close" type="button" aria-label="' + t('Fechar') + '">×</button>' +
       '<h2 id="auf-title">Fale com um Especialista Advanx</h2><p id="auf-subtitle" class="auf-sub">Preencha para conversar com nossa equipe.</p><p class="auf-note"></p>' +
       '<form id="auf-form"><div class="auf-grid">' +
       field('Nome completo', 'auf-name', 'text', true, 'Seu nome') +
       field('E-mail', 'auf-email', 'email', true, 'seu@email.com') +
-      field('WhatsApp', 'auf-phone', 'tel', true, '(71) 99999-9999') +
+      field('WhatsApp', 'auf-phone', 'tel', true, '(71) 99999-9999').replace('<div class="auf-field">', '<div class="auf-field auf-tel">' +
+        '<select id="auf-cc" aria-label="' + t('País do WhatsApp') + '" title="' + t('País do WhatsApp') + '">' + PAISES.map(function (p) {
+          return '<option value="' + p.id + '" aria-label="' + t(p.nome) + (p.ddi ? ' +' + p.ddi : '') + '"' + (p.id === paisPadrao() ? ' selected' : '') + '>' +
+            (p.ddi ? '+' + p.ddi : t('Outro')) + '</option>';
+        }).join('') + '</select>') +
       '<label class="auf-optin" hidden><input id="auf-optin" type="checkbox"> <span>' + OPT_IN_TEXTO + '</span></label>' +
       '<div class="auf-field auf-specialty" hidden><select id="auf-specialty" aria-label="Especialidade obrigatória"><option value="">Selecione sua especialidade</option><option>Cível</option><option>Trabalhista</option><option>Previdenciário</option><option>Família e Sucessões</option><option>Empresarial</option><option>Penal</option><option>Tributário</option><option>Consumidor</option><option>Outro</option></select></div>' +
       '<div class="auf-field auf-other" hidden><input id="auf-other" type="text" maxlength="120" placeholder="Informe sua especialidade" aria-label="Qual especialidade? Obrigatório"></div>' +
@@ -176,11 +218,18 @@
     overlay.addEventListener('click', function (event) { if (event.target === overlay) closeForm(); });
     overlay.querySelector('#auf-phone').addEventListener('input', function (event) {
       var digits = this.value.replace(/\D/g, '');
+      var pais = paisAtual();
+      if (pais.id !== 'BR') {
+        var nacional = digits.slice(0, pais.grupos.reduce(function (a, n) { return a + n; }, 0));
+        this.value = mascara(pais, nacional);
+        this.setCustomValidity(nacional && !telefoneFinal(pais, nacional) ? erroTelefone(pais) : '');
+        return;
+      }
       // Digitando "+55..." tecla por tecla: fica sem máscara até ter DDI + DDD + 9 dígitos (13).
       if (/^\s*\+/.test(this.value) && digits.length < 13) {
         this.value = '+' + digits;
         this.dataset.prev = '';
-        this.setCustomValidity(isMobile(normalizePhone(digits)) ? '' : 'Confira o celular com DDD. Ex.: (11) 91234-5678');
+        this.setCustomValidity(isMobile(normalizePhone(digits)) ? '' : t('Confira o celular com DDD. Ex.: (11) 91234-5678'));
         return;
       }
       // Autopreenchimento e sugestão do teclado ("+55 71 91234-5678", "071...") chegam por input: normaliza aqui.
@@ -198,15 +247,36 @@
       else if (v) v = '(' + v;
       this.value = v;
       // Só celular: DDD + 9 + 8 dígitos.
-      this.setCustomValidity(v && !isMobile(this.value.replace(/\D/g, '')) ? 'Confira o celular com DDD. Ex.: (11) 91234-5678' : '');
+      this.setCustomValidity(v && !isMobile(this.value.replace(/\D/g, '')) ? t('Confira o celular com DDD. Ex.: (11) 91234-5678') : '');
     });
     // Colar "+55 71 99999-9999" ou "071 99999-9999": troca o campo inteiro pelo número colado.
     overlay.querySelector('#auf-phone').addEventListener('paste', function (event) {
       var text = (event.clipboardData || window.clipboardData).getData('text') || '';
       event.preventDefault();
-      this.value = normalizePhone(text);
+      // "+DDI ..." colado: escolhe a bandeira pelo DDI (sem DDI conhecido: "Outro").
+      var d = text.replace(/\D/g, ''), cc = document.getElementById('auf-cc');
+      if (/^\s*\+/.test(text)) {
+        var achado = PAISES.filter(function (p) { return p.ddi && d.indexOf(p.ddi) === 0; })[0];
+        cc.value = achado ? achado.id : 'XX';
+        trocouPais();
+        if (achado && achado.id !== 'BR') d = d.slice(achado.ddi.length);
+      }
+      this.value = paisAtual().id === 'BR' ? normalizePhone(text) : d;
       this.dispatchEvent(new Event('input', { bubbles: true }));
     });
+    function trocouPais() {
+      var p = paisAtual(), tel = overlay.querySelector('#auf-phone');
+      overlay.querySelector('#auf-cc').style.setProperty('--auf-flag', 'url("data:image/svg+xml,' + encodeURIComponent(p.flag) + '")');
+      tel.placeholder = p.id === 'BR' ? t('(71) 99999-9999') : p.ex;
+      tel.setAttribute('autocomplete', p.id === 'XX' ? 'tel' : 'tel-national');
+    }
+    overlay.querySelector('#auf-cc').addEventListener('change', function () {
+      trocouPais();
+      var tel = overlay.querySelector('#auf-phone');
+      tel.dataset.prev = '';
+      tel.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    trocouPais();
     // Folga para "+55 (71) 91234-5678" chegar inteiro; o handler de input limita a 11 dígitos.
     overlay.querySelector('#auf-phone').setAttribute('maxlength', '24');
     overlay.querySelector('#auf-phone').setAttribute('inputmode', 'numeric');
@@ -253,10 +323,11 @@
 
   function replaceOtherForms() {
     document.querySelectorAll('form').forEach(function (form) {
-      if (form.id === 'auf-form') return;
+      // data-auf-manter: formulário próprio da página (ex.: e-mail que libera o guia do Codex) não vira botão.
+      if (form.id === 'auf-form' || form.hasAttribute('data-auf-manter')) return;
       var holder = document.createElement('div');
       holder.className = 'auf-inline';
-      holder.innerHTML = '<button type="button" class="auf-open">Falar com um Especialista Advanx</button>';
+      holder.innerHTML = '<button type="button" class="auf-open">' + t('Falar com um Especialista Advanx') + '</button>';
       holder.querySelector('button').addEventListener('click', openForm);
       form.replaceWith(holder);
     });
@@ -280,7 +351,7 @@
   // Campos que vão ao CRM (Deskcomm). A entrada "Blog" guarda chaves extras em custom_fields e utm_* em
   // source_metadata, mesmo com field_map e form_fields vazios (teste de 20/11).
   function crmFields(lead, article, utm, extra) {
-    var f = { nome: lead.nome, telefone: "55" + lead.telefone, email: lead.email, submission_id: lead.submission_id,
+    var f = { nome: lead.nome, telefone: lead.telefone, email: lead.email, submission_id: lead.submission_id,
       artigo_slug: article.slug, artigo_url: article.url, artigo_titulo: article.title };
     UTM_KEYS.forEach(function (key) { if (utm[key]) f[key] = utm[key]; });
     if (extra.especialidade) f.especialidade = extra.especialidade;
@@ -358,7 +429,9 @@
   async function submitLead(event) {
     event.preventDefault();
     var name = cleanText(document.getElementById('auf-name').value, 120);
-    var phone = normalizePhone(document.getElementById('auf-phone').value);
+    var pais = paisAtual();
+    var phoneRaw = document.getElementById('auf-phone').value.replace(/\D/g, '');
+    var tel = telefoneFinal(pais, document.getElementById('auf-phone').value);
     var email = cleanText(document.getElementById('auf-email').value, 180).toLowerCase();
     var error = document.getElementById('auf-error');
     var button = document.getElementById('auf-submit');
@@ -367,17 +440,17 @@
     var pedeEspecialidade = gateActive && !entregavel;
     var specialty = pedeEspecialidade ? cleanText(document.getElementById('auf-specialty').value, 120) : '';
     if (specialty === 'Outro') specialty = cleanText(document.getElementById('auf-other').value, 120);
-    if (name.length < 2 || !isMobile(phone) || !EMAIL_RE.test(email) || (pedeEspecialidade && !specialty)) {
-      error.textContent = !isMobile(phone) && phone ? 'Confira o celular com DDD. Ex.: (11) 91234-5678'
+    if (name.length < 2 || !tel || !EMAIL_RE.test(email) || (pedeEspecialidade && !specialty)) {
+      error.textContent = !tel && phoneRaw ? erroTelefone(pais)
         : entregavel ? 'Confira nome, WhatsApp e e-mail.'
-        : gateActive ? 'Preencha nome, WhatsApp, e-mail e especialidade válidos.' : 'Preencha nome, WhatsApp e e-mail válidos.';
+        : gateActive ? 'Preencha nome, WhatsApp, e-mail e especialidade válidos.' : t('Preencha nome, WhatsApp e e-mail válidos.');
       error.style.display = 'block';
       return;
     }
     error.style.display = 'none';
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
-    button.textContent = 'Registrando...';
+    button.textContent = t('Registrando...');
 
     var article = currentArticle();
     var utm = attribution();
@@ -389,7 +462,7 @@
       var previousJobs = JSON.parse(localStorage.getItem(PENDING_STORAGE_KEY) || '[]');
       reusable = previousJobs.find(function (j) {
         var c = j.crm || {};
-        return c.nome === name && c.email === email && c.telefone === '55' + phone &&
+        return c.nome === name && c.email === email && c.telefone === tel.crm &&
           // Entrega ignora a área: um pendente antigo com área ainda é o mesmo lead (sem duplicar).
           c.artigo_url === article.url && (!pedeEspecialidade || (c.especialidade || '') === specialty) &&
           (c.entregavel || '') === entregavel && (!entregavel || c.opt_in_contato === (optIn ? 'sim' : 'nao'));
@@ -397,11 +470,11 @@
     } catch (_) {}
     var submissionId = reusable ? reusable.supabase.submission_id
       : (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(16).slice(2);
-    var crm = crmFields({ nome: name, telefone: phone, email: email, submission_id: submissionId }, article, utm, extra);
+    var crm = crmFields({ nome: name, telefone: tel.crm, email: email, submission_id: submissionId }, article, utm, extra);
     var job = {
       supabase: {
         nome: name,
-        telefone: phone,
+        telefone: tel.sb,
         email: email,
         kanban_stage: 'Novo Lead',
         pipeline_type: 'inbound',

@@ -4,6 +4,8 @@
   var body = document.querySelector('.art-body');
   var box = document.querySelector('.art-sidebar .sidebar-box');
   if (!body) return;
+  var rotuloPagina = box && box.querySelector('.sidebar-label');
+  var rotulo = (rotuloPagina && rotuloPagina.textContent.trim()) || 'Neste artigo';
 
   var css = document.createElement('style');
   css.textContent =
@@ -33,7 +35,7 @@
   function buildNav() {
     var nav = document.createElement('nav');
     nav.className = 'toc-nav';
-    nav.setAttribute('aria-label', 'Neste artigo');
+    nav.setAttribute('aria-label', rotulo);
     heads.forEach(function (h) {
       var a = document.createElement('a');
       a.className = 'toc-link';
@@ -45,12 +47,14 @@
   }
 
   if (box) {
-    box.innerHTML = '<span class="sidebar-label">Neste artigo</span>';
+    box.innerHTML = '<span class="sidebar-label"></span>';
+    box.firstChild.textContent = rotulo;
     box.appendChild(buildNav());
   }
   var mobile = document.createElement('details');
   mobile.className = 'toc-mobile';
-  mobile.innerHTML = '<summary>Neste artigo</summary>';
+  mobile.innerHTML = '<summary></summary>';
+  mobile.firstChild.textContent = rotulo;
   mobile.appendChild(buildNav());
   body.insertBefore(mobile, body.firstChild);
 
