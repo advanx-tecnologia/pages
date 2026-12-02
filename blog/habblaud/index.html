@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <script>try{if(localStorage.getItem('advanx_hb_liberado')!=='1')document.documentElement.classList.add('gc-trava');}catch(_){}</script>
 <!-- Google Tag Manager -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});(function(w,d,i){var loaded=false;function load(){if(loaded)return;loaded=true;var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(s);['pointerdown','touchstart','keydown','scroll'].forEach(function(e){w.removeEventListener(e,load)});}['pointerdown','touchstart','keydown','scroll'].forEach(function(e){w.addEventListener(e,load,{once:true,passive:true})});w.addEventListener('load',function(){w.setTimeout(load,6000)},{once:true});})(window,document,'GTM-KXPZNRHK');</script>
 <!-- End Google Tag Manager -->
@@ -16,7 +17,7 @@
   <meta property="og:url" content="https://advanx.com.br/blog/habblaud/" />
   <meta property="og:type" content="article" />
   <meta property="og:image" content="https://advanx.com.br/blog/assets/blog-images/habblaud.webp" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Habblaud: veja seus agentes de IA trabalhando em um escritório virtual","alternativeHeadline":"Como instalar e usar o escritório em pixel art para o Claude Code e o Codex","description":"Quem usa agentes de IA em vários projetos ao mesmo tempo logo perde a noção de quem está fazendo o quê. O Habblaud, um projeto de código aberto de Márcio Junior, transforma essas sessões em um escritório no estilo Habbo: cada projeto vira uma sala e cada agente vira um personagem que mostra, ao vivo, o que está fazendo.","inLanguage":"pt-BR","datePublished":"2026-12-02","dateModified":"2026-12-02","url":"https://advanx.com.br/blog/habblaud/","mainEntityOfPage":"https://advanx.com.br/blog/habblaud/","image":"https://advanx.com.br/blog/assets/blog-images/habblaud.webp","author":{"@type":"Organization","name":"Advanx Tecnologia","url":"https://advanx.com.br"},"publisher":{"@type":"Organization","name":"Advanx Tecnologia","url":"https://advanx.com.br"},"isAccessibleForFree":true,"about":{"@type":"SoftwareSourceCode","name":"Habblaud","codeRepository":"https://github.com/marmottajr/habblaud","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Márcio Junior"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Habblaud: veja seus agentes de IA trabalhando em um escritório virtual","alternativeHeadline":"Como instalar e usar o escritório em pixel art para o Claude Code e o Codex","description":"Quem usa agentes de IA em vários projetos ao mesmo tempo logo perde a noção de quem está fazendo o quê. O Habblaud, um projeto de código aberto de Márcio Junior, transforma essas sessões em um escritório no estilo Habbo: cada projeto vira uma sala e cada agente vira um personagem que mostra, ao vivo, o que está fazendo.","inLanguage":"pt-BR","datePublished":"2026-12-02","dateModified":"2026-12-02","url":"https://advanx.com.br/blog/habblaud/","mainEntityOfPage":"https://advanx.com.br/blog/habblaud/","image":"https://advanx.com.br/blog/assets/blog-images/habblaud.webp","author":{"@type":"Organization","name":"Advanx Tecnologia","url":"https://advanx.com.br"},"publisher":{"@type":"Organization","name":"Advanx Tecnologia","url":"https://advanx.com.br"},"isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".gc-resto"},"about":{"@type":"SoftwareSourceCode","name":"Habblaud","codeRepository":"https://github.com/marmottajr/habblaud","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Márcio Junior"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://advanx.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://advanx.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Habblaud: veja seus agentes de IA trabalhando em um escritório virtual","item":"https://advanx.com.br/blog/habblaud/"}]}</script>
   <style>
     :root{
@@ -160,6 +161,19 @@
 .hb-fig{margin:1.6rem 0 2rem}
 .hb-fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
 .hb-fig figcaption{font-size:.85rem;color:var(--ink-2);margin-top:.6rem;font-style:italic}
+.gc-trava .gc-resto{max-height:240px;overflow:hidden;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);user-select:none}
+.gc-gate{margin:0 0 2.5rem;padding:28px;border:1px solid var(--border);border-radius:16px;background:var(--accent-soft)}
+.gc-gate-titulo{font-family:inherit;font-size:1.35rem!important;font-weight:700;color:var(--ink)!important;margin:0 0 1rem!important;line-height:1.3!important}
+.gc-label{display:block;font-weight:600;color:var(--ink);margin-bottom:8px}
+.gc-linha{display:flex;gap:10px;flex-wrap:wrap}
+.gc-linha input{flex:1 1 240px;min-height:48px;padding:10px 14px;font:inherit;font-size:16px;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--ink)}
+.gc-linha input[aria-invalid="true"]{border-color:#b42318}
+.gc-linha button{min-height:48px;border:0;cursor:pointer;font:inherit;font-weight:600}
+.gc-erro{color:#b42318;font-size:.92rem;margin:.6rem 0 0!important;min-height:1.2em}
+.gc-erro:empty{display:none}
+.gc-priv{font-size:.82rem!important;color:var(--ink-2);margin:.8rem 0 0!important}
+.gc-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:640px){.gc-gate{padding:22px}.gc-linha button{width:100%}}
 </style>
 </head>
 <body>
@@ -246,6 +260,7 @@
 <li>Para quem precisa acompanhar o limite de uso das contas antes que ele acabe no meio do trabalho.</li>
 </ul>
 <p>Se a sua empresa ainda não usa Claude Code nem Codex, o Habblaud não terá o que mostrar: ele acompanha agentes, não cria agentes.</p>
+<div id="gc-resto" class="gc-resto">
 <h2 id="03-antes-de-instalar" tabindex="-1">03 / Antes de instalar</h2>
 <p>Você precisa de:</p>
 <ul>
@@ -341,7 +356,18 @@ rm -rf ~/.habblaud
 <h2 id="09-fonte" tabindex="-1">09 / Fonte</h2>
 <p>Instruções baseadas no <a href="https://github.com/marmottajr/habblaud/blob/main/README.pt-BR.md" target="_blank" rel="noopener">README em português do Habblaud</a>, versão 1.0.3, consultado em 02/12/2026. Projeto de Márcio Junior, licença MIT. Confira o repositório antes de instalar, porque comandos podem mudar.</p>
 <p><strong>Conclusão:</strong> quando vários agentes trabalham ao mesmo tempo, enxergar quem está parado esperando você já muda a rotina. O Habblaud faz isso de um jeito fácil de entender. Só trate o botão de aprovar com a mesma atenção que você daria ao terminal.</p>
-
+</div>
+<section id="gc-gate" class="gc-gate" hidden aria-labelledby="gc-gate-titulo">
+<p id="gc-gate-titulo" class="gc-gate-titulo" role="heading" aria-level="2">Para continuar lendo, coloque seu e-mail</p>
+<form id="gc-form" novalidate data-auf-manter>
+<label for="gc-email" class="gc-label">Seu e-mail</label>
+<div class="gc-linha"><input id="gc-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="180" placeholder="nome@empresa.com" aria-describedby="gc-erro">
+<button type="submit" class="btn-accent">Continuar lendo</button></div>
+<div class="gc-hp" aria-hidden="true"><label for="gc-site">Site</label><input id="gc-site" name="site_extra" type="text" tabindex="-1" autocomplete="off"></div>
+<p id="gc-erro" class="gc-erro" role="alert"></p>
+<p class="gc-priv">Ao continuar, você concorda com a <a href="/privacidade.html">Política de Privacidade</a>.</p>
+</form>
+</section>
 <aside class="cta-inline gc-cta fim"><p style="margin:0;color:var(--ink);flex:1 1 260px;">Quer ajuda para colocar agentes de IA para trabalhar no seu negócio?</p><a class="btn-accent" href="https://wa.advanx.com.br/r?text=Ol%C3%A1!%20Vim%20pelo%20guia%20do%20Habblaud%20no%20blog%20da%20Advanx." target="_blank" rel="noopener" data-gc-cta="fim">Fale com a gente &rarr;</a></aside>
 </article>
 
@@ -665,5 +691,33 @@ rm -rf ~/.habblaud
 <script src="/blog/assets/blog-config.js" defer></script>
   <script src="/blog/assets/unified-lead-form.js" defer></script>
 <script src="/blog/assets/post-ux.js" defer></script>
+<script>(function(){
+var d=document.documentElement,KL='advanx_hb_liberado',KP='advanx_gc_pendentes',RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,EP="https://form.advanx.com.br/api/blog-leads";
+var gate=document.getElementById('gc-gate'),resto=document.getElementById('gc-resto'),form=document.getElementById('gc-form'),inp=document.getElementById('gc-email'),erro=document.getElementById('gc-erro');
+function ls(f){try{return f();}catch(_){return null;}}
+// Grava em segundo plano; a leitura nunca espera o CRM. Fila por submission_id, a mesma do guia-codex (qualquer das páginas reenvia).
+// Sai da fila com o recibo do receptor ou recusa definitiva (403/409/413/422); 408, 429, 5xx e rede reenviam na próxima visita, mesmo id e mesmo pacote.
+function fila(f){return ls(function(){var m=JSON.parse(localStorage.getItem(KP)||'{}');if(!m||typeof m!=='object'||Array.isArray(m))m={};if(f){f(m);localStorage.setItem(KP,JSON.stringify(m));}return m;})||{};}
+function enviar(p){try{fetch(EP,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(p)}).then(function(r){if(r.ok||r.status===403||r.status===409||r.status===413||r.status===422)fila(function(m){delete m[p.crm.submission_id];});}).catch(function(){});}catch(_){}}
+function liberar(){d.classList.remove('gc-trava');resto.removeAttribute('inert');gate.hidden=true;}
+var pend=fila();Object.keys(pend).forEach(function(k){var p=pend[k];if(p&&p.crm&&p.supabase&&p.crm.submission_id===k)enviar(p);else fila(function(m){delete m[k];});});
+if(!d.classList.contains('gc-trava'))return;
+resto.setAttribute('inert','');gate.hidden=false;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||!d.classList.contains('gc-trava'))return;var alvo=document.getElementById(a.getAttribute('href').slice(1));if(alvo&&resto.contains(alvo)){e.preventDefault();gate.scrollIntoView({behavior:'smooth',block:'center'});inp.focus({preventScroll:true});}});
+inp.addEventListener('input',function(){if(erro.textContent&&RE.test(inp.value.trim())){erro.textContent='';inp.removeAttribute('aria-invalid');}});
+form.addEventListener('submit',function(e){e.preventDefault();
+var v=inp.value.trim();
+if(document.getElementById('gc-site').value){liberar();return;}
+if(!RE.test(v)){erro.textContent="Digite um e-mail válido. Ex.: nome@empresa.com";inp.setAttribute('aria-invalid','true');inp.focus();return;}
+var q=new URLSearchParams(location.search),id='gc-'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)+'0000000000000000').slice(0,24));
+var T="Habblaud: veja seus agentes de IA trabalhando em um escritório virtual",U="https://advanx.com.br/blog/habblaud/",S="habblaud",u={};
+['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){var x=(q.get(k)||'').slice(0,250);if(x)u[k]=x;});
+var crm={email:v,submission_id:id,origem_lead:'entrega-blog',entregavel:'habblaud',artigo_slug:S,artigo_url:U,artigo_titulo:T};Object.keys(u).forEach(function(k){crm[k]=u[k];});
+var p={crm:crm,supabase:{email:v,submission_id:id,origem:u.utm_source||'blog',campanha:u.utm_campaign||S,conjunto:u.utm_medium||'organico',anuncio:u.utm_content||T,posicionamento:u.utm_term||U,utm_medium:u.utm_medium||null,
+comentario:'Artigo de origem: '+T+' | URL: '+U+' | Idioma: pt-BR'+(u.fbclid?' | fbclid: '+u.fbclid:'')+(u.gclid?' | gclid: '+u.gclid:'')}};
+fila(function(m){m[id]=p;});ls(function(){localStorage.setItem(KL,'1');});
+liberar();var h=resto.querySelector('h2');if(h)h.focus();
+enviar(p);});
+})();</script>
 </body>
 </html>
