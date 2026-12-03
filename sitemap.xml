@@ -17,7 +17,7 @@
   <url><loc>https://advanx.com.br/agencia-de-marketing-digital-salvador/</loc><lastmod>2026-09-21</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://advanx.com.br/google-meu-negocio-salvador/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://advanx.com.br/termos-de-servico.html</loc><lastmod>2026-09-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://advanx.com.br/blog/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://advanx.com.br/blog/</loc><lastmod>2026-12-03</lastmod></url>
   <url>
     <loc>https://advanx.com.br/blog/habblaud/</loc>
     <lastmod>2026-12-02</lastmod>
@@ -615,4 +615,10 @@
   <url><loc>https://advanx.com.br/advanx-ia-advogados-14-dias/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://advanx.com.br/prospeccao-de-clientes/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://advanx.com.br/crm-para-empresas/</loc><lastmod>2026-12-02</lastmod></url>
+  <url>
+    <loc>https://advanx.com.br/blog/como-funciona-ia-atendimento-whatsapp-empresas/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
