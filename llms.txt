@@ -64,6 +64,7 @@ Tutoriais para donos de negócio: o que é cada material (repositório, skill ou
 
 - [FluidVoice: como instalar e usar no Mac](https://advanx.com.br/blog/fluidvoice-como-instalar-e-usar/): Recebeu o link do FluidVoice? Veja onde baixar o aplicativo, quais permissões liberar e como começar a ditar textos no Mac.
 - [Guia breve de uso do Muse](https://advanx.com.br/blog/guia-breve-de-uso-do-muse/): O guia reúne ideias para conversar com o Muse sobre tarefas, analisar conteúdo de concorrentes e considerar o limite de uso citado no vídeo.
+- [Guia curto para usar o Muse](https://advanx.com.br/blog/guia-curto-para-usar-o-muse/): Saiba como explicar seu contexto ao Muse, definir limites e pedir apoio nas etapas do trabalho, inclusive com lembretes.
 - [Guia para revisar e organizar arquivos](https://advanx.com.br/blog/guia-revisar-organizar-arquivos/): Organize fotos, vídeos, drives e pastas. Revise os itens separados, confira os álbuns e decida o que manter antes de concluir a limpeza.
 - [Habblaud: veja seus agentes de IA trabalhando em um escritório virtual](https://advanx.com.br/blog/habblaud/)
 - [O mapa do comercial de um escritório de contabilidade com IA](https://advanx.com.br/blog/mapa-comercial-escritorio-contabilidade-ia/): Um mapa em sete cartões mostra quando a IA entra no comercial de um escritório de contabilidade e traz as mensagens para cada situação.
