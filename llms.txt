@@ -62,6 +62,7 @@
 
 Tutoriais para donos de negócio: o que é cada material (repositório, skill ou documento), para que serve e como instalar e usar.
 
+- [Como usar o Nano Banana 3 para criar e editar imagens](https://advanx.com.br/blog/como-usar-nano-banana-3-criar-editar-imagens/): Passo a passo para acessar o Nano Banana 3 no Gemini, editar só o elemento que você quer e manter o resto da imagem igual.
 - [FluidVoice: como instalar e usar no Mac](https://advanx.com.br/blog/fluidvoice-como-instalar-e-usar/): Recebeu o link do FluidVoice? Veja onde baixar o aplicativo, quais permissões liberar e como começar a ditar textos no Mac.
 - [Guia breve de uso do Muse](https://advanx.com.br/blog/guia-breve-de-uso-do-muse/): O guia reúne ideias para conversar com o Muse sobre tarefas, analisar conteúdo de concorrentes e considerar o limite de uso citado no vídeo.
 - [Guia curto para usar o Muse](https://advanx.com.br/blog/guia-curto-para-usar-o-muse/): Saiba como explicar seu contexto ao Muse, definir limites e pedir apoio nas etapas do trabalho, inclusive com lembretes.
@@ -69,6 +70,7 @@ Tutoriais para donos de negócio: o que é cada material (repositório, skill ou
 - [Habblaud: veja seus agentes de IA trabalhando em um escritório virtual](https://advanx.com.br/blog/habblaud/)
 - [O mapa do comercial de um escritório de contabilidade com IA](https://advanx.com.br/blog/mapa-comercial-escritorio-contabilidade-ia/): Um mapa em sete cartões mostra quando a IA entra no comercial de um escritório de contabilidade e traz as mensagens para cada situação.
 - [Notas para recuperar um notebook antigo](https://advanx.com.br/blog/notas-recuperar-notebook-antigo/): Veja as notas de uma tentativa de melhorar um notebook de 2015 e acompanhe o que foi registrado e o que ainda falta conferir.
+- [O que o vídeo informa sobre o guia](https://advanx.com.br/blog/o-que-o-video-informa-sobre-o-guia/): O vídeo promete um guia de uso da ferramenta, mas não mostra as etapas. Veja o que foi informado e o que ainda precisa ser conferido.
 - [A pergunta e as mensagens](https://advanx.com.br/blog/pergunta-mensagens-whatsapp-studio/): Material para studios com uma pergunta de permissão e cinco mensagens de WhatsApp para responder a contatos, retomar conversas e avisar sobre novas turmas.
 - [Sellbird: como instalar e usar](https://advanx.com.br/blog/sellbird-como-instalar-e-usar/): Tutorial para instalar o Sellbird e usar IA na prospecção: encontre empresas, prepare emails e revise os envios pelo painel.
 
