@@ -69,7 +69,6 @@ Tutoriais para donos de negócio: o que é cada material (repositório, skill ou
 - [Habblaud: veja seus agentes de IA trabalhando em um escritório virtual](https://advanx.com.br/blog/habblaud/)
 - [O mapa do comercial de um escritório de contabilidade com IA](https://advanx.com.br/blog/mapa-comercial-escritorio-contabilidade-ia/): Um mapa em sete cartões mostra quando a IA entra no comercial de um escritório de contabilidade e traz as mensagens para cada situação.
 - [Notas para recuperar um notebook antigo](https://advanx.com.br/blog/notas-recuperar-notebook-antigo/): Veja as notas de uma tentativa de melhorar um notebook de 2015 e acompanhe o que foi registrado e o que ainda falta conferir.
-- [O que o vídeo informa sobre o guia](https://advanx.com.br/blog/o-que-o-video-informa-sobre-o-guia/): O vídeo promete um guia de uso da ferramenta, mas não mostra as etapas. Veja o que foi informado e o que ainda precisa ser conferido.
 - [A pergunta e as mensagens](https://advanx.com.br/blog/pergunta-mensagens-whatsapp-studio/): Material para studios com uma pergunta de permissão e cinco mensagens de WhatsApp para responder a contatos, retomar conversas e avisar sobre novas turmas.
 - [Sellbird: como instalar e usar](https://advanx.com.br/blog/sellbird-como-instalar-e-usar/): Tutorial para instalar o Sellbird e usar IA na prospecção: encontre empresas, prepare emails e revise os envios pelo painel.
 
