@@ -175,6 +175,7 @@ Demais artigos publicados no blog, por tema.
 - [Como integrar chatbot WhatsApp ao CRM comercial](https://advanx.com.br/blog/integrar-chatbot-whatsapp-crm-comercial-historico-vendas/): Um passo a passo para conectar o WhatsApp ao CRM, organizar os dados de cada lead e entregar ao vendedor o contexto completo da conversa.
 - [Como medir o funil de vendas para advogados sem ferir as regras da OAB](https://advanx.com.br/blog/metricas-funil-juridico-etico/): Veja quais métricas acompanhar em cada etapa do funil jurídico para corrigir gargalos sem prometer resultados nem mercantilizar a advocacia.
 - [site:instagram.com entra no nosso time whatsapp: triagem](https://advanx.com.br/blog/planejar-automacao-whatsapp-equipe-comercial-responsaveis-horarios-etapas/): Um roteiro prático para organizar responsáveis, horários e etapas do atendimento comercial antes de configurar mensagens automáticas no WhatsApp.
+- [Quando uma empresa precisa de CRM?](https://advanx.com.br/blog/quando-uma-empresa-precisa-de-crm/): Contatos perdidos, propostas sem retorno e informações espalhadas indicam que pode ser hora de organizar o processo comercial em um CRM.
 - [Que funcionalidades deve ter um CRM jurídico? Checklist para testar](https://advanx.com.br/blog/que-funcionalidades-deve-ter-um-crm-juridico-checklist/): Um roteiro prático para testar um CRM jurídico com contatos fictícios e conferir se a equipe consegue acompanhar cada atendimento.
 
 ### Marketing e conteúdo
