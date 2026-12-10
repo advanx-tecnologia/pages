@@ -482,6 +482,7 @@ h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
     <label for="f-email"><span class="mono">E-mail</span><input id="f-email" name="email" required aria-describedby="e-email" type="email" autocomplete="email"></label>
     <p class="erro" id="e-email" role="alert" hidden></p>
     <button class="btn btn--inv" type="submit">Quero meu diagnóstico gratuito <svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+    <p class="erro" id="e-envio" role="alert" hidden></p>
   </form>
   <div class="ok" id="ok" hidden>
     <p tabindex="-1">Falta um passo: envie seus dados pelo WhatsApp.</p>
@@ -507,7 +508,22 @@ h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
     var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.01});
     els.forEach(function(e){io.observe(e)});
   }
-  // formulário do fecho: sem backend, os dados seguem pelo link do WhatsApp
+  // formulário do fecho: grava em segundo plano (servico/quiz.js, caminho Diagnostico); a tela de ok aparece na hora
+  // e volta ao formulário, com os dados, se os dois bancos falharem.
+  var API='https://cs.advanx.com.br/api/implementacao-ia/quiz/lead',SID=crypto.randomUUID();
+  var ATTR=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','gbraid','wbraid'],attribution={};
+  new URLSearchParams(location.search).forEach(function(v,k){if(ATTR.indexOf(k)!==-1)attribution[k]=v.slice(0,250)});
+  function track(ev,extra){
+    var o={event:ev,form_name:'implementacao_ia_previa'};for(var k in extra)o[k]=extra[k];
+    (window.dataLayer=window.dataLayer||[]).push(o);
+    if(ev!=='form_start'&&typeof window.gtag==='function')window.gtag('event',ev,o);
+  }
+  function metaContext(){
+    var c={};document.cookie.split('; ').forEach(function(x){var p=x.split('=');if(p[0]==='_fbp'||p[0]==='_fbc')c[p[0]]=p[1]});
+    var fbclid=new URLSearchParams(location.search).get('fbclid');
+    return {fbp:c._fbp,fbc:c._fbc||(fbclid?'fb.1.'+Date.now()+'.'+fbclid.slice(0,400):undefined),url:location.origin+location.pathname+location.search};
+  }
+  var comecou=false,gravado=false;
 // Regra de celular do navegador — mesma de supabase/functions/receber-lead/lib.ts (celular). Teste de paridade em teste/navegador.test.ts.
 // Injetada como texto nos patches (gerar.ts). Sem dependência; sintaxe ES5 para rodar em qualquer página.
 var DDDS_BR='11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' ');
@@ -530,6 +546,7 @@ function mascaraCelular(v){var d=digitosCelular(v);if(!d)return'';if(d.length<3)
   campos.forEach(function(i){i.addEventListener('input',function(){
     if(i.name==='whatsapp')i.value=mascaraCelular(i.value);
     if(i.getAttribute('aria-invalid')==='true')confere(i);
+    if(!comecou){comecou=true;track('form_start',{})}
   })});
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
@@ -538,6 +555,12 @@ function mascaraCelular(v){var d=digitosCelular(v);if(!d)return'';if(d.length<3)
     var linhas=['Oi! Quero meu diagnóstico gratuito.'].concat(campos.map(function(i){return {nome:'Nome',whatsapp:'WhatsApp',email:'E-mail'}[i.name]+': '+i.value.trim()}));
     ok.querySelector('a').href='https://wa.me/'+WA+'?text='+encodeURIComponent(linhas.join('\n'));
     f.hidden=true;ok.hidden=false;ok.querySelector('p').focus();
+    var erro=d.getElementById('e-envio');erro.hidden=true;
+    var r={};campos.forEach(function(i){r[i.name]=i.value.trim()});
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+SID},body:JSON.stringify({respostas:r,attribution:attribution,context:metaContext()})})
+      .then(function(res){return res.json().catch(function(){return {}}).then(function(j){if(!res.ok||!j.ok)throw new Error(j.message||'Não foi possível salvar agora. Tente de novo em instantes.');return j})})
+      .then(function(j){if(!gravado&&j.event_ids&&j.event_ids.lead){gravado=true;track('generate_lead',{event_id:j.event_ids.lead,caminho:'Diagnostico'})}},
+        function(e){ok.hidden=true;f.hidden=false;erro.textContent=e.message;erro.hidden=false;f.querySelector('button').focus()});
   });
   // sintomas
   var bts=[].slice.call(d.querySelectorAll('#sint button')),cont=d.getElementById('cont'),resp=d.getElementById('resp');
