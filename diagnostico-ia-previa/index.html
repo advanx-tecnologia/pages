@@ -363,8 +363,12 @@ const vistas = {
 
   fim: () => `<div class="screen fim"><div class="moeda">${svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</div><h2 tabindex="-1">Tudo certo, ${esc(S.nome)}</h2>
     ${S.dry ? `<p>Simulação: nenhum horário foi reservado (${S.quando.dia}, ${S.quando.data}, às ${S.quando.hora}).</p>` : `<p>Sua conversa de 30 minutos com o Rafael Valente ficou para ${S.quando.dia}, ${S.quando.data}, às ${S.quando.hora}.</p>`}
-    ${S.whatsapp === 'enviado' ? '<p>Acabamos de mandar a confirmação no seu WhatsApp. Se precisar trocar o horário, é só responder por lá.</p>' : ''}</div>`,
+    <p>Mande a confirmação no nosso WhatsApp. Se precisar trocar o horário, é só falar por lá.</p>
+    <a class="cta" href="https://wa.advanx.com.br/r?text=${encodeURIComponent(msgWhats())}" target="_blank" rel="noopener">Confirmar pelo WhatsApp</a></div>`,
 };
+
+// The lead sends this from their own WhatsApp (wa.advanx.com.br/r opens the official number). Provisional text until Sarabi's copy.
+const msgWhats = () => `Oi! Sou ${S.nome}. Marquei minha conversa de diagnóstico de IA com o Rafael Valente para ${S.quando.dia}, ${S.quando.data}, às ${S.quando.hora}.`;
 
 function pergunta(p){
   const q = texto(p.q), dada = S.a[p.id];
