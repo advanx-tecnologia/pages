@@ -386,6 +386,7 @@ function render(dir=1){
   if ($('#mes') && days().length) $('#mes').textContent = fmt(S.a.dia ? new Date(S.a.dia + 'T12:00:00-03:00') : days()[0],{month:'long',year:'numeric'});
   if (S.i >= 0) (matchMedia('(pointer:fine)').matches && $('input:not([hidden])', el) && !$('form[hidden]', el) ? $('input', el) : $('h1,h2', el)).focus({preventScroll:true});
   if (S.i >= p.length) { celebrate(el); if (ler(sessionStorage)) travar('final'); }
+  if (p[S.i] === 'dados' && p.includes('agenda')) buscarSlots(); // horários já prontos quando a pessoa enviar
 }
 
 // Trava contra lead duplicado. Só escolhas, sem dado pessoal nem SID (a confirmação restaurada é genérica).
@@ -541,18 +542,24 @@ function salvar(){
     if (S.lead !== p) return;
     if (j.restaurar) { const ir = () => { if (busy) return setTimeout(ir, 100); const t = travado(); if (!t) { S.fixo = true; S.i = path().length; } if (t === 'agenda') carregarAgenda(); render(1); }; return ir(); }
     if (j.event_ids && j.event_ids.lead) once('generate_lead', () => track('generate_lead', {event_id: j.event_ids.lead, caminho: S.a.p1}));
-    if (S.a.p1 === 'Implementar' && !pesquisando()) carregarAgenda();
   }, err => {
     if (S.lead !== p) return;
     S.lead = null; S.erro = err.message;
     const back = () => { if (busy) return setTimeout(back, 100); S.i = dados; render(-1); };
     back();
   });
+  // A agenda aparece sem esperar o lead; marcar (confirmar) espera o lead salvo.
+  if (path().includes('agenda')) carregarAgenda();
 }
+// Horários são só leitura no servidor: podem vir antes do lead. Falha não fica guardada.
+let AGENDA = null;
+const buscarSlots = () => AGENDA ||= api('slots').then(j => j.slots || [], () => { AGENDA = null; return []; });
 // Sem horário livre ou agenda fora: segue para o final sem horário (o WhatsApp confirma).
 async function carregarAgenda(){
-  let lista = [];
-  try { lista = (await api('slots')).slots || []; } catch {}
+  const l = S.lead; let lista = await buscarSlots();
+  // Sem horário: o final (que grava a trava) espera o lead salvo; se ele falhar, o salvar() volta ao formulário.
+  // Com o lead salvo, busca de novo 1 vez (servidor antigo exige lead para /slots; falha de rede passageira).
+  if (!lista.length) { try { if ((await l)?.restaurar) return; } catch { return; } if (l) { AGENDA = null; lista = await buscarSlots(); } }
   for (const k of Object.keys(SLOTS)) delete SLOTS[k];
   for (const s of lista) { const h = hora(s.start); (SLOTS[s.day] ||= []).push(h); S.iso[s.day + ' ' + h] = s.start; }
   const aqui = () => path()[S.i] === 'agenda';
@@ -565,13 +572,15 @@ async function confirmar(form){
   const start = startOf(), msg = $('[data-erro]', form), btn = $('.cta', form);
   if (!start) return;
   busy = true; btn.disabled = true; msg.textContent = '';
+  // Lead ainda salvando: espera. Se falhou ou outra aba já enviou, o salvar() decide a tela; não marca.
+  try { if ((await S.lead)?.restaurar) return void (busy = false); } catch { busy = false; return; }
   try {
     const j = await api('book', {start, context: metaContext()});
     if (j.schedule_event_id) once('schedule', () => track('schedule', {event_id: j.schedule_event_id}));
     complete('agenda', btn); busy = false; go(S.i+1);
   } catch (err) {
     busy = false;
-    if (err.status === 409 && /ocupado/.test(err.message)) { S.a.hora = ''; await carregarAgenda(); const m = $('[data-erro]'); if (m) m.textContent = err.message; return; }
+    if (err.status === 409 && /ocupado/.test(err.message)) { S.a.hora = ''; AGENDA = null; await carregarAgenda(); const m = $('[data-erro]'); if (m) m.textContent = err.message; return; }
     S.a.dia = S.a.hora = ''; go(S.i+1);
   }
 }
