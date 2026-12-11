@@ -408,6 +408,7 @@ function medalha(e){
 
 function medidor(id){
   const p = CFG.perguntas.find(x => x.id === id), fim = id[0] === 'M';
+  $('.back').disabled = false; // reabre após o envio do formato
   top_.hidden = !(p || fim || ['nome', 'agenda', 'caminho', 'contatoA', 'formato'].includes(id));
   const e = p ? p.e : fim ? +id[1] : 0;
   $('.medidor').hidden = $('.etapa').hidden = ['agenda', 'caminho', 'contatoA', 'formato'].includes(id);
@@ -448,7 +449,8 @@ function salvar(curto){
   p.then(j => {
     if (S.lead !== p) return;
     if (j.event_ids && j.event_ids.lead) once('generate_lead', () => track('generate_lead', {event_id: j.event_ids.lead}));
-    if (!curto) carregarAgenda();
+    if (curto) { S.lead = null; return ir(TELAS.indexOf('fimA')); } // só avança com o lead gravado
+    carregarAgenda();
   }, err => {
     if (S.lead !== p) return;
     S.lead = null; S.erro = err.message; ir(TELAS.indexOf(/: nome$/.test(err.message) ? 'nome' : curto ? 'contatoA' : 'contato'));
@@ -535,9 +537,9 @@ document.addEventListener('click', e => {
     if (e.detail > 1 || S.lead) return; // um envio por vez
     S.formato = d.formato;
     document.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', b === t));
+    t.setAttribute('aria-busy', 'true');
+    $('.back').disabled = true; // Voltar no meio do envio deixaria o POST órfão
     salvar(true);
-    clearTimeout(timer);
-    timer = setTimeout(() => { if (S.lead) ir(TELAS.indexOf('fimA')); }, 250);
     return;
   }
   if ('voltar' in d && TELAS[S.i] === 'contatoA') return ir(TELAS.indexOf('caminho'));
