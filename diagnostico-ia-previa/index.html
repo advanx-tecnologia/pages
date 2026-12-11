@@ -209,6 +209,8 @@ form,.col{display:flex;flex-direction:column;gap:14px}
 .fim p{font-size:19px;max-width:26em}
 .fim .moeda svg{width:56px;height:56px}
 .fim .cta{max-width:440px;margin-top:14px;text-decoration:none}
+.volta{grid-column:1/-1;max-width:30em;margin:0 auto 18px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;text-align:center;font-size:17px;color:var(--muted)}
+.volta b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink);margin-bottom:4px}
 .cta.sec{margin-top:10px}
 
 .screen>*,.res>*{animation:sobe .6s var(--ease) both}
@@ -280,7 +282,7 @@ async function api(route, body){
 const TELAS = ['abertura', 'nome', 'caminho', ...CFG.etapas.flatMap((_, e) => [...CFG.perguntas.filter(p => p.e === e).map(p => p.id), 'M' + e]), 'contato', 'resultado', 'agenda', 'fim', 'contatoA', 'formato', 'fimA'];
 const GRUPO = 'https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ'; // grupo "IA para negócios"
 const opcoes = (attr, lista, marcada) => `<div class="opts" role="group">${lista.map(([v, t]) => `<button type="button" class="opt" ${attr}="${v}" aria-pressed="${marcada === v}"><span>${t}</span><i></i></button>`).join('')}</div>`;
-const S = {i:0, a:{}, nome:'', whats:'', email:'', dia:'', hora:'', lead:null, erro:'', erroAgenda:'', slots:null, dry:false, quando:null, whatsapp:'', formato:''};
+const S = {i:0, a:{}, nome:'', whats:'', email:'', dia:'', hora:'', lead:null, erro:'', erroAgenda:'', slots:null, dry:false, quando:null, whatsapp:'', formato:'', volta:false};
 let timer;
 
 const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
@@ -309,10 +311,14 @@ function radar(c, rotulos){
   </svg>`;
 }
 
+// Contato já existente no CRM (T171, CONTEUDO-v2 0.1): só o nome digitado agora; o servidor devolve apenas retorno true/false.
+const volta = () => S.volta ? `<p class="volta" role="status"><b>Bom te ver aqui de novo, ${esc(S.nome)}.</b>Seu contato já passou por aqui. Vamos continuar de onde você está agora.</p>` : "";
+
 function resultado(){
   const c = calculo(), [nivelNome, nivelTexto] = CFG.niveis[c.nivel - 1], nome = esc(S.nome);
   const botao = c.faixa < 'C' ? 'Agendar minha conversa de diagnóstico' : 'Quero conversar sobre o meu resultado';
   return `<div class="res">
+  ${volta()}
   <div class="cab"><span class="selo">Nível ${c.nivel} de 5</span><h1 tabindex="-1">${nome}, sua empresa está no nível ${c.nivel}: ${nivelNome}</h1>
     <p>Média ${c.media} de 100 nas 6 áreas que medimos. Seu ponto mais fraco hoje é ${c.gargalo.nome}.</p></div>
   <section class="bloco radar">${radar(c, true)}<p class="mini">Quanto mais longe do centro, mais madura a área.</p></section>
@@ -381,7 +387,7 @@ const vistas = {
   fimA: () => { const perto = S.formato !== 'Sozinho, no meu ritmo';
     const msg = perto ? `Oi! Sou ${S.nome} e quero aprender a usar IA com acompanhamento de perto. Quero conversar sobre a mentoria individual.`
       : `Oi! Sou ${S.nome} e quero aprender a usar IA no meu ritmo. Quero conversar sobre a comunidade.`;
-    return `<div class="screen fim"><div class="moeda">${svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</div><h2 tabindex="-1">${perto ? 'Combinado' : 'Recebido'}, ${esc(S.nome)}.</h2>
+    return `<div class="screen fim">${volta()}<div class="moeda">${svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</div><h2 tabindex="-1">${perto ? 'Combinado' : 'Recebido'}, ${esc(S.nome)}.</h2>
     ${perto ? '<p>Você prefere aprender com acompanhamento de perto. O Rafael vai chamar você no WhatsApp para conversar sobre a mentoria individual.</p>' : ''}
     <a class="cta" href="https://wa.advanx.com.br/r?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Conversar no WhatsApp</a>
     <a class="cta sec" href="${GRUPO}" target="_blank" rel="noopener">Entrar no grupo de aulas ao vivo</a></div>`; },
@@ -448,6 +454,8 @@ function salvar(curto){
   const p = S.lead = api('lead', {respostas: r, attribution, context: metaContext()});
   p.then(j => {
     if (S.lead !== p) return;
+    S.volta = !!j.retorno;
+    if (S.volta && TELAS[S.i] === "resultado" && !main.querySelector(".volta")) main.querySelector(".res")?.insertAdjacentHTML("afterbegin", volta());
     if (j.event_ids && j.event_ids.lead) once('generate_lead', () => track('generate_lead', {event_id: j.event_ids.lead}));
     if (curto) { S.lead = null; return ir(TELAS.indexOf('fimA')); } // só avança com o lead gravado
     carregarAgenda();
