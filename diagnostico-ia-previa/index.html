@@ -368,7 +368,7 @@ const vistas = {
 };
 
 // The lead sends this from their own WhatsApp (wa.advanx.com.br/r opens the official number). Text: CONTEUDO-v2.md section 10.
-const msgWhats = () => { const c = calculo(); return `Oi! Sou ${S.nome}. Agendei uma conversa de 30 minutos com o Rafael Valente para ${S.quando.dia}, ${S.quando.data}, às ${S.quando.hora}. Meu diagnóstico ficou no nível ${c.nivel}, com gargalo em ${c.gargalo.nome}.`; };
+const msgWhats = () => { const c = calculo(); return `${S.dry ? "[Simulação, sem horário reservado] " : ""}Oi! Sou ${S.nome}. Agendei uma conversa de 30 minutos com o Rafael Valente para ${S.quando.dia}, ${S.quando.data}, às ${S.quando.hora}. Meu diagnóstico ficou no nível ${c.nivel}, com gargalo em ${c.gargalo.nome}.`; };
 
 function pergunta(p){
   const q = texto(p.q), dada = S.a[p.id];
