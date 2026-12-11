@@ -221,6 +221,7 @@ form,.col{display:flex;flex-direction:column;gap:14px}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <div class="room" aria-hidden="true"></div>
@@ -512,5 +513,6 @@ document.addEventListener('click', e => {
 
 ir(0);
 </script>
+<script src="motion.js"></script>
 </body>
 </html>
