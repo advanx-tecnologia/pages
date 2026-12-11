@@ -567,5 +567,56 @@ document.addEventListener('click', e => {
 ir(0);
 </script>
 <script src="motion.js"></script>
+<style>
+.sug-email{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sug-email[hidden]{display:none}
+.sug-email li{min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid rgba(128,128,128,.45);border-radius:999px;background:rgba(128,128,128,.1);color:inherit;font-size:16px;line-height:1;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.sug-email li:hover,.sug-email li[aria-selected="true"]{border-color:currentColor;background:rgba(128,128,128,.28)}
+</style>
+<script>
+// Sugestão de domínio no e-mail: só sugere; nunca troca sozinho nem bloqueia outro domínio.
+(function(d){
+  var DOM=['gmail.com','hotmail.com','outlook.com','icloud.com','yahoo.com.br','uol.com.br','bol.com.br','live.com'],n=0;
+  function eh(i){return i&&i.tagName==='INPUT'&&i.type==='email'}
+  function lista(i){
+    var u=d.getElementById(i.getAttribute('aria-controls')||'');if(u)return u;
+    u=d.createElement('ul');u.id='sug-email-'+(++n);u.className='sug-email';u.hidden=true;
+    u.setAttribute('role','listbox');u.setAttribute('aria-label','Sugestões de e-mail');
+    var a=i.closest('.box,label')||i;a.parentNode.insertBefore(u,a.nextSibling);
+    i.setAttribute('role','combobox');i.setAttribute('aria-autocomplete','list');
+    i.setAttribute('aria-controls',u.id);i.setAttribute('aria-expanded','false');
+    u.addEventListener('pointerdown',function(e){e.preventDefault()}); // o toque não tira o foco nem fecha o teclado
+    u.addEventListener('mousedown',function(e){e.preventDefault()});
+    u.addEventListener('click',function(e){var o=e.target.closest('[role=option]');if(o)usar(i,o)});
+    return u;
+  }
+  function fechar(i){var u=lista(i);u.hidden=true;u.textContent='';i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant')}
+  function mostrar(i){
+    var u=lista(i),v=i.value,k=v.indexOf('@'),p=v.slice(k+1).toLowerCase();
+    var l=k<1||p.indexOf('@')>=0||/\s/.test(v)?[]:DOM.filter(function(x){return x.indexOf(p)===0&&x!==p});
+    if(!l.length)return fechar(i);
+    u.textContent='';i.removeAttribute('aria-activedescendant');
+    l.forEach(function(x,j){var o=d.createElement('li');o.id=u.id+'-'+j;o.setAttribute('role','option');o.setAttribute('aria-selected','false');o.setAttribute('data-d',x);o.textContent='@'+x;u.appendChild(o)});
+    u.hidden=false;i.setAttribute('aria-expanded','true');
+  }
+  function usar(i,o){
+    var v=i.value;i.value=v.slice(0,v.indexOf('@')+1)+o.getAttribute('data-d');
+    fechar(i);i.focus();i.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  d.addEventListener('focusin',function(e){if(eh(e.target))lista(e.target)});
+  d.addEventListener('input',function(e){if(eh(e.target))mostrar(e.target)});
+  d.addEventListener('focusout',function(e){if(eh(e.target))fechar(e.target)});
+  d.addEventListener('keydown',function(e){
+    var i=e.target;if(!eh(i))return;var u=lista(i);if(u.hidden)return;
+    var os=u.children,a=[].indexOf.call(os,d.getElementById(i.getAttribute('aria-activedescendant')||''));
+    if(e.key==='Escape'){e.preventDefault();return fechar(i)}
+    if(e.key==='Enter'&&a>=0){e.preventDefault();return usar(i,os[a])}
+    if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+    e.preventDefault();if(a>=0)os[a].setAttribute('aria-selected','false');
+    a=e.key==='ArrowDown'?(a+1)%os.length:(a<=0?os.length:a)-1;
+    os[a].setAttribute('aria-selected','true');i.setAttribute('aria-activedescendant',os[a].id);
+  });
+})(document);
+</script>
 </body>
 </html>
