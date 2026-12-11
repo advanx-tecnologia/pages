@@ -271,13 +271,13 @@ const STEPS = {
   insta: {type:'insta', q:'Qual é o Instagram do seu negócio?'},
   insta2: {type:'insta', q:'E o seu Instagram pessoal?'},
   aprender: choice('O que você quer aprender primeiro?', [['Criar vídeos com IA','video'],['Usar o Muse','muse'],['Criar agentes de IA','agent'],['Ganhar dinheiro com IA','money'],['Clones de IA','clone'],['Outro','other']]),
-  tempo: choice('Quanto tempo você tem por semana?', [['Até 2h','q'],['3 a 5h','month'],['Mais de 5h','now']]),
+  formato: choice('Como você prefere aprender?', [['Sozinho, no meu ritmo','me'],['Com alguém me acompanhando de perto','few']]),
   dados: {type:'dados', q:'Onde eu te mando o resultado?'},
   agenda: {type:'agenda', q:'Escolha o melhor horário'},
 };
 const PATH = {
   Implementar: ['p1','problema','quando','equipe','insta','insta2','dados','agenda'],
-  Aprender: ['p1','aprender','tempo','dados'],
+  Aprender: ['p1','aprender','formato','dados'],
 };
 
 const S = {i:-1, a:{}, done:new Set(), iso:{}, lead:null};
@@ -289,7 +289,9 @@ const SLOTS = {};
 const hora = iso => new Date(iso).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone:'America/Sao_Paulo'});
 const slotsHTML = dia => (SLOTS[dia] || []).map(h => `<button type="button" class="slot" data-h="${h}" aria-pressed="${S.a.hora===h}">${h}</button>`).join('');
 const startOf = () => (SLOTS[S.a.dia] || []).includes(S.a.hora) ? S.iso[S.a.dia + ' ' + S.a.hora] : null;
-const path = () => PATH[S.a.p1] || PATH.Implementar;
+// "Só pesquisando" skips the agenda: final screen points to the group of live classes.
+const pesquisando = () => S.a.p1 === 'Implementar' && S.a.quando === 'Só pesquisando';
+const path = () => pesquisando() ? PATH.Implementar.filter(k => k !== 'agenda') : PATH[S.a.p1] || PATH.Implementar;
 const $ = (s, el=document) => el.querySelector(s);
 const main = $('main'), top_ = $('.top');
 addEventListener('scroll', () => top_.classList.toggle('solid', scrollY > 4), {passive:true});
@@ -338,24 +340,26 @@ function waLink(){
   const L = ['Oi, Rafael! Acabei de responder.', `Caminho: ${a.p1}`, ...(impl ? [
     `Problema: ${answer('problema')}`, `Quando: ${a.quando}`, `Funcionários: ${a.equipe}`,
     `Instagram do negócio: @${a.insta}`, `Instagram pessoal: @${a.insta2}`, `Horário: ${slotText()}`,
-  ] : [`Quero aprender: ${answer('aprender')}`, `Tempo por semana: ${a.tempo}`]),
+  ] : [`Quero aprender: ${answer('aprender')}`, `Prefere aprender: ${a.formato}`]),
   `Nome: ${a.nome}`, `WhatsApp: ${a.whatsapp}`, `E-mail: ${a.email}`];
   return `https://wa.me/${WA}?text=${encodeURIComponent(L.filter(Boolean).join('\n'))}`;
 }
 
 function reward(){
   const a = S.a, impl = a.p1 === 'Implementar';
-  const tags = impl ? [answer('problema'), a.quando, a.equipe] : [answer('aprender'), `${a.tempo} por semana`];
+  const tags = impl ? [answer('problema'), a.quando, a.equipe] : [answer('aprender'), a.formato];
   const nome = a.nome.trim().split(/\s+/);
   const curto = nome.length > 1 ? `${nome[0]} ${nome.at(-1)}` : nome[0];
   return `<div class="stage"><div class="card">
       <div class="card-top"><span>Rafael Valente</span><span class="xpc">${S.done.size*20} XP</span></div>
       <div><div class="card-name">${esc(curto)}</div><div class="card-tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
     </div></div>
-    <div class="words">${impl ? `<h2 tabindex="-1">Recebido, ${esc(nome[0])}.</h2><p class="when">${slotText()}</p>`
-      : `<h2 class="long" tabindex="-1">Você entrou na lista de interesse. Clique abaixo para confirmar no WhatsApp.</h2>`}</div>
-    <div class="actions"><a class="cta" data-wa href="${waLink()}" target="_blank" rel="noopener">Confirmar no WhatsApp${arrow}</a>
-    <a class="cta alt" data-grupo href="${GRUPO}" target="_blank" rel="noopener">Entrar no grupo de aulas ao vivo</a></div>`;
+    ${pesquisando() ? `<div class="words"><h2 class="long" tabindex="-1">Tudo bem começar pesquisando</h2><p class="when">Pelo que você contou, talvez ainda não seja o momento de implementar IA. Enquanto isso, você pode participar das aulas ao vivo sobre IA e vendas no nosso grupo.</p></div>
+    <div class="actions"><a class="cta" data-grupo href="${GRUPO}" target="_blank" rel="noopener">Entrar no grupo de aulas ao vivo${arrow}</a></div>` : `<div class="words">${impl ? `<h2 tabindex="-1">Recebido, ${esc(nome[0])}.</h2><p class="when">${slotText()}</p>`
+      : a.formato === 'Sozinho, no meu ritmo' ? `<h2 tabindex="-1">Recebido, ${esc(nome[0])}.</h2>` /* atalho: copy de venda da comunidade pendente (Sarabi + Ahadi), trocar quando aprovada */
+      : `<h2 class="long" tabindex="-1">Você prefere aprender com acompanhamento de perto. O Rafael vai chamar você no WhatsApp para conversar sobre a mentoria individual.</h2>`}</div>
+    <div class="actions"><a class="cta" data-wa href="${waLink()}" target="_blank" rel="noopener">${impl ? 'Confirmar no WhatsApp' : 'Conversar no WhatsApp'}${arrow}</a>
+    <a class="cta alt" data-grupo href="${GRUPO}" target="_blank" rel="noopener">Entrar no grupo de aulas ao vivo</a></div>`}`;
 }
 
 function chrome(){
@@ -505,7 +509,7 @@ function salvar(){
   p.then(j => {
     if (S.lead !== p) return;
     if (j.event_ids && j.event_ids.lead) once('generate_lead', () => track('generate_lead', {event_id: j.event_ids.lead, caminho: S.a.p1}));
-    if (S.a.p1 === 'Implementar') carregarAgenda();
+    if (S.a.p1 === 'Implementar' && !pesquisando()) carregarAgenda();
   }, err => {
     if (S.lead !== p) return;
     S.lead = null; S.erro = err.message;
