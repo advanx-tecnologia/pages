@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b1a12">
+<title>Rafael Valente · Diagnóstico de IA</title>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KXPZNRHK');</script>
+<style>
+@font-face{font-family:'Gloock';font-weight:400;font-display:swap;src:url(assets/Gloock-400.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:400;font-display:swap;src:url(assets/Figtree-400.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:600;font-display:swap;src:url(assets/Figtree-600.woff2) format('woff2')}
+@font-face{font-family:'La Belle Aurore';font-weight:400;font-display:swap;src:url(assets/LaBelleAurore-400.woff2) format('woff2')}
+:root{--bg:#170d08;--choc:#2b1a12;--luz:#4a2b18;--ink:#f1e6d2;--muted:#d9ccb6;--ocre:#c8923e;--line:rgba(241,230,210,.22);--err:#ffa48f;
+  --serif:'Gloock',Georgia,serif;--sans:'Figtree',system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font:400 17px/1.5 var(--sans);color:var(--ink);min-height:100dvh;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+.room{position:fixed;inset:0;pointer-events:none;background:url(assets/reboco.webp) 0 0/600px,radial-gradient(120% 90% at 70% 35%,var(--luz) 0%,var(--choc) 48%,var(--bg) 100%);background-blend-mode:soft-light,normal}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.012em;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(30px,8vw,40px)}
+h2.longa{font-size:clamp(24px,6.4vw,34px);line-height:1.2}
+h3{font-size:26px}
+
+/* topo e medidor */
+.top{position:fixed;z-index:6;inset:0 0 auto;display:flex;align-items:center;gap:14px;padding:max(12px,env(safe-area-inset-top)) clamp(16px,4vw,56px) 12px;background:var(--bg);box-shadow:0 10px 16px var(--bg)}
+.back{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.back svg{width:18px;height:18px}
+.medidor{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-items:center}
+.seg{height:6px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.seg i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .6s var(--ease)}
+.seg.feito{height:28px;border-radius:28px;background:var(--ink);display:grid;place-items:center;animation:pop .6s var(--ease) both}
+.seg.feito i{display:none}
+.seg svg{width:18px;height:18px;color:var(--choc)}
+.etapa{font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ico{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+main{position:relative;z-index:1;min-height:100dvh}
+.screen{min-height:100dvh;padding:96px 20px max(32px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:26px;max-width:560px;margin:0 auto}
+.lado{display:flex;flex-direction:column;gap:22px}
+@media(min-width:960px){
+  .screen.duas{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:96px;align-content:center;align-items:center;padding:112px 56px 64px}
+  h2{font-size:clamp(42px,3.6vw,54px)}
+  h2.longa{font-size:36px}
+}
+
+/* opções */
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 18px;text-align:left;border-radius:18px;border:1px solid var(--line);background:rgba(241,230,210,.04);font-size:18px;line-height:1.35;transition:transform .3s var(--ease),border-color .3s,background .3s}
+.opt span{flex:1}
+.opt i{width:22px;height:22px;flex:none;border-radius:50%;border:1px solid rgba(241,230,210,.5)}
+@media(hover:hover){.opt:hover{transform:translateY(-2px);border-color:rgba(241,230,210,.55)}}
+.opt:active{transform:scale(.985)}
+.opt[aria-pressed=true]{border-color:var(--ink);background:rgba(241,230,210,.14)}
+.opt[aria-pressed=true] i{background:var(--ink);box-shadow:inset 0 0 0 5px var(--choc)}
+
+/* botões e campos */
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:10px 24px;border-radius:99px;font-size:18px;font-weight:600;line-height:1.3;text-align:center;color:var(--choc);background:var(--ink);box-shadow:0 18px 44px -22px rgba(241,230,210,.75);transition:transform .3s var(--ease),filter .3s,opacity .3s}
+.cta:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.cta:active{transform:scale(.985)}
+.cta:disabled{opacity:.35;box-shadow:none;cursor:not-allowed;transform:none}
+form,.col{display:flex;flex-direction:column;gap:14px}
+.field label{display:block;font-size:15px;font-weight:600;color:var(--muted);margin:0 0 6px 2px}
+.box{display:flex;height:60px;border:1px solid var(--line);border-radius:16px;background:rgba(241,230,210,.05);padding:0 18px;transition:border-color .25s,box-shadow .25s}
+.box:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(241,230,210,.14)}
+.box input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:18px}
+.bad .box{border-color:var(--err);animation:shake .4s}
+.msg{display:block;font-size:15px;color:var(--err);padding:0 2px}
+.bad .msg{padding-top:6px}
+.aceite{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--muted);cursor:pointer}
+.aceite input{width:24px;height:24px;flex:none;accent-color:var(--ink)}
+.aceite a{color:var(--ink)}
+.aceite.bad{color:var(--err);animation:shake .4s}
+.aceite.bad input{outline:2px solid var(--err);outline-offset:2px}
+.mini{font-size:14px;color:var(--muted);line-height:1.5}
+
+/* abertura (guia Rafael Valente, capa) */
+.hero{position:relative;height:100dvh;overflow:hidden;background:url(assets/reboco.webp) 0 0/600px,radial-gradient(120% 90% at 70% 35%,var(--luz) 0%,var(--choc) 48%,var(--bg) 100%);background-blend-mode:soft-light,normal}
+.hero .n{position:absolute;left:0;width:100%;top:10dvh;z-index:1}
+.hero .n text,.cartao text{font-family:'Gloock',serif;fill:var(--ocre)}
+.hero .p{position:absolute;z-index:3;height:80dvh;width:auto;aspect-ratio:1;left:70%;transform:translateX(-50%);bottom:-2dvh;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6));-webkit-mask-image:radial-gradient(56% 66% at 51% 42%,#000 66%,transparent 99%);mask-image:radial-gradient(56% 66% at 51% 42%,#000 66%,transparent 99%);animation:fade 1.2s var(--ease) both}
+.hero .v{position:absolute;inset:auto 0 0 0;height:34dvh;background:linear-gradient(transparent,rgba(23,13,8,.95));z-index:4}
+.ass{font:40px/1 'La Belle Aurore',cursive;white-space:nowrap;display:inline-block}
+.ass::after{content:"";display:block;height:2px;margin:6px 8px 0 30px;background:currentColor;opacity:.55;border-radius:2px;transform:rotate(-1.5deg)}
+.hero>.ass{position:absolute;left:64px;top:34px;z-index:9}
+.hero .c{position:absolute;z-index:5;left:64px;bottom:48px;width:min(640px,50% - 40px);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.hero h1{font-size:min(50px,3.6vw,6.2dvh)}
+.hero .c p{font-size:18px;max-width:34em}
+.hero .c .meta{font-weight:600;color:var(--muted);font-size:16px}
+.hero .cta{width:auto;height:66px;padding:0 54px;font-size:20px;margin-top:8px;box-shadow:none}
+@media(max-width:959px){
+  .hero .n{top:max(9dvh,66px)}
+  .hero>.ass{left:22px;top:14px;font-size:30px}
+  .hero .p{height:56dvh;left:52%;bottom:auto;top:calc(max(9dvh,66px) + 3dvh)}
+  .hero .v{height:60dvh;background:linear-gradient(transparent,rgba(23,13,8,.9) 38%,var(--bg))}
+  .hero .c{left:20px;right:20px;width:auto;bottom:max(14px,env(safe-area-inset-bottom));align-items:center;text-align:center;gap:min(10px,1.4dvh)}
+  .hero h1{font-size:min(7.8vw,4.8dvh,52px)}
+  .hero .c p{font-size:clamp(14px,2.2dvh,19px);line-height:1.4}
+  .hero .c .meta{font-size:clamp(13px,2dvh,17px)}
+  .hero .cta{width:100%;max-width:440px;height:clamp(50px,8.6dvh,62px);min-height:0;margin-top:2px;font-size:19px}
+}
+
+@media(min-width:600px) and (max-width:959px) and (orientation:portrait){
+  .hero .p{height:62dvh}
+  .hero h1{font-size:min(6.4vw,4.8dvh,54px)}
+  .hero .c p{font-size:20px}
+  .hero .cta{height:66px;font-size:21px}
+}
+
+/* medalha */
+.premio{justify-content:center;align-items:center;text-align:center;gap:22px;cursor:pointer}
+.moeda{width:136px;height:136px;border-radius:50%;background:var(--ink);color:var(--choc);display:grid;place-items:center;box-shadow:inset 0 0 0 8px var(--ink),inset 0 0 0 9px var(--choc),0 30px 60px -20px #000;animation:moeda .9s var(--ease) both}
+.moeda svg{width:62px;height:62px}
+.premio p{font-size:20px;max-width:24em}
+.slots4{display:flex;gap:12px;margin-top:8px}
+.slots4 span{width:46px;height:46px;border-radius:50%;border:1px dashed var(--line);display:grid;place-items:center}
+.slots4 span.on{border:0;background:var(--ink);color:var(--choc)}
+.slots4 svg{width:24px;height:24px}
+
+/* contato com o resultado borrado atrás */
+.fundo{position:fixed;inset:0;overflow:hidden;filter:blur(16px);opacity:.55;pointer-events:none;user-select:none}
+.fundo *{animation:none!important}
+.porta{position:relative;justify-content:flex-end;padding:clamp(16px,calc(100dvh - 612px),112px) 12px max(12px,env(safe-area-inset-bottom))}
+.porta .caixa{background:rgba(23,13,8,.9);border:1px solid var(--line);border-radius:26px;padding:26px 20px;display:flex;flex-direction:column;gap:18px;box-shadow:0 40px 80px -30px #000}
+.porta h2{font-size:clamp(28px,7.4vw,36px)}
+.porta .mini{text-align:center}
+@media(max-width:699px){.porta .caixa{padding:22px 18px;gap:12px}.porta .box{height:54px}}
+@media(min-width:700px){.porta{justify-content:center;padding:48px 20px}.porta .caixa{padding:40px}}
+
+/* resultado */
+.res{max-width:1120px;margin:0 auto;padding:36px 20px 72px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.res .cab{text-align:center;display:grid;gap:14px;justify-items:center;padding-bottom:8px}
+.res h1{font-size:clamp(32px,8.4vw,54px);max-width:17em}
+.res .cab p{font-size:18px;color:var(--muted);max-width:32em}
+.selo{font-weight:600;font-size:15px;color:var(--choc);background:var(--ink);border-radius:99px;padding:6px 18px}
+.bloco{background:rgba(23,13,8,.62);border:1px solid var(--line);border-radius:24px;padding:24px 20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.radar svg{width:100%;max-width:520px;height:auto;margin:0 auto;display:block;overflow:visible}
+.anel{fill:none;stroke:var(--line)}
+.radar text{fill:var(--ink);font:600 15px var(--sans)}
+.radar text tspan+tspan{fill:var(--muted);font-weight:400}
+.forma{fill:rgba(241,230,210,.24);stroke:var(--ink);stroke-width:2;stroke-linejoin:round;transform-origin:190px 150px;animation:cresce 1.2s .2s var(--ease) both}
+.radar .mini{text-align:center}
+.escada ol{list-style:none;display:flex;flex-direction:column-reverse;gap:8px}
+.escada li{width:calc(40% + var(--n)*12%);min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;font-size:15px;line-height:1.3}
+.escada li b{font:400 20px var(--serif)}
+.escada li em{font-style:normal;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;border:1px solid var(--ink);margin-left:auto;white-space:nowrap}
+.escada li.eu{background:var(--ink);color:var(--choc);border-color:var(--ink);min-height:60px}
+.escada li.eu em{border-color:var(--choc)}
+.escada li.prox{border:1px dashed var(--ink)}
+.escada p{font-size:16px;color:var(--muted)}
+.gargalo{justify-content:center}
+.gargalo p{font-size:19px;line-height:1.55}
+.mesa .valor{font:400 clamp(40px,11vw,62px)/1.05 var(--serif);color:var(--ocre);display:block;text-wrap:balance}
+.mesa h3 small{display:block;font:600 18px var(--sans);color:var(--ink)}
+.mesa ul{list-style:none;display:grid;gap:12px}
+.mesa li{border-top:1px solid var(--line);padding-top:12px}
+.mesa li b{font-weight:600}
+.agentes>h3{text-align:center;margin:16px 0 20px}
+.grade{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.agente{background:rgba(241,230,210,.06);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.agente svg{width:30px;height:30px}
+.agente h4{font:400 21px/1.2 var(--serif)}
+.agente p{font-size:15px;color:var(--muted)}
+.secretaria{border-color:var(--ink);background:rgba(74,43,24,.8)}
+.secretaria .cta{align-self:flex-start;width:auto}
+.chamada{background:var(--ink);color:var(--choc);border-radius:26px;padding:28px 22px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.chamada .cta{background:var(--choc);color:var(--ink);box-shadow:none;margin-top:6px}
+.chamada .garantia{font-weight:600;font-size:19px}
+.partilha{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cartao{width:100%;max-width:340px;aspect-ratio:4/5;border-radius:22px;border:1px solid var(--line);background:url(assets/reboco.webp) 0 0/600px,radial-gradient(110% 80% at 50% 30%,var(--luz),var(--choc) 55%,var(--bg));background-blend-mode:soft-light,normal;padding:7%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:6px;box-shadow:0 40px 70px -35px #000}
+.cartao .ass{font-size:25px}
+.cartao>svg.n{width:100%}
+.cartao>svg.r{width:50%;overflow:visible}
+.cartao .r .forma{animation:none}
+.cartao strong{font:400 22px/1.2 var(--serif)}
+.cartao p{font-size:15px;max-width:17em}
+.partilha .cta{max-width:340px;background:rgba(241,230,210,.08);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media(min-width:960px){
+  .res{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:56px 40px 96px}
+  .res .cab,.agentes,.secretaria{grid-column:1/-1}
+  .bloco{padding:32px}
+  .escada ol{flex-direction:row;align-items:flex-end;height:290px;gap:6px}
+  .escada li{width:auto;flex:1;height:calc(34% + var(--n)*13.2%);flex-direction:column;align-items:flex-start;flex-wrap:nowrap;padding:12px 8px;font-size:13px;min-width:0}
+  .escada li.eu{min-height:0}
+  .escada li em{margin:auto 0 0;white-space:normal;border-radius:10px;font-size:11px;line-height:1.3}
+  .chamada{padding:40px}
+}
+
+/* agenda e confirmação */
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day,.slot{border:1px solid var(--line);border-radius:16px;background:rgba(241,230,210,.04);transition:.3s var(--ease);transition-property:border-color,background,color}
+.day{height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.day span{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.day b{font-size:23px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-height:56px}
+.slot{height:56px;font-size:18px;font-variant-numeric:tabular-nums}
+[aria-pressed=true].day,[aria-pressed=true].slot{background:var(--ink);border-color:var(--ink);color:var(--choc)}
+[aria-pressed=true].day span{color:var(--luz)}
+.cal-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--muted)}
+.cal-h strong{font-size:17px;color:var(--ink);display:inline-block}
+.cal-h strong::first-letter{text-transform:uppercase}
+.fim{justify-content:center;align-items:center;text-align:center}
+.fim p{font-size:19px;max-width:26em}
+.fim .moeda svg{width:56px;height:56px}
+
+.screen>*,.res>*{animation:sobe .6s var(--ease) both}
+.screen>:nth-child(2),.res>:nth-child(2){animation-delay:.07s}
+.screen>:nth-child(3),.res>:nth-child(3){animation-delay:.14s}
+.res>:nth-child(n+4){animation-delay:.2s}
+@keyframes sobe{from{opacity:0;transform:translateY(18px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{transform:scale(.6)}}
+@keyframes moeda{from{opacity:0;transform:scale(.4) rotate(-25deg)}}
+@keyframes cresce{from{opacity:0;transform:scale(.1)}}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true"></div>
+<header class="top" hidden>
+  <button class="back" type="button" data-voltar aria-label="Voltar"><svg class="ico" viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.5 7"/></svg></button>
+  <div class="medidor" aria-hidden="true"></div>
+  <span class="etapa" role="status"></span>
+</header>
+<main></main>
+<script src="motor.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const main = $('main'), top_ = $('.top');
+const svg = (d, c = '') => `<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const I = {
+  medalhas:['<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>','<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10h8"/>','<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>','<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>'],
+  atendente:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>',
+  followup:'<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/>',
+  sdr:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="m15 11 2 2 4-4"/>',
+  suporte:'<path d="M5 13v-2a7 7 0 0 1 14 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/>',
+  painel:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+  conteudo:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="m14 7 3 3"/>',
+  crm:'<rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M7.5 17c.8-2.2 2.5-3 4.500-3s3.7.8 4.5 3"/>',
+  financeiro:'<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.4-1-1.4-1.5-2.5-1.500-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.500 2c-1.2 0-2.200-.600-2.600-1.600M12 6.500V8M12 16v1.500"/>',
+  lista:'<path d="M9 6h11M9 12h11M9 18h7"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+};
+const VALENTE = '<svg class="n" viewBox="0 0 1000 230" aria-hidden="true"><text x="500" y="200" text-anchor="middle" textLength="960" lengthAdjust="spacingAndGlyphs" font-size="250">VALENTE</text></svg>';
+
+// Backend: servico/quiz.js (rotas /quiz/lead, /quiz/slots, /quiz/book), caminho "Gamificado". O sid desta visita é a chave única nos dois bancos.
+// Score e faixa são calculados de novo no servidor e só vão para o CRM; a página nunca mostra.
+const API = 'https://cs.advanx.com.br/api/implementacao-ia/quiz/';
+const SID = (() => { try { return sessionStorage.getItem('diag-sid') || (sessionStorage.setItem('diag-sid', crypto.randomUUID()), sessionStorage.getItem('diag-sid')); } catch { return crypto.randomUUID(); } })();
+const ATTR = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','gbraid','wbraid'];
+const attribution = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => ATTR.includes(k)).map(([k,v]) => [k, v.slice(0,250)]));
+function metaContext(){
+  const c = Object.fromEntries(document.cookie.split('; ').map(x => x.split('=')).filter(([k]) => k === '_fbp' || k === '_fbc'));
+  const fbclid = new URLSearchParams(location.search).get('fbclid');
+  return {fbp: c._fbp, fbc: c._fbc || (fbclid ? 'fb.1.' + Date.now() + '.' + fbclid.slice(0,400) : undefined), url: location.origin + location.pathname + location.search};
+}
+// Mesmo formato do quiz T167: o GTM repassa form_start, generate_lead e schedule ao Pixel; os dois últimos levam o event_id da CAPI.
+function track(event, extra={}){
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({event, form_name:'diagnostico_ia', ...extra});
+  if (event !== 'form_start' && typeof window.gtag === 'function') window.gtag('event', event, {form_name:'diagnostico_ia', ...extra});
+}
+function once(name, fn){ const k = 'diag-ev-' + name + '-' + SID; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); fn(); }
+async function api(route, body){
+  const r = await fetch(API + route, {method: body ? 'POST' : 'GET', headers: {Authorization: 'Bearer ' + SID, ...(body ? {'Content-Type':'application/json'} : {})}, body: body && JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) { const e = new Error(j.message || 'Não foi possível salvar agora. Tente de novo em instantes.'); e.status = r.status; throw e; }
+  return j;
+}
+
+const TELAS = ['abertura', 'nome', ...CFG.etapas.flatMap((_, e) => [...CFG.perguntas.filter(p => p.e === e).map(p => p.id), 'M' + e]), 'contato', 'resultado', 'agenda', 'fim'];
+const S = {i:0, a:{}, nome:'', whats:'', email:'', dia:'', hora:'', lead:null, erro:'', erroAgenda:'', slots:null, dry:false, quando:null, whatsapp:''};
+let timer;
+
+const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const texto = v => (typeof v === 'function' ? v(S.a) : v).replace('{nome}', esc(S.nome));
+// Horários reais do Cal.com (rota slots), agrupados por dia de Brasília: {'2026-12-15': [{h:'10:00', start:ISO}]}.
+const SLOTS = {};
+const dias = () => Object.keys(SLOTS).sort();
+const diaData = d => new Date(d + 'T12:00:00-03:00');
+const fmt = (d, o) => diaData(d).toLocaleDateString('pt-BR', {timeZone:'America/Sao_Paulo', ...o}).replace(/\./g, '');
+const horaBR = iso => new Date(iso).toLocaleTimeString('pt-BR', {timeZone:'America/Sao_Paulo', hour:'2-digit', minute:'2-digit'});
+
+const campo = (nome, rotulo, attrs) => `<div class="field"><label for="${nome}">${rotulo}</label><div class="box"><input id="${nome}" name="${nome}" ${attrs} value="${esc(S[nome])}" required aria-describedby="${nome}-m"></div><span class="msg" id="${nome}-m" aria-live="polite"></span></div>`;
+
+const calculo = () => { const c = calcular(S.a); for (const k of ['totalTela', 'linhaA', 'linhaB']) c[k] = c[k].replace('R$ ', 'R$\u00a0'); return c; };
+
+function radar(c, rotulos){
+  const pt = (i, r) => { const g = (i * 60 - 90) * Math.PI / 180; return [190 + r * Math.cos(g), 150 + r * Math.sin(g)]; };
+  const poli = rs => rs.map((r, i) => pt(i, r).map(n => n.toFixed(1)).join(',')).join(' ');
+  const R = 94;
+  return `<svg class="${rotulos ? '' : 'r'}" viewBox="${rotulos ? '0 0 380 300' : '90 50 200 200'}" role="img" aria-label="${c.dims.map(d => `${d.nome}: ${Math.round(d.nota)}`).join(', ')}">
+    ${[.25,.5,.75,1].map(f => `<polygon class="anel" points="${poli(c.dims.map(() => R * f))}"/>`).join('')}
+    ${c.dims.map((_, i) => `<path class="anel" d="M190 150L${pt(i, R)}"/>`).join('')}
+    <polygon class="forma" points="${poli(c.dims.map(d => R * d.nota / 100))}"/>
+    ${rotulos ? c.dims.map((d, i) => { const [x, y] = pt(i, R + 18), ancora = i % 3 === 0 ? 'middle' : i < 3 ? 'start' : 'end', dy = i === 0 ? -16 : i === 3 ? 8 : -4;
+      return `<text text-anchor="${ancora}"><tspan x="${x.toFixed(0)}" y="${(y + dy).toFixed(0)}">${d.nome}</tspan><tspan x="${x.toFixed(0)}" dy="17">${Math.round(d.nota)} de 100</tspan></text>`; }).join('') : ''}
+  </svg>`;
+}
+
+function resultado(){
+  const c = calculo(), [nivelNome, nivelTexto] = CFG.niveis[c.nivel - 1], nome = esc(S.nome);
+  const botao = c.faixa < 'C' ? 'Agendar minha conversa de diagnóstico' : 'Quero conversar sobre o meu resultado';
+  return `<div class="res">
+  <div class="cab"><span class="selo">Nível ${c.nivel} de 5</span><h1 tabindex="-1">${nome}, sua empresa está no nível ${c.nivel}: ${nivelNome}</h1>
+    <p>Média ${c.media} de 100 nas 6 áreas que medimos. Seu ponto mais fraco hoje é ${c.gargalo.nome}.</p></div>
+  <section class="bloco radar">${radar(c, true)}<p class="mini">Quanto mais longe do centro, mais madura a área.</p></section>
+  <section class="bloco escada"><ol>${CFG.niveis.map(([n], i) => { const v = i + 1;
+      return `<li style="--n:${v}" class="${v === c.nivel ? 'eu' : v === c.nivel + 1 ? 'prox' : ''}"><b>${v}</b><span>${n}</span>${v === c.nivel ? '<em>Você está aqui</em>' : v === c.nivel + 1 ? '<em>Próximo passo</em>' : ''}</li>`; }).join('')}</ol>
+    <p>${nivelTexto}</p></section>
+  <section class="bloco gargalo"><h3>Onde está o seu gargalo</h3><p>${c.gargalo.texto}</p></section>
+  <section class="bloco mesa"><h3><small>Dinheiro na mesa:</small><span class="valor">${c.totalTela}</span><small>por mês</small></h3>
+    <ul><li><b>${num(c.horas)} horas por mês</b> em tarefa repetitiva. Isso custa uns <b>${c.linhaA}</b>.</li>
+    ${c.valorB ? `<li><b>${num(c.contatos)} ${c.contatos === 1 ? 'contato' : 'contatos'} por mês</b> que podem estar esfriando sem resposta rápida. Com o seu ticket, isso pode valer uns <b>${c.linhaB}</b>.</li>` : '<li>Seu atendimento já segura bem os contatos. O dinheiro na mesa está no tempo do time.</li>'}</ul>
+    <p class="mini">Conta feita com as suas respostas. Onde você marcou uma faixa, usamos o meio dela. A taxa de perda, a taxa de fechamento de 10% e o custo por hora de quem marcou "Não sei" são estimativas nossas, não uma garantia de resultado.</p></section>
+  <section class="agentes"><h3>O que a IA pode fazer na sua empresa primeiro</h3><div class="grade">${c.agentes.map(k => `<article class="agente">${svg(I[k])}<h4>${CFG.agentes[k][0]}</h4><p>${CFG.agentes[k][1]}</p></article>`).join('')}</div></section>
+  ${c.secretaria ? `<section class="bloco secretaria"><h3>Você recebe mais de 5 contatos por dia</h3><p>Com esse volume, vale testar a Secretária 24h: uma IA ligada ao CRM que responde fora do horário, no fim de semana e no feriado, sem deixar contato para trás. Dá para fazer um teste de 14 dias antes de decidir.</p><button class="cta" type="button" data-agenda>Quero o teste de 14 dias</button></section>` : ''}
+  <section class="chamada"><h3>Quer ver isso funcionando na sua empresa?</h3>
+    <p>Na Implementação de IA, a gente coloca a IA para trabalhar no seu negócio. Não é curso nem plataforma para você se virar. São 4 encontros individuais e 3 meses de suporte no WhatsApp.</p>
+    <p class="garantia">Implementação em até 30 dias ou o dinheiro de volta.</p>
+    <p>O primeiro passo é uma conversa de diagnóstico, onde olhamos o seu resultado e mostramos onde a IA dá mais lucro, menos custo ou os dois, no seu caso.</p>
+    <button class="cta" type="button" data-agenda>${botao}</button></section>
+  <section class="partilha"><div class="cartao"><span class="ass">Rafael</span>${VALENTE}<strong>${nome}<br>Nível ${c.nivel}: ${nivelNome}</strong>${radar(c, false)}<p>Minha empresa está no nível ${c.nivel} de 5 em IA. E a sua?</p></div>
+    <button class="cta" type="button" data-partilhar="${c.nivel}">Compartilhar</button></section>
+  </div>`;
+}
+
+const vistas = {
+  abertura: () => `<div class="hero">
+    <span class="ass">Rafael</span>${VALENTE}<img class="p" src="assets/rosto.webp" alt="Rafael Valente" width="900" height="900"><div class="v"></div>
+    <div class="c"><h1>Sua empresa está usando IA do jeito certo?</h1><p>Responda 15 perguntas rápidas e veja em que nível sua empresa está, onde o tempo e o dinheiro estão escapando e por onde começar.</p><p class="meta">São 4 etapas. Leva uns 3 minutos.</p><button class="cta" type="button" data-segue>Começar o diagnóstico</button></div></div>`,
+
+  nome: () => `<div class="screen duas"><div class="lado"><h2 tabindex="-1">Antes de tudo: como posso te chamar?</h2></div>
+    <div class="lado"><form novalidate>${campo('nome', 'Seu primeiro nome', 'autocomplete="given-name" maxlength="40" enterkeyhint="next"')}<p class="msg" role="alert">${esc(S.erro)}</p><button class="cta">Continuar</button></form></div></div>`,
+
+  contato: () => `<div class="fundo" aria-hidden="true" inert>${resultado()}</div>
+    <div class="screen porta"><form class="caixa" novalidate><h2 tabindex="-1">${esc(S.nome)}, seu diagnóstico está pronto.</h2>
+    <p>Seu nível, seu gargalo e quanto dinheiro está ficando na mesa. Para onde mandamos uma cópia?</p>
+    ${campo('whats', 'WhatsApp com DDD', 'type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16"')}
+    ${campo('email', 'E-mail', 'type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120"')}
+    <label class="aceite"><input type="checkbox" name="aceite" required><span>Aceito receber meu diagnóstico e o contato da equipe do Rafael Valente por WhatsApp e e-mail. Posso pedir para sair quando quiser. <a href="https://advanx.com.br/privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label>
+    <p class="msg" role="alert">${esc(S.erro)}</p>
+    <button class="cta">Ver meu resultado</button><p class="mini">Seus dados ficam só com a gente.</p></form></div>`,
+
+  resultado,
+
+  agenda: () => { const c = calculo(); if (S.erroAgenda) return `<div class="screen fim"><h2 tabindex="-1">${esc(S.nome)}, não conseguimos carregar os horários</h2><p class="msg" role="alert">${esc(S.erroAgenda)}</p><button class="cta" type="button" data-recarregar>Tentar de novo</button></div>`;
+    if (!S.slots) return `<div class="screen fim"><h2 tabindex="-1" aria-busy="true">${esc(S.nome)}, carregando os horários…</h2></div>`;
+    if (!dias().length) return `<div class="screen fim"><h2 tabindex="-1">Tudo certo, ${esc(S.nome)}</h2><p>Não deu para marcar por aqui. A gente fala com você pelo WhatsApp para combinar o horário.</p></div>`; return `<div class="screen duas"><div class="lado"><h2 class="longa" tabindex="-1">Escolha o melhor horário para conversar com o Rafael Valente, ${esc(S.nome)}</h2>
+    <p>São 30 minutos com o Rafael, olhando juntos o seu diagnóstico: o nível ${c.nivel}, o gargalo em ${c.gargalo.nome} e os ${c.totalTela} por mês na mesa. Você sai sabendo por onde a IA começa na sua empresa.</p></div>
+    <div class="col"><div class="cal-h"><strong>${fmt(S.dia || dias()[0], {month:'long', year:'numeric'})}</strong><span>Horário de Brasília</span></div>
+    <div class="days">${dias().map(d => `<button type="button" class="day" data-d="${d}" aria-pressed="${S.dia === d}" aria-label="${fmt(d, {weekday:'long', day:'numeric', month:'long'})}"><span>${fmt(d, {weekday:'short'})}</span><b>${+d.slice(8)}</b></button>`).join('')}</div>
+    <div class="slots">${S.dia ? SLOTS[S.dia].map(({h}) => `<button type="button" class="slot" data-h="${h}" aria-pressed="${S.hora === h}">${h}</button>`).join('') : ''}</div>
+    <p class="msg" role="alert">${esc(S.erro)}</p>
+    <button class="cta" type="button" data-marcar ${S.hora ? '' : 'disabled'}>Confirmar horário</button>
+    <p class="mini">Seus dados do diagnóstico já vão junto. Não precisa preencher nada de novo.</p></div></div>`; },
+
+  fim: () => `<div class="screen fim"><div class="moeda">${svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</div><h2 tabindex="-1">Tudo certo, ${esc(S.nome)}</h2>
+    ${S.dry ? `<p>Simulação: nenhum horário foi reservado (${S.quando.dia}, ${S.quando.data}, às ${S.quando.hora}).</p>` : `<p>Sua conversa de 30 minutos com o Rafael Valente ficou para ${S.quando.dia}, ${S.quando.data}, às ${S.quando.hora}.</p>`}
+    ${S.whatsapp === 'enviado' ? '<p>Acabamos de mandar a confirmação no seu WhatsApp. Se precisar trocar o horário, é só responder por lá.</p>' : ''}</div>`,
+};
+
+function pergunta(p){
+  const q = texto(p.q), dada = S.a[p.id];
+  return `<div class="screen duas"><div class="lado"><h2 class="${q.length > 70 ? 'longa' : ''}" tabindex="-1">${q}</h2></div>
+    <div class="opts" role="group">${p.o.map((o, i) => `<button type="button" class="opt" data-o="${i}" aria-pressed="${dada === i}"><span>${o.t}</span><i></i></button>`).join('')}</div></div>`;
+}
+function medalha(e){
+  const et = CFG.etapas[e];
+  return `<div class="screen premio" data-segue><div class="moeda">${svg(I.medalhas[e])}</div><h2 tabindex="-1">${et.medalha}</h2><p>${et.previa}</p>
+    <div class="slots4" aria-hidden="true">${CFG.etapas.map((_, i) => `<span class="${i <= e ? 'on' : ''}">${i <= e ? svg(I.medalhas[i]) : ''}</span>`).join('')}</div><p class="mini">${e + 1} de 4 medalhas</p></div>`;
+}
+
+function medidor(id){
+  const p = CFG.perguntas.find(x => x.id === id), fim = id[0] === 'M';
+  top_.hidden = !(p || fim || id === 'nome' || id === 'agenda');
+  const e = p ? p.e : fim ? +id[1] : 0;
+  $('.medidor').hidden = $('.etapa').hidden = id === 'agenda';
+  $('.medidor').innerHTML = CFG.etapas.map((_, i) => {
+    const qs = CFG.perguntas.filter(x => x.e === i), n = qs.filter(x => S.a[x.id] !== undefined).length;
+    return TELAS.indexOf('M' + i) <= S.i ? `<span class="seg feito">${svg(I.medalhas[i])}</span>` : `<span class="seg"><i style="transform:scaleX(${n / qs.length})"></i></span>`;
+  }).join('');
+  $('.etapa').textContent = `Etapa ${e + 1} de 4`;
+}
+
+function ir(i){
+  clearTimeout(timer);
+  S.i = i;
+  const id = TELAS[i], p = CFG.perguntas.find(x => x.id === id);
+  medidor(id);
+  main.innerHTML = p ? pergunta(p) : id[0] === 'M' ? medalha(+id[1]) : vistas[id]();
+  scrollTo(0, 0);
+  if (i) main.querySelector('h2,h1')?.focus({preventScroll:true});
+  if (id[0] === 'M') timer = setTimeout(() => ir(i + 1), CFG.medalhaMs);
+}
+
+// Mesma lista do servidor (servico/quiz.js).
+const DDDS = new Set('11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' '));
+const REGRAS = {
+  nome: v => v.trim().length > 1 ? '' : ' ',
+  whats: v => { const d = v.replace(/\D/g, '').replace(/^55(?=\d{11}$)/, ''); return /^[1-9]{2}9\d{8}$/.test(d) && DDDS.has(d.slice(0, 2)) && !/^(\d)\1+$/.test(d.slice(2)) ? '' : 'Esse número parece incompleto. Confere o DDD?'; },
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Esse e-mail parece ter algum erro de digitação.',
+};
+function respostas(){
+  return {jogo:'diagnostico-ia', nome:S.nome, whatsapp:S.whats, email:S.email, ...S.a};
+}
+// Grava em segundo plano: o resultado aparece na hora. Se o servidor recusar, volta ao contato com a mensagem.
+function salvar(){
+  S.erro = ''; S.erroAgenda = ''; S.slots = null;
+  const p = S.lead = api('lead', {respostas: respostas(), attribution, context: metaContext()});
+  p.then(j => {
+    if (S.lead !== p) return;
+    if (j.event_ids && j.event_ids.lead) once('generate_lead', () => track('generate_lead', {event_id: j.event_ids.lead}));
+    carregarAgenda();
+  }, err => {
+    if (S.lead !== p) return;
+    S.lead = null; S.erro = err.message; ir(TELAS.indexOf(/: nome$/.test(err.message) ? 'nome' : 'contato'));
+  });
+}
+async function carregarAgenda(){
+  let lista;
+  try { lista = (await api('slots')).slots || []; S.erroAgenda = ''; }
+  catch (err) { S.erroAgenda = err.message; if (TELAS[S.i] === 'agenda') ir(S.i); return; }
+  for (const k of Object.keys(SLOTS)) delete SLOTS[k];
+  for (const s of lista) (SLOTS[s.day] ||= []).push({h: horaBR(s.start), start: s.start});
+  S.slots = lista;
+  if (TELAS[S.i] === 'agenda') ir(S.i);
+}
+async function marcar(btn){
+  const slot = SLOTS[S.dia]?.find(x => x.h === S.hora);
+  if (!slot) return;
+  btn.disabled = true; S.erro = '';
+  try {
+    const j = await api('book', {start: slot.start, context: metaContext()});
+    if (j.schedule_event_id) once('schedule', () => track('schedule', {event_id: j.schedule_event_id}));
+    S.quando = j.quando; S.whatsapp = j.whatsapp; S.dry = !!j.dry;
+    ir(TELAS.indexOf('fim'));
+  } catch (err) {
+    S.erro = err.message;
+    if (err.status === 409 && /ocupado/.test(err.message)) { S.hora = ''; S.slots = null; ir(S.i); await carregarAgenda(); return; }
+    ir(S.i);
+  }
+}
+
+function confere(input){
+  const caixa = input.closest('.field,.aceite');
+  const erro = input.type === 'checkbox' ? !input.checked : REGRAS[input.name](input.value);
+  caixa.classList.toggle('bad', !!erro);
+  input.setAttribute('aria-invalid', !!erro);
+  const msg = caixa.querySelector('.msg');
+  if (msg) msg.textContent = (erro || '').trim();
+  return !erro;
+}
+
+main.addEventListener('input', e => {
+  const i = e.target;
+  if (i.name === 'whats') {
+    const d = i.value.replace(/\D/g, '').replace(/^55(?=\d{11})/, '').slice(0, 11);
+    i.value = d.length < 3 ? d : `(${d.slice(0, 2)}) ${d.length <= 7 ? d.slice(2) : d.slice(2, 7) + '-' + d.slice(7)}`;
+  }
+  if (i.closest('.bad')) confere(i);
+});
+
+main.addEventListener('submit', e => {
+  e.preventDefault();
+  const campos = [...e.target.querySelectorAll('input')];
+  const ruins = campos.filter(i => !confere(i));
+  if (ruins.length) return ruins[0].focus();
+  campos.forEach(i => { if (i.type !== 'checkbox') S[i.name] = i.value.trim(); });
+  if (TELAS[S.i] === 'contato') salvar();
+  ir(S.i + 1);
+});
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-segue],a');
+  if (!t) return;
+  const d = t.dataset;
+  if (t.matches('a')) return;
+  if ('o' in d) {
+    if (e.detail > 1) return; // o segundo toque de um toque duplo não responde a pergunta seguinte
+    const p = CFG.perguntas.find(x => x.id === TELAS[S.i]);
+    S.a[p.id] = +d.o;
+    once('form_start', () => track('form_start'));
+    document.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', b === t));
+    medidor(p.id);
+    clearTimeout(timer);
+    timer = setTimeout(() => ir(S.i + 1), 250); // tempo de ver a opção marcada
+    return;
+  }
+  if ('voltar' in d) { let i = S.i - 1; while (TELAS[i][0] === 'M') i--; return ir(i); }
+  if ('segue' in d) return ir(S.i + 1);
+  if ('agenda' in d) { S.erro = ''; return ir(TELAS.indexOf('agenda')); }
+  if ('marcar' in d) return marcar(t);
+  if ('recarregar' in d) { S.erroAgenda = ''; ir(S.i); return carregarAgenda(); }
+  if (d.d) { S.dia = d.d; if (!SLOTS[S.dia].some(x => x.h === S.hora)) S.hora = ''; return ir(S.i); }
+  if (d.h) { S.hora = d.h; return ir(S.i); }
+  if (d.partilhar) {
+    const dado = {text:`Minha empresa está no nível ${d.partilhar} de 5 em IA. E a sua?`, url:location.href.split('#')[0]};
+    return navigator.share ? navigator.share(dado).catch(() => {}) : navigator.clipboard?.writeText(`${dado.text} ${dado.url}`);
+  }
+});
+
+ir(0);
+</script>
+</body>
+</html>
