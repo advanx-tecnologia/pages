@@ -339,7 +339,7 @@ function resultado(){
 const vistas = {
   abertura: () => `<div class="hero">
     <span class="ass">Rafael</span>${VALENTE}<img class="p" src="assets/rosto.webp" alt="Rafael Valente" width="900" height="900"><div class="v"></div>
-    <div class="c"><h1>Sua empresa está usando IA do jeito certo?</h1><p>Responda 15 perguntas rápidas e veja em que nível sua empresa está, onde o tempo e o dinheiro estão escapando e por onde começar.</p><p class="meta">São 4 etapas. Leva uns 3 minutos.</p><button class="cta" type="button" data-segue>Começar o diagnóstico</button></div></div>`,
+    <div class="c"><h1>Como você quer usar IA no seu negócio?</h1><p>Escolha se você quer implementar IA na sua empresa ou aprender a usar. Vamos seguir pelo caminho que faz sentido para você.</p><button class="cta" type="button" data-segue>Começar o diagnóstico</button></div></div>`,
 
   nome: () => `<div class="screen duas"><div class="lado"><h2 tabindex="-1">Antes de tudo: como posso te chamar?</h2></div>
     <div class="lado"><form novalidate>${campo('nome', 'Seu primeiro nome', 'autocomplete="given-name" maxlength="40" enterkeyhint="next"')}<p class="msg" role="alert">${esc(S.erro)}</p><button class="cta">Continuar</button></form></div></div>`,
@@ -379,8 +379,8 @@ const vistas = {
 
   // Sem preço no final "sozinho": copy de venda da comunidade ainda não aprovada.
   fimA: () => { const perto = S.formato !== 'Sozinho, no meu ritmo';
-    // atalho: texto pré-preenchido provisório, trocar quando a copy for aprovada.
-    const msg = `Oi, Rafael! Sou ${S.nome}. Fiz o diagnóstico de IA e quero aprender a usar IA (${S.formato.toLowerCase()}).`;
+    const msg = perto ? `Oi! Sou ${S.nome} e quero aprender a usar IA com acompanhamento de perto. Quero conversar sobre a mentoria individual.`
+      : `Oi! Sou ${S.nome} e quero aprender a usar IA no meu ritmo. Quero conversar sobre a comunidade.`;
     return `<div class="screen fim"><div class="moeda">${svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</div><h2 tabindex="-1">${perto ? 'Combinado' : 'Recebido'}, ${esc(S.nome)}.</h2>
     ${perto ? '<p>Você prefere aprender com acompanhamento de perto. O Rafael vai chamar você no WhatsApp para conversar sobre a mentoria individual.</p>' : ''}
     <a class="cta" href="https://wa.advanx.com.br/r?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Conversar no WhatsApp</a>
