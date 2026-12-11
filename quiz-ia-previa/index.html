@@ -218,7 +218,8 @@ const WA = '5571981897865';
 const GRUPO = 'https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ'; // grupo "IA para negócios"
 // Backend: servico/quiz.js (rotas /quiz/lead, /quiz/slots, /quiz/book). O sid desta visita é a chave única nos dois bancos.
 const API = 'https://cs.advanx.com.br/api/implementacao-ia/quiz/';
-let SID = crypto.randomUUID(); // trocado pelo da trava ao retomar a agenda (mesma sessão no servidor)
+// Criado antes de qualquer envio e guardado só nesta aba: é o Bearer da agenda. Recarregar reenvia com a mesma chave e o servidor deduplica.
+const SID = (() => { try { return sessionStorage.getItem('quiz-ia-sid') || (sessionStorage.setItem('quiz-ia-sid', crypto.randomUUID()), sessionStorage.getItem('quiz-ia-sid')); } catch { return crypto.randomUUID(); } })();
 const ATTR = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','gbraid','wbraid'];
 const attribution = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => ATTR.includes(k)).map(([k,v]) => [k, v.slice(0,250)]));
 function metaContext(){
@@ -384,17 +385,23 @@ function render(dir=1){
   scrollTo(0,0); chrome(); busy = false;
   if ($('#mes') && days().length) $('#mes').textContent = fmt(S.a.dia ? new Date(S.a.dia + 'T12:00:00-03:00') : days()[0],{month:'long',year:'numeric'});
   if (S.i >= 0) (matchMedia('(pointer:fine)').matches && $('input:not([hidden])', el) && !$('form[hidden]', el) ? $('input', el) : $('h1,h2', el)).focus({preventScroll:true});
-  if (S.i >= p.length) { celebrate(el); if (ler()?.sid === SID) travar('final'); }
+  if (S.i >= p.length) { celebrate(el); if (ler(sessionStorage)) travar('final'); }
 }
 
-// Trava contra lead duplicado: depois do lead salvo, recarregar, outra aba ou reabrir retoma a agenda (mesmo SID) ou mostra o final.
-// Guarda só escolhas sem dado pessoal; a confirmação restaurada é genérica (sem nome, telefone ou e-mail).
+// Trava contra lead duplicado. Só escolhas, sem dado pessoal nem SID (a confirmação restaurada é genérica).
+// sessionStorage (esta aba): retoma a agenda ou o final. localStorage (outras abas e visitas): só o final genérico, sem agenda.
 const FINAL = 'quiz-ia-final';
-function ler(){ try { return JSON.parse(localStorage.getItem(FINAL)); } catch { return null; } }
-function travar(tipo){ const {p1, quando, formato, dia, hora} = S.a; try { localStorage.setItem(FINAL, JSON.stringify({tipo, sid:SID, a:{p1, quando, formato, dia, hora}, done:[...S.done]})); } catch {} }
-function travado(){ const f = ler(); if (!f?.sid || !f.a?.p1) return ''; SID = f.sid; S.a = f.a; S.done = new Set(f.done); S.fixo = true;
+function ler(store = localStorage){ try { return JSON.parse(store.getItem(FINAL)); } catch { return null; } }
+function gravar(store, v){ try { v ? store.setItem(FINAL, JSON.stringify(v)) : store.removeItem(FINAL); } catch {} }
+const escolhas = a => ({p1:a.p1, quando:a.quando, formato:a.formato, dia:a.dia, hora:a.hora});
+function travar(tipo){ const v = {tipo, a:escolhas(S.a), done:[...S.done]}; gravar(sessionStorage, v); gravar(localStorage, {...v, tipo:'final'}); }
+function travado(){ const f = ler(sessionStorage) || ler(localStorage);
+  if (!['agenda', 'final'].includes(f?.tipo) || !f.a?.p1) return '';
+  S.a = f.a; S.done = new Set(f.done); S.fixo = true;
   S.i = f.tipo === 'agenda' ? path().indexOf('agenda') : path().length; return f.tipo; }
-// Web Locks serializa o envio entre abas; sem suporte, envia direto.
+// Trava de versões anteriores (com SID ou dado pessoal): vira final genérico; sem p1, sai.
+{ const f = ler(); if (f && f.tipo !== 'enviando') gravar(localStorage, f.a?.p1 ? {tipo:'final', a:escolhas(f.a), done:Array.isArray(f.done) ? f.done : []} : null); }
+// Web Locks serializa o envio entre abas; sem suporte, a marca "enviando" gravada antes do POST cobre a corrida.
 const comTrava = fn => navigator.locks ? navigator.locks.request('quiz-ia-lead', fn) : fn();
 
 function go(to){
@@ -519,14 +526,20 @@ function respostas(){
 function salvar(){
   S.erro = ''; const dados = path().indexOf('dados');
   const p = S.lead = comTrava(async () => {
-    const f = ler(); if (f && (f.tipo === 'final' || f.sid !== SID)) return {restaurar:true}; // outra aba já enviou
-    const j = await api('lead', {respostas: respostas(), attribution, context: metaContext()});
+    const f = ler(), meu = ler(sessionStorage);
+    // Outra aba já enviou ou está enviando (marca de 2 min: se a aba fechou no meio, não trava o lead para sempre).
+    if (f && meu?.n !== f.n && (f.tipo !== 'enviando' || Date.now() - f.ts < 120000)) return {restaurar:true};
+    const v = {tipo:'enviando', n:crypto.randomUUID(), ts:Date.now()};
+    gravar(localStorage, v); gravar(sessionStorage, v);
+    let j;
+    try { j = await api('lead', {respostas: respostas(), attribution, context: metaContext()}); }
+    catch (err) { gravar(localStorage, null); gravar(sessionStorage, null); throw err; }
     travar(S.a.p1 === 'Implementar' && !pesquisando() ? 'agenda' : 'final');
     return j;
   });
   p.then(j => {
     if (S.lead !== p) return;
-    if (j.restaurar) { const ir = () => { if (busy) return setTimeout(ir, 100); if (travado() === 'agenda') carregarAgenda(); render(1); }; return ir(); }
+    if (j.restaurar) { const ir = () => { if (busy) return setTimeout(ir, 100); const t = travado(); if (!t) { S.fixo = true; S.i = path().length; } if (t === 'agenda') carregarAgenda(); render(1); }; return ir(); }
     if (j.event_ids && j.event_ids.lead) once('generate_lead', () => track('generate_lead', {event_id: j.event_ids.lead, caminho: S.a.p1}));
     if (S.a.p1 === 'Implementar' && !pesquisando()) carregarAgenda();
   }, err => {
