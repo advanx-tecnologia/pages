@@ -172,6 +172,10 @@ form,.col{display:flex;flex-direction:column;gap:14px}
 .chamada{background:var(--ink);color:var(--choc);border-radius:26px;padding:28px 22px;display:flex;flex-direction:column;justify-content:center;gap:14px}
 .chamada .cta{background:var(--choc);color:var(--ink);box-shadow:none;margin-top:6px}
 .chamada .garantia{font-weight:600;font-size:19px}
+.proximo{grid-column:1/-1;position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-radius:22px;background:var(--ink);color:var(--choc);box-shadow:0 20px 50px -18px #000}
+.proximo p{font-size:16px;line-height:1.4}
+.proximo .cta{background:var(--choc);color:var(--ink);box-shadow:none;min-height:54px}
+@media(min-width:700px){.proximo{flex-direction:row;align-items:center;gap:24px;padding:18px 22px 18px 28px}.proximo p{flex:1;font-size:17px}.proximo .cta{width:auto;flex:none}}
 .partilha{display:flex;flex-direction:column;align-items:center;gap:14px}
 .cartao{width:100%;max-width:340px;aspect-ratio:4/5;border-radius:22px;border:1px solid var(--line);background:url(assets/reboco.webp) 0 0/600px,radial-gradient(110% 80% at 50% 30%,var(--luz),var(--choc) 55%,var(--bg));background-blend-mode:soft-light,normal;padding:7%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:6px;box-shadow:0 40px 70px -35px #000}
 .cartao .ass{font-size:25px}
@@ -209,8 +213,8 @@ form,.col{display:flex;flex-direction:column;gap:14px}
 .fim p{font-size:19px;max-width:26em}
 .fim .moeda svg{width:56px;height:56px}
 .fim .cta{max-width:440px;margin-top:14px;text-decoration:none}
-.volta{grid-column:1/-1;max-width:30em;margin:0 auto 18px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;text-align:center;font-size:17px;color:var(--muted)}
-.volta b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink);margin-bottom:4px}
+.retorno{grid-column:1/-1;max-width:30em;margin:0 auto 18px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;text-align:center;font-size:17px;color:var(--muted)}
+.retorno b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink);margin-bottom:4px}
 .cta.sec{margin-top:10px}
 
 .screen>*,.res>*{animation:sobe .6s var(--ease) both}
@@ -279,10 +283,11 @@ async function api(route, body){
   return j;
 }
 
-const TELAS = ['abertura', 'nome', 'caminho', ...CFG.etapas.flatMap((_, e) => [...CFG.perguntas.filter(p => p.e === e).map(p => p.id), 'M' + e]), 'contato', 'resultado', 'agenda', 'fim', 'contatoA', 'formato', 'fimA'];
+const TELAS = ['abertura', 'nome', 'caminho', ...CFG.etapas.flatMap((_, e) => [...CFG.perguntas.filter(p => p.e === e).map(p => p.id), 'M' + e]), 'contato', 'insta', 'resultado', 'agenda', 'fim', 'contatoA', 'formato', 'fimA'];
+const COMUNIDADE = 'https://pay.cakto.com.br/w5kktuq_1450297';
 const GRUPO = 'https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ'; // grupo "IA para negócios"
 const opcoes = (attr, lista, marcada) => `<div class="opts" role="group">${lista.map(([v, t]) => `<button type="button" class="opt" ${attr}="${v}" aria-pressed="${marcada === v}"><span>${t}</span><i></i></button>`).join('')}</div>`;
-const S = {i:0, a:{}, nome:'', whats:'', email:'', dia:'', hora:'', lead:null, erro:'', erroAgenda:'', slots:null, dry:false, quando:null, whatsapp:'', formato:'', volta:false};
+const S = {i:0, a:{}, nome:'', whats:'', email:'', dia:'', hora:'', lead:null, erro:'', erroAgenda:'', slots:null, dry:false, quando:null, insta:'', P14outro:'', whatsapp:'', formato:'', volta:false};
 let timer;
 
 const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
@@ -312,7 +317,7 @@ function radar(c, rotulos){
 }
 
 // Contato já existente no CRM (T171, CONTEUDO-v2 0.1): só o nome digitado agora; o servidor devolve apenas retorno true/false.
-const volta = () => S.volta ? `<p class="volta" role="status"><b>Bom te ver aqui de novo, ${esc(S.nome)}.</b>Seu contato já passou por aqui. Vamos continuar de onde você está agora.</p>` : "";
+const volta = () => S.volta ? `<p class="retorno" role="status"><b>Bom te ver aqui de novo, ${esc(S.nome)}.</b>Seu contato já passou por aqui. Vamos continuar de onde você está agora.</p>` : "";
 
 function resultado(){
   const c = calculo(), [nivelNome, nivelTexto] = CFG.niveis[c.nivel - 1], nome = esc(S.nome);
@@ -335,17 +340,18 @@ function resultado(){
   <section class="chamada"><h3>Quer ver isso funcionando na sua empresa?</h3>
     <p>Na Implementação de IA, a gente coloca a IA para trabalhar no seu negócio. Não é curso nem plataforma para você se virar. São 4 encontros individuais e 3 meses de suporte no WhatsApp.</p>
     <p class="garantia">Implementação em até 30 dias ou o dinheiro de volta.</p>
-    <p>O primeiro passo é uma conversa de diagnóstico, onde olhamos o seu resultado e mostramos onde a IA dá mais lucro, menos custo ou os dois, no seu caso.</p>
-    <button class="cta" type="button" data-agenda>${botao}</button></section>
+    <p>O primeiro passo é uma conversa de diagnóstico, onde olhamos o seu resultado e mostramos onde a IA dá mais lucro, menos custo ou os dois, no seu caso.</p></section>
   <section class="partilha"><div class="cartao"><span class="ass">Rafael</span>${VALENTE}<strong>${nome}<br>Nível ${c.nivel}: ${nivelNome}</strong>${radar(c, false)}<p>Minha empresa está no nível ${c.nivel} de 5 em IA. E a sua?</p></div>
     <button class="cta" type="button" data-partilhar="${c.nivel}">Compartilhar</button></section>
+  <aside class="proximo" aria-label="Próximo passo"><p><b>Próximo passo:</b> 30 minutos com o Rafael olhando o seu resultado. Você sai sabendo por onde a IA começa na sua empresa.</p>
+    <button class="cta" type="button" data-agenda>${botao}</button></aside>
   </div>`;
 }
 
 const vistas = {
   abertura: () => `<div class="hero">
     <span class="ass">Rafael</span>${VALENTE}<img class="p" src="assets/rosto.webp" alt="Rafael Valente" width="900" height="900"><div class="v"></div>
-    <div class="c"><h1>Como você quer usar IA no seu negócio?</h1><p>Escolha se você quer implementar IA na sua empresa ou aprender a usar. Vamos seguir pelo caminho que faz sentido para você.</p><button class="cta" type="button" data-segue>Começar o diagnóstico</button></div></div>`,
+    <div class="c"><h1>Descubra onde aplicar IA para acelerar seu resultado</h1><p>Quem usa IA autônoma reduz gastos em até 40% e gera até 30% a mais de margem. Vamos começar o seu diagnóstico?</p><button class="cta" type="button" data-segue>Começar o diagnóstico</button></div></div>`,
 
   nome: () => `<div class="screen duas"><div class="lado"><h2 tabindex="-1">Antes de tudo: como posso te chamar?</h2></div>
     <div class="lado"><form novalidate>${campo('nome', 'Seu primeiro nome', 'autocomplete="given-name" maxlength="40" enterkeyhint="next"')}<p class="msg" role="alert">${esc(S.erro)}</p><button class="cta">Continuar</button></form></div></div>`,
@@ -357,7 +363,13 @@ const vistas = {
     ${campo('email', 'E-mail', 'type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120"')}
     <label class="aceite"><input type="checkbox" name="aceite" required><span>Aceito receber meu diagnóstico e o contato da equipe do Rafael Valente por WhatsApp e e-mail. Posso pedir para sair quando quiser. <a href="https://advanx.com.br/privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label>
     <p class="msg" role="alert">${esc(S.erro)}</p>
-    <button class="cta">Ver meu resultado</button><p class="mini">Seus dados ficam só com a gente.</p></form></div>`,
+    <button class="cta">Continuar</button><p class="mini">Seus dados ficam só com a gente.</p></form></div>`,
+
+  insta: () => `<div class="fundo" aria-hidden="true" inert>${resultado()}</div>
+    <div class="screen porta"><form class="caixa" novalidate><h2 tabindex="-1">Para personalizar seu diagnóstico, qual é o seu @?</h2>
+    ${campo('insta', 'Seu @ no Instagram', 'autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" enterkeyhint="done"')}
+    <p class="msg" role="alert">${esc(S.erro)}</p>
+    <button class="cta">Ver meu resultado</button></form></div>`,
 
   resultado,
 
@@ -383,13 +395,13 @@ const vistas = {
   formato: () => `<div class="screen duas"><div class="lado"><h2 tabindex="-1">Como você prefere aprender?</h2></div>
     ${opcoes('data-formato', [['Sozinho, no meu ritmo', 'Sozinho, no meu ritmo'], ['Com alguém me acompanhando de perto', 'Com alguém me acompanhando de perto']], S.formato)}</div>`,
 
-  // Sem preço no final "sozinho": copy de venda da comunidade ainda não aprovada.
   fimA: () => { const perto = S.formato !== 'Sozinho, no meu ritmo';
     const msg = perto ? `Oi! Sou ${S.nome} e quero aprender a usar IA com acompanhamento de perto. Quero conversar sobre a mentoria individual.`
       : `Oi! Sou ${S.nome} e quero aprender a usar IA no meu ritmo. Quero conversar sobre a comunidade.`;
     return `<div class="screen fim">${volta()}<div class="moeda">${svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</div><h2 tabindex="-1">${perto ? 'Combinado' : 'Recebido'}, ${esc(S.nome)}.</h2>
-    ${perto ? '<p>Você prefere aprender com acompanhamento de perto. O Rafael vai chamar você no WhatsApp para conversar sobre a mentoria individual.</p>' : ''}
-    <a class="cta" href="https://wa.advanx.com.br/r?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+    ${perto ? '<p>Você prefere aprender com acompanhamento de perto. O Rafael vai chamar você no WhatsApp para conversar sobre a mentoria individual.</p>'
+      : `<p>Comunidade: <b>R$ 297,90</b> ou 12x de R$ 30,77.</p><a class="cta" href="${COMUNIDADE}" target="_blank" rel="noopener">Entrar na comunidade</a>`}
+    <a class="cta${perto ? '' : ' sec'}" href="https://wa.advanx.com.br/r?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Conversar no WhatsApp</a>
     <a class="cta sec" href="${GRUPO}" target="_blank" rel="noopener">Entrar no grupo de aulas ao vivo</a></div>`; },
 
   fim: () => `<div class="screen fim"><div class="moeda">${svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</div><h2 tabindex="-1">Tudo certo, ${esc(S.nome)}</h2>
@@ -404,7 +416,8 @@ const msgWhats = () => { const c = calculo(); return `${S.dry ? "[Simulação, s
 function pergunta(p){
   const q = texto(p.q), dada = S.a[p.id];
   return `<div class="screen duas"><div class="lado"><h2 class="${q.length > 70 ? 'longa' : ''}" tabindex="-1">${q}</h2></div>
-    <div class="opts" role="group">${p.o.map((o, i) => `<button type="button" class="opt" data-o="${i}" aria-pressed="${dada === i}"><span>${o.t}</span><i></i></button>`).join('')}</div></div>`;
+    <div class="opts" role="group">${p.o.map((o, i) => `<button type="button" class="opt" data-o="${i}" aria-pressed="${dada === i}"><span>${o.t}</span><i></i></button>`).join('')}
+    ${p.o[dada]?.outro ? `<form novalidate>${campo(p.id + 'outro', 'O que seria?', 'maxlength="80" enterkeyhint="next"')}<button class="cta">Continuar</button></form>` : ''}</div></div>`;
 }
 function medalha(e){
   const et = CFG.etapas[e];
@@ -438,13 +451,17 @@ function ir(i){
 
 // Mesma lista do servidor (servico/quiz.js).
 const DDDS = new Set('11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' '));
+const arroba = v => v.trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/^@+/, '').replace(/[/?].*$/, '');
 const REGRAS = {
   nome: v => v.trim().length > 1 ? '' : ' ',
+  insta: v => /^[A-Za-z0-9._]{1,30}$/.test(arroba(v)) ? '' : 'Digite o seu @ do Instagram, só letras, números, ponto ou _.',
+  P14outro: v => v.trim().length >= 3 ? '' : 'Escreva em poucas palavras.',
   whats: v => { const d = v.replace(/\D/g, '').replace(/^55(?=\d{11}$)/, ''); return /^[1-9]{2}9\d{8}$/.test(d) && DDDS.has(d.slice(0, 2)) && !/^(\d)\1+$/.test(d.slice(2)) ? '' : TELAS[S.i] === 'contatoA' ? 'Digite um celular com DDD.' : 'Esse número parece incompleto. Confere o DDD?'; },
   email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Esse e-mail parece ter algum erro de digitação.',
 };
 function respostas(){
-  return {jogo:'diagnostico-ia', nome:S.nome, whatsapp:S.whats, email:S.email, ...S.a};
+  const outro = CFG.perguntas.find(p => p.id === 'P14').o[S.a.P14]?.outro;
+  return {jogo:'diagnostico-ia', nome:S.nome, whatsapp:S.whats, email:S.email, insta2:'@' + arroba(S.insta), ...S.a, ...(outro ? {P14outro:S.P14outro} : {})};
 }
 // Grava em segundo plano: o resultado aparece na hora. Se o servidor recusar, volta ao contato com a mensagem.
 // curto: caminho Aprender, só contato + formato (servico/quiz.js marca caminho-aprender + a escolha).
@@ -455,13 +472,13 @@ function salvar(curto){
   p.then(j => {
     if (S.lead !== p) return;
     S.volta = !!j.retorno;
-    if (S.volta && TELAS[S.i] === "resultado" && !main.querySelector(".volta")) main.querySelector(".res")?.insertAdjacentHTML("afterbegin", volta());
+    if (S.volta && TELAS[S.i] === "resultado" && !main.querySelector(".retorno")) main.querySelector(".res")?.insertAdjacentHTML("afterbegin", volta());
     if (j.event_ids && j.event_ids.lead) once('generate_lead', () => track('generate_lead', {event_id: j.event_ids.lead}));
     if (curto) { S.lead = null; return ir(TELAS.indexOf('fimA')); } // só avança com o lead gravado
     carregarAgenda();
   }, err => {
     if (S.lead !== p) return;
-    S.lead = null; S.erro = err.message; ir(TELAS.indexOf(/: nome$/.test(err.message) ? 'nome' : curto ? 'contatoA' : 'contato'));
+    S.lead = null; S.erro = err.message; ir(TELAS.indexOf(/: nome$/.test(err.message) ? 'nome' : /: insta2$/.test(err.message) ? 'insta' : /: P14/.test(err.message) ? 'P14' : curto ? 'contatoA' : 'contato'));
   });
 }
 async function carregarAgenda(){
@@ -514,7 +531,8 @@ main.addEventListener('submit', e => {
   const ruins = campos.filter(i => !confere(i));
   if (ruins.length) return ruins[0].focus();
   campos.forEach(i => { if (i.type !== 'checkbox') S[i.name] = i.value.trim(); });
-  if (TELAS[S.i] === 'contato') salvar();
+  if (S.nome) S.nome = S.nome.toLocaleLowerCase('pt-BR').replace(/(^|[\s'-])(\p{L})/gu, (_, a, b) => a + b.toLocaleUpperCase('pt-BR'));
+  if (TELAS[S.i] === 'insta') salvar();
   ir(S.i + 1);
 });
 
@@ -531,6 +549,7 @@ document.addEventListener('click', e => {
     document.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', b === t));
     medidor(p.id);
     clearTimeout(timer);
+    if (p.o[+d.o].outro) { ir(S.i); return main.querySelector('form input')?.focus(); }
     timer = setTimeout(() => ir(S.i + 1), 250); // tempo de ver a opção marcada
     return;
   }

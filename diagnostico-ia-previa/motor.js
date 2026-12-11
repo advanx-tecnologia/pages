@@ -22,7 +22,7 @@ const CFG = (() => {
       o('6 a 20', {peso:13, calc:6}, 'Nesse tamanho, o que não está escrito começa a se perder entre as pessoas.'),
       o('21 a 100', {peso:17, calc:21}, 'Com esse time, um ganho pequeno por pessoa vira muito no fim do mês.'),
       o('Mais de 100', {peso:20, calc:101}, 'Nessa escala, qualquer tarefa repetida se multiplica por cem.')]},
-    {id:'P3', e:0, q:'Quanto a empresa fatura por mês, mais ou menos?', o:[
+    {id:'P3', e:0, q:'Quanto você fatura em média por mês?', o:[
       o('Até R$ 20 mil', {peso:3}, 'Fase de crescer. Aqui, cada contato que vira venda pesa.'),
       o('R$ 20 mil a R$ 100 mil', {peso:10}, 'Negócio rodando. Agora é fazer render mais sem aumentar o custo.'),
       o('R$ 100 mil a R$ 500 mil', {peso:18}, a => a.P2 === 1 ? 'Faturamento alto para um time desse tamanho. Tem gente fazendo muito.' : 'Operação séria. Aqui, minutos perdidos viram dinheiro perdido.'),
@@ -72,7 +72,7 @@ const CFG = (() => {
       o('Quase nunca', {nota:5}, 'Aqui costuma estar um dos maiores vazamentos.')]},
     {id:'P12', e:3, q:'Como a IA entra no seu negócio hoje?', o:[
       o('A IA já faz tarefas sozinha no negócio', {nota:95}, 'Você está à frente. Agora é ampliar.'),
-      o('O time usa ChatGPT ou parecido todo dia', {nota:60}, 'Bom começo. Mas cada um usando do seu jeito ainda não vira processo.'),
+      o('O time usa ChatGPT, Claude ou parecido todo dia', {nota:60}, 'Bom começo. Mas cada um usando do seu jeito ainda não vira processo.'),
       o('Uso de vez em quando, sozinho', {nota:30}, 'Você já viu do que ela é capaz. Falta colocar para trabalhar.'),
       o('Ainda não uso', {nota:5}, 'Tudo bem. Muita empresa está nesse ponto, e é o ponto de partida mais simples.')]},
     {id:'P13', e:3, q:'Onde ficam as informações de clientes e vendas?', o:[
@@ -80,15 +80,17 @@ const CFG = (() => {
       o('Em planilhas', {nota:50}, 'Dá para trabalhar. Só não conversa sozinho com o resto.'),
       o('Espalhadas entre WhatsApp, e-mail e papel', {nota:20}, 'Então ninguém tem a foto inteira do cliente.'),
       o('Não guardo de forma organizada', {nota:5}, 'Começar por aqui muda muita coisa depois.')]},
-    {id:'P14', e:3, q:'Se a IA resolvesse uma coisa na sua empresa, qual seria?', o:[
+    {id:'P14', e:3, q:'Se pudéssemos resolver uma coisa, o que seria?', o:[
       o('Vender mais', {meta:'lista'}, 'Então vamos olhar para quem chega e para quem some.'),
       o('Gastar menos tempo e dinheiro', {meta:'financeiro'}, 'Então vamos olhar para o que o time repete toda semana.'),
       o('Os dois', {meta:'sdr'}, 'Mais lucro e menos custo. Dá para atacar os dois.'),
-      o('Organizar a casa antes de crescer', {meta:'crm'}, 'Faz sentido. Crescer bagunçado custa caro.')]},
+      o('Organizar a casa antes de crescer', {meta:'crm'}, 'Faz sentido. Crescer bagunçado custa caro.'),
+      o('Outro', {outro:true}, 'Anotado. Vamos olhar isso com você.')]},
     {id:'P15', e:3, q:'Quando você quer ver isso funcionando?', o:[
-      o('Quero começar este mês', {peso:15}, 'Então vale ver seu resultado com calma agora.'),
-      o('Nos próximos 3 meses', {peso:9}, 'Dá tempo de planejar direito.'),
-      o('Só estou pesquisando', {peso:2}, 'Tudo bem. O diagnóstico já te mostra o mapa.')]},
+      o('O quanto antes', {peso:15, urg:'Já'}, 'Então vale ver seu resultado com calma agora.'),
+      o('Este mês', {peso:15, urg:'Este mês'}, 'Então vale ver seu resultado com calma agora.'),
+      o('Nos próximos 3 meses', {peso:9, urg:'Próximos 90 dias'}, 'Dá tempo de planejar direito.'),
+      o('Só estou pesquisando', {peso:2, urg:'Só pesquisando'}, 'Tudo bem. O diagnóstico já te mostra o mapa.')]},
   ];
 
   const agentes = {
@@ -150,7 +152,7 @@ function calcular(a){
   const pega = (lista, n) => { for (const k of lista) if (n && !agentes.includes(k)) { agentes.push(k); n--; } return n; };
   pega(gargalo.ag, 2);
   if (pega(segundo.ag, 1)) pega(terceiro.ag, 1);
-  if (pega([r('P14').meta], 1)) pega(terceiro.ag, 1);
+  if (pega([r('P14').meta].filter(Boolean), 1)) pega(terceiro.ag, 1); // "Outro" não tem agente próprio
 
   return {
     score, faixa, dims, media, nivel, gargalo, agentes,
