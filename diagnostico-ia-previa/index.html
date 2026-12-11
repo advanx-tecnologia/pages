@@ -603,7 +603,7 @@ ir(0);
     var v=i.value;i.value=v.slice(0,v.indexOf('@')+1)+o.getAttribute('data-d');
     fechar(i);i.focus();i.dispatchEvent(new Event('input',{bubbles:true}));
   }
-  d.addEventListener('focusin',function(e){if(eh(e.target))lista(e.target)});
+  d.addEventListener('focusin',function(e){if(eh(e.target))mostrar(e.target)});
   d.addEventListener('input',function(e){if(eh(e.target))mostrar(e.target)});
   d.addEventListener('focusout',function(e){if(eh(e.target))fechar(e.target)});
   d.addEventListener('keydown',function(e){
