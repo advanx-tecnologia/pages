@@ -51,11 +51,7 @@
         t.src=v;s=b.getElementsByTagName(e)[0];
         s.parentNode.insertBefore(t,s)}(window, document,'script',
         'https://connect.facebook.net/en_US/fbevents.js');
-
-        if (typeof META_PIXEL_ID !== 'undefined' && META_PIXEL_ID) {
-            fbq('init', META_PIXEL_ID);
-            fbq('track', 'PageView');
-        }
+        // T125: init e PageView vêm só da tag 15 do GTM-KXPZNRHK; aqui fica o stub para os eventos da página
     </script>
 
     <!-- Google Analytics 4 (gtag.js) -->
