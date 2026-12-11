@@ -41,6 +41,8 @@
     f.style.setProperty('--x', x + 'px'); f.style.setProperty('--y', y + 'px');
     ['raios', 'clarao', 'anel-f', 'anel-f'].forEach(c => f.append(el('i', c)));
     const n = innerWidth < 700 ? 34 : 60, cores = ['#f1e6d2', '#c8923e', '#d9ccb6', '#e2b46a'];
+    // na medalha a tela sai após CFG.medalhaMs e leva a festa junto: o confete termina antes (atraso até 500 ms + queda)
+    const ritmo = tela.matches('.premio') ? Math.min(1, (CFG.medalhaMs - 600) / 2400) : 1;
     for (let i = 0; i < n; i++) {
       const p = el('i', 'papel'), ang = Math.random() * Math.PI * 2, raio = 90 + Math.random() * Math.min(innerWidth * .55, 460);
       const dx = Math.cos(ang) * raio, dy = Math.sin(ang) * raio * .8 - 60, gira = Math.random() * 900 - 450;
@@ -50,7 +52,7 @@
         {transform: 'translate(0,0) rotate(0deg) scale(.4)', opacity: 1},
         {transform: `translate(${dx}px,${dy}px) rotate(${gira}deg) scale(1)`, opacity: 1, offset: .4},
         {transform: `translate(${dx * 1.15}px,${dy + 220}px) rotate(${gira * 1.8}deg) scale(.8)`, opacity: 0},
-      ], {duration: 1500 + Math.random() * 900, delay: 380 + Math.random() * 120, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards'});
+      ], {duration: (1500 + Math.random() * 900) * ritmo, delay: 380 + Math.random() * 120, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards'});
     }
   }
 

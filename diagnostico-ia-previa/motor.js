@@ -121,7 +121,7 @@ const CFG = (() => {
     ['Negócio que roda com IA','A IA trabalha junto com o time em várias áreas, e as pessoas ficam com o que exige gente. É assim que a Advanx funciona hoje. Daqui, o jogo é ampliar.'],
   ];
 
-  return {etapas, perguntas, agentes, dims, niveis, semanas:4.33, fechamento:.10, tetoPerda:.40, medalhaMs:3500};
+  return {etapas, perguntas, agentes, dims, niveis, semanas:4.33, fechamento:.10, tetoPerda:.40, medalhaMs:2000};
 })();
 
 const num = v => Math.round(v).toLocaleString('pt-BR');
