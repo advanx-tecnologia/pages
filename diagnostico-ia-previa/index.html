@@ -400,7 +400,7 @@ const vistas = {
       : `Oi! Sou ${S.nome} e quero aprender a usar IA no meu ritmo. Quero conversar sobre a comunidade.`;
     return `<div class="screen fim">${volta()}<div class="moeda">${svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</div><h2 tabindex="-1">${perto ? 'Combinado' : 'Recebido'}, ${esc(S.nome)}.</h2>
     ${perto ? '<p>Você prefere aprender com acompanhamento de perto. O Rafael vai chamar você no WhatsApp para conversar sobre a mentoria individual.</p>'
-      : `<p>Comunidade: <b>R$ 297,90</b> ou 12x de R$ 30,77.</p><a class="cta" href="${COMUNIDADE}" target="_blank" rel="noopener">Entrar na comunidade</a>`}
+      : `<p>Comunidade: <b>R$&nbsp;297,90</b> ou 12x de R$&nbsp;30,77.</p><a class="cta" href="${COMUNIDADE}" target="_blank" rel="noopener">Entrar na comunidade</a>`}
     <a class="cta${perto ? '' : ' sec'}" href="https://wa.advanx.com.br/r?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Conversar no WhatsApp</a>
     <a class="cta sec" href="${GRUPO}" target="_blank" rel="noopener">Entrar no grupo de aulas ao vivo</a></div>`; },
 
