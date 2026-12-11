@@ -180,7 +180,7 @@ form,.col{display:flex;flex-direction:column;gap:14px}
 .cartao .r .forma{animation:none}
 .cartao strong{font:400 22px/1.2 var(--serif)}
 .cartao p{font-size:15px;max-width:17em}
-.partilha .cta{max-width:340px;background:rgba(241,230,210,.08);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cta.sec,.partilha .cta{max-width:340px;background:rgba(241,230,210,.08);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 @media(min-width:960px){
   .res{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:56px 40px 96px}
   .res .cab,.agentes,.secretaria{grid-column:1/-1}
@@ -208,6 +208,8 @@ form,.col{display:flex;flex-direction:column;gap:14px}
 .fim{justify-content:center;align-items:center;text-align:center}
 .fim p{font-size:19px;max-width:26em}
 .fim .moeda svg{width:56px;height:56px}
+.fim .cta{max-width:440px;margin-top:14px;text-decoration:none}
+.cta.sec{margin-top:10px}
 
 .screen>*,.res>*{animation:sobe .6s var(--ease) both}
 .screen>:nth-child(2),.res>:nth-child(2){animation-delay:.07s}
@@ -275,8 +277,10 @@ async function api(route, body){
   return j;
 }
 
-const TELAS = ['abertura', 'nome', ...CFG.etapas.flatMap((_, e) => [...CFG.perguntas.filter(p => p.e === e).map(p => p.id), 'M' + e]), 'contato', 'resultado', 'agenda', 'fim'];
-const S = {i:0, a:{}, nome:'', whats:'', email:'', dia:'', hora:'', lead:null, erro:'', erroAgenda:'', slots:null, dry:false, quando:null, whatsapp:''};
+const TELAS = ['abertura', 'nome', 'caminho', ...CFG.etapas.flatMap((_, e) => [...CFG.perguntas.filter(p => p.e === e).map(p => p.id), 'M' + e]), 'contato', 'resultado', 'agenda', 'fim', 'contatoA', 'formato', 'fimA'];
+const GRUPO = 'https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ'; // grupo "IA para negócios"
+const opcoes = (attr, lista, marcada) => `<div class="opts" role="group">${lista.map(([v, t]) => `<button type="button" class="opt" ${attr}="${v}" aria-pressed="${marcada === v}"><span>${t}</span><i></i></button>`).join('')}</div>`;
+const S = {i:0, a:{}, nome:'', whats:'', email:'', dia:'', hora:'', lead:null, erro:'', erroAgenda:'', slots:null, dry:false, quando:null, whatsapp:'', formato:''};
 let timer;
 
 const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
@@ -362,6 +366,26 @@ const vistas = {
     <button class="cta" type="button" data-marcar ${S.hora ? '' : 'disabled'}>Confirmar horário</button>
     <p class="mini">Seus dados do diagnóstico já vão junto. Não precisa preencher nada de novo.</p></div></div>`; },
 
+  caminho: () => `<div class="screen duas"><div class="lado"><h2 tabindex="-1">Como você quer usar a IA, ${esc(S.nome)}?</h2></div>
+    ${opcoes('data-caminho', [['implementar', 'Quero que alguém implemente IA na minha empresa'], ['aprender', 'Quero aprender a usar IA']])}</div>`,
+
+  contatoA: () => `<div class="screen duas"><div class="lado"><h2 tabindex="-1">Como posso falar com você, ${esc(S.nome)}?</h2></div>
+    <div class="lado"><form novalidate>${campo('whats', 'WhatsApp com DDD', 'type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16"')}
+    ${campo('email', 'E-mail', 'type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120"')}
+    <p class="msg" role="alert">${esc(S.erro)}</p><button class="cta">Continuar</button></form></div></div>`,
+
+  formato: () => `<div class="screen duas"><div class="lado"><h2 tabindex="-1">Como você prefere aprender?</h2></div>
+    ${opcoes('data-formato', [['Sozinho, no meu ritmo', 'Sozinho, no meu ritmo'], ['Com alguém me acompanhando de perto', 'Com alguém me acompanhando de perto']], S.formato)}</div>`,
+
+  // Sem preço no final "sozinho": copy de venda da comunidade ainda não aprovada.
+  fimA: () => { const perto = S.formato !== 'Sozinho, no meu ritmo';
+    // atalho: texto pré-preenchido provisório, trocar quando a copy for aprovada.
+    const msg = `Oi, Rafael! Sou ${S.nome}. Fiz o diagnóstico de IA e quero aprender a usar IA (${S.formato.toLowerCase()}).`;
+    return `<div class="screen fim"><div class="moeda">${svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</div><h2 tabindex="-1">${perto ? 'Combinado' : 'Recebido'}, ${esc(S.nome)}.</h2>
+    ${perto ? '<p>Você prefere aprender com acompanhamento de perto. O Rafael vai chamar você no WhatsApp para conversar sobre a mentoria individual.</p>' : ''}
+    <a class="cta" href="https://wa.advanx.com.br/r?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+    <a class="cta sec" href="${GRUPO}" target="_blank" rel="noopener">Entrar no grupo de aulas ao vivo</a></div>`; },
+
   fim: () => `<div class="screen fim"><div class="moeda">${svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</div><h2 tabindex="-1">Tudo certo, ${esc(S.nome)}</h2>
     ${S.dry ? `<p>Simulação: nenhum horário foi reservado (${S.quando.dia}, ${S.quando.data}, às ${S.quando.hora}).</p>` : `<p>Sua conversa de 30 minutos com o Rafael Valente ficou para ${S.quando.dia}, ${S.quando.data}, às ${S.quando.hora}.</p>`}
     <p>Para confirmar, abra o WhatsApp e envie a mensagem já preenchida.</p>
@@ -384,9 +408,9 @@ function medalha(e){
 
 function medidor(id){
   const p = CFG.perguntas.find(x => x.id === id), fim = id[0] === 'M';
-  top_.hidden = !(p || fim || id === 'nome' || id === 'agenda');
+  top_.hidden = !(p || fim || ['nome', 'agenda', 'caminho', 'contatoA', 'formato'].includes(id));
   const e = p ? p.e : fim ? +id[1] : 0;
-  $('.medidor').hidden = $('.etapa').hidden = id === 'agenda';
+  $('.medidor').hidden = $('.etapa').hidden = ['agenda', 'caminho', 'contatoA', 'formato'].includes(id);
   $('.medidor').innerHTML = CFG.etapas.map((_, i) => {
     const qs = CFG.perguntas.filter(x => x.e === i), n = qs.filter(x => S.a[x.id] !== undefined).length;
     return TELAS.indexOf('M' + i) <= S.i ? `<span class="seg feito">${svg(I.medalhas[i])}</span>` : `<span class="seg"><i style="transform:scaleX(${n / qs.length})"></i></span>`;
@@ -409,23 +433,25 @@ function ir(i){
 const DDDS = new Set('11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' '));
 const REGRAS = {
   nome: v => v.trim().length > 1 ? '' : ' ',
-  whats: v => { const d = v.replace(/\D/g, '').replace(/^55(?=\d{11}$)/, ''); return /^[1-9]{2}9\d{8}$/.test(d) && DDDS.has(d.slice(0, 2)) && !/^(\d)\1+$/.test(d.slice(2)) ? '' : 'Esse número parece incompleto. Confere o DDD?'; },
+  whats: v => { const d = v.replace(/\D/g, '').replace(/^55(?=\d{11}$)/, ''); return /^[1-9]{2}9\d{8}$/.test(d) && DDDS.has(d.slice(0, 2)) && !/^(\d)\1+$/.test(d.slice(2)) ? '' : TELAS[S.i] === 'contatoA' ? 'Digite um celular com DDD.' : 'Esse número parece incompleto. Confere o DDD?'; },
   email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Esse e-mail parece ter algum erro de digitação.',
 };
 function respostas(){
   return {jogo:'diagnostico-ia', nome:S.nome, whatsapp:S.whats, email:S.email, ...S.a};
 }
 // Grava em segundo plano: o resultado aparece na hora. Se o servidor recusar, volta ao contato com a mensagem.
-function salvar(){
+// curto: caminho Aprender, só contato + formato (servico/quiz.js marca caminho-aprender + a escolha).
+function salvar(curto){
   S.erro = ''; S.erroAgenda = ''; S.slots = null;
-  const p = S.lead = api('lead', {respostas: respostas(), attribution, context: metaContext()});
+  const r = curto ? {jogo:'diagnostico-ia', p1:'Aprender', formato:S.formato, nome:S.nome, whatsapp:S.whats, email:S.email} : respostas();
+  const p = S.lead = api('lead', {respostas: r, attribution, context: metaContext()});
   p.then(j => {
     if (S.lead !== p) return;
     if (j.event_ids && j.event_ids.lead) once('generate_lead', () => track('generate_lead', {event_id: j.event_ids.lead}));
-    carregarAgenda();
+    if (!curto) carregarAgenda();
   }, err => {
     if (S.lead !== p) return;
-    S.lead = null; S.erro = err.message; ir(TELAS.indexOf(/: nome$/.test(err.message) ? 'nome' : 'contato'));
+    S.lead = null; S.erro = err.message; ir(TELAS.indexOf(/: nome$/.test(err.message) ? 'nome' : curto ? 'contatoA' : 'contato'));
   });
 }
 async function carregarAgenda(){
@@ -498,6 +524,23 @@ document.addEventListener('click', e => {
     timer = setTimeout(() => ir(S.i + 1), 250); // tempo de ver a opção marcada
     return;
   }
+  if (d.caminho) {
+    if (e.detail > 1) return;
+    document.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', b === t));
+    clearTimeout(timer);
+    timer = setTimeout(() => ir(d.caminho === 'aprender' ? TELAS.indexOf('contatoA') : S.i + 1), 250);
+    return;
+  }
+  if (d.formato) {
+    if (e.detail > 1 || S.lead) return; // um envio por vez
+    S.formato = d.formato;
+    document.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', b === t));
+    salvar(true);
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (S.lead) ir(TELAS.indexOf('fimA')); }, 250);
+    return;
+  }
+  if ('voltar' in d && TELAS[S.i] === 'contatoA') return ir(TELAS.indexOf('caminho'));
   if ('voltar' in d) { let i = S.i - 1; while (TELAS[i][0] === 'M') i--; return ir(i); }
   if ('segue' in d) return ir(S.i + 1);
   if ('agenda' in d) { S.erro = ''; return ir(TELAS.indexOf('agenda')); }
