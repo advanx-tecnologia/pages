@@ -72,3 +72,18 @@
   }, { rootMargin: '-90px 0px -70% 0px' });
   heads.forEach(function (h) { io.observe(h); });
 })();
+
+// Artigo compacto (T189): introdução antes da chamada, do sumário móvel e da capa.
+// Só quando o corpo abre com parágrafo; posts que abrem com H2 ficam como estão.
+(function () {
+  var artigo = document.querySelector('.art-body');
+  if (!artigo) return;
+  var introducao = Array.prototype.find.call(artigo.children, function (e) { return !e.matches('.toc-mobile'); });
+  if (!introducao || introducao.tagName !== 'P') return;
+  var chamada = document.querySelector('.art-hero > .cta-inline.topo');
+  var capa = document.querySelector('.art-hero + .art-hero-img');
+  var sumario = artigo.querySelector(':scope > .toc-mobile');
+  if (capa) introducao.after(capa);
+  if (sumario) introducao.after(sumario);
+  if (chamada) introducao.after(chamada);
+})();

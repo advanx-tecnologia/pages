@@ -199,7 +199,11 @@
     </div>
   </nav>
 
-  <main>
+  <main><div class="blog-search-top" role="search">    <div class="post-tools">
+      <label for="post-search">Buscar artigos</label>
+      <input type="search" id="post-search" class="post-search" placeholder="Ex. ChatGPT, Google ou WhatsApp" maxlength="100" autocomplete="off"/>
+      <p id="post-count" class="post-count" aria-live="polite"></p>
+    </div></div>
   <!-- HERO -->
   <div class="hero">
     <span class="hero-kicker reveal-up">Blog Advanx</span>
@@ -260,11 +264,7 @@
         <button type="button" data-tema="automacao" class="fpill" aria-pressed="false">Automação</button>
       </div>
     </div>
-    <div class="post-tools">
-      <label for="post-search" class="sr-only">Buscar artigos</label>
-      <input type="search" id="post-search" class="post-search" placeholder="Buscar artigos" autocomplete="off"/>
-      <p id="post-count" class="post-count" aria-live="polite"></p>
-    </div>
+
     <div class="grid-3" id="posts-grid">
 <a href="/blog/etapas-criterios-tarefas-funil-juridico-crm/" class="card reveal-up"><div class="card-img"><img src="https://advanx.com.br/blog/assets/blog-images/etapas-criterios-tarefas-funil-juridico-crm.webp" alt="Como definir etapas, critérios e tarefas do funil jurídico no CRM" loading="lazy" width="1000" height="667"/></div><div class="card-body"><span class="cat-tag" style="margin-bottom:12px;">Gestão comercial jurídica</span><h3 class="card-title">Como definir etapas, critérios e tarefas do funil jurídico no CRM</h3><p class="card-excerpt">Um método prático para transformar o CRM do escritório em uma rotina comercial clara, com etapas objetivas, responsáveis e próximos passos.</p><div class="post-meta"><span>12 ago 2026</span><span class="dot">·</span><span>9 min</span></div></div></a>
 <a href="/blog/roteiros-chatbot-juridico-triagem-whatsapp-por-area/" class="card reveal-up"><div class="card-img"><img src="https://advanx.com.br/blog/assets/blog-images/roteiros-chatbot-juridico-triagem-whatsapp-por-area.webp" alt="Chatbot jurídico por área de atuação: roteiros de triagem para WhatsApp" loading="lazy" width="1000" height="667"/></div><div class="card-body"><span class="cat-tag" style="margin-bottom:12px;">Tecnologia Jurídica</span><h3 class="card-title">Chatbot jurídico por área de atuação: roteiros de triagem para WhatsApp</h3><p class="card-excerpt">Modelos práticos de triagem no WhatsApp para escritórios trabalhistas, previdenciários, de família, consumidores e empresas.</p><div class="post-meta"><span>11 ago 2026</span><span class="dot">·</span><span>12 min</span></div></div></a>
@@ -614,9 +614,54 @@
       history[push?'pushState':'replaceState'](null,'',url);
     }
 
+function distanciaBusca(a, b) {
+  let anterior = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 0; i < a.length; i++) {
+    const atual = [i + 1];
+    for (let j = 0; j < b.length; j++) {
+      atual.push(Math.min(anterior[j + 1] + 1, atual[j] + 1,
+        anterior[j] + (a[i] === b[j] ? 0 : 1)));
+    }
+    anterior = atual;
+  }
+  return anterior[b.length];
+}
+function pontuarBusca(post, termos, frase) {
+  const titulo = norm(post.title);
+  if (titulo.includes(frase)) return 100 + termos.length * 6;
+  const palavras = post._q.match(/[a-z0-9]+/g) || [];
+  let pontos = 0;
+  for (const termo of termos) {
+    if (titulo.includes(termo)) {
+      pontos += 6;
+      continue;
+    }
+    if (post._q.includes(termo)) {
+      pontos += 4;
+      continue;
+    }
+    const limite = termo.length >= 8 ? 2 : termo.length >= 4 ? 1 : 0;
+    if (!limite || !palavras.some(p => Math.abs(p.length - termo.length) <= limite &&
+        distanciaBusca(termo, p) <= limite)) return 0;
+    pontos += 1;
+  }
+  return pontos;
+}
+
     function renderPosts(push){
-      const q=norm(estado.q.trim());
-      const lista=POSTS.filter(p=>(estado.tema==='all'||p.tema===estado.tema)&&(!q||q.split(/\s+/).every(w=>p._q.includes(w))));
+      const termos = norm(estado.q.slice(0, 100)).match(/[a-z0-9]+/g) || [];
+      const arquivo = document.getElementById('posts');
+      arquivo.querySelector('h2').textContent = termos.length ? 'Resultados da busca' : 'Todos os Artigos';
+      if (termos.length && arquivo.previousElementSibling !== document.querySelector('.blog-search-top')) {
+        document.querySelector('.blog-search-top').after(arquivo);
+      } else if (!termos.length && arquivo.previousElementSibling === document.querySelector('.blog-search-top')) {
+        document.getElementById('recent-grid').parentElement.nextElementSibling.after(arquivo);
+      }
+      const porTema = POSTS.filter(p => estado.tema === 'all' || p.tema === estado.tema);
+      const lista = termos.length
+        ? porTema.map(p => [p, pontuarBusca(p, termos, termos.join(' '))])
+          .filter(([, pontos]) => pontos > 0).sort((a, b) => b[1] - a[1]).map(([p]) => p)
+        : porTema;
       const paginas=Math.max(1,Math.ceil(lista.length/POR_PAGINA));
       estado.p=Math.min(estado.p,paginas);
       const g=document.getElementById('posts-grid');g.innerHTML='';
