@@ -179,7 +179,6 @@ section[style]{padding-top:72px!important;padding-bottom:72px!important}
 .post-search{max-width:480px}
 .post-search::placeholder,.nl-input::placeholder{color:var(--ink-2)}
 .post-search:focus,.nl-input:focus{outline:0!important;box-shadow:0 0 0 2px var(--ink) inset,0 0 0 7px rgba(10,10,10,.08)!important}
-.post-count{font:400 10px/1.6 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
 .post-pager{gap:16px;font:400 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
 .post-pager button{min-height:48px;padding:0 22px;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--white);font:600 11px var(--sora);letter-spacing:.07em;text-transform:uppercase}
 .post-pager button:disabled{opacity:1;background:var(--white);color:var(--ink-2);box-shadow:0 0 0 1px var(--line) inset}
@@ -407,13 +406,15 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:40px 24p
 }
 
 /* T189: busca no topo e artigo compacto */
-.blog-search-top { max-width:760px; margin:auto; padding:96px 24px 0; }
-.blog-search-top label { display:block; margin-bottom:8px; font-weight:600; }
-.blog-search-top .post-search { width:100%; max-width:none; }
+.blog-search-top { max-width:408px; margin:auto; padding:84px 24px 0; }
+.blog-search-top .post-search {
+  display:block; width:100%; min-height:44px; padding:0 14px;
+  background:var(--paper)!important; border-radius:var(--radius-sm)!important;
+  box-shadow:0 0 0 1px var(--line-control) inset;
+  font:400 14px var(--font-body)!important;
+}
 main > .blog-search-top ~ .hero { padding-top:36px; }
 .blog-search-top + #posts { padding-top:28px!important; scroll-margin-top:72px; }
-#post-count { margin:10px 0 0; }
-#post-count:empty { margin:0; }
 
 body .art-hero { padding:88px 24px 24px; }
 body .art-hero .breadcrumb { margin-bottom:8px; }
@@ -432,8 +433,6 @@ body .art-body > .cta-inline.topo .btn-accent {
   color:white!important; background:#111!important; box-shadow:none!important;
 }
 @media (max-width:640px) {
-  .blog-search-top .post-tools { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
-  .blog-search-top label, .blog-search-top #post-count { margin:0; }
   body .art-hero { padding:80px 20px 18px; }
   body .art-hero .breadcrumb { gap:4px 8px; margin-bottom:2px; }
   body .art-hero .breadcrumb > :nth-last-child(-n+2) { display:none; }

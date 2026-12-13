@@ -115,10 +115,8 @@
     .fpill{cursor:pointer;border-radius:100px;font-size:13px;padding:7px 18px;border:1.5px solid var(--border);color:var(--ink-2);background:transparent;transition:all .2s;font-family:'Inter',sans-serif;}
     .fpill:hover{border-color:var(--accent);color:var(--accent);}
     .fpill.active{background:var(--ink);color:#fff;border-color:var(--ink);}
-    .post-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:24px;}
     .post-search{flex:1 1 260px;max-width:420px;border:1.5px solid var(--border);border-radius:100px;padding:10px 18px;font-size:14px;background:var(--surface,#fff);color:var(--ink);}
     .card[hidden]{display:none;}
-    .post-count{font-size:13px;color:var(--ink-3);font-family:'JetBrains Mono',monospace;}
     .post-pager{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:40px;font-size:14px;color:var(--ink-2);}
     .post-pager button{cursor:pointer;border-radius:100px;padding:8px 18px;border:1.5px solid var(--border);background:transparent;color:var(--ink);}
     .post-pager button:disabled{opacity:.4;cursor:default;}
@@ -162,7 +160,7 @@
     @media(max-width:1024px){.featured{grid-template-columns:1fr;}.featured-img{height:280px;}.grid-3{grid-template-columns:1fr 1fr;}}
     @media(max-width:640px){.grid-3{grid-template-columns:1fr;}.hero{padding:90px 24px 48px;}.stats-bar{flex-direction:column;}.stat{border-right:none;border-bottom:1px solid var(--border);}.stat:last-child{border-bottom:none;}.nl-row{grid-template-columns:1fr;}.nav-inner{padding:0 20px;}}
   </style>
-  <link rel="stylesheet" href="/blog/assets/blog-ds-bio.css">
+  <link rel="stylesheet" href="/blog/assets/blog-ds-bio.css?v=20261213">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Advanx","item":"https://advanx.com.br/"},{"@type":"ListItem","position":2,"name":"Blog Advanx","item":"https://advanx.com.br/blog/"}]}</script>
 </head>
 <body>
@@ -199,11 +197,12 @@
     </div>
   </nav>
 
-  <main><div class="blog-search-top" role="search">    <div class="post-tools">
-      <label for="post-search">Buscar artigos</label>
-      <input type="search" id="post-search" class="post-search" placeholder="Ex. ChatGPT, Google ou WhatsApp" maxlength="100" autocomplete="off"/>
-      <p id="post-count" class="post-count" aria-live="polite"></p>
-    </div></div>
+  <main>
+  <div class="blog-search-top" role="search">
+    <label for="post-search" class="sr-only">Buscar artigos</label>
+    <input type="search" id="post-search" class="post-search" placeholder="Buscar artigos" maxlength="100" autocomplete="off"/>
+    <p id="post-search-status" class="sr-only" role="status"></p>
+  </div>
   <!-- HERO -->
   <div class="hero">
     <span class="hero-kicker reveal-up">Blog Advanx</span>
@@ -665,14 +664,18 @@ function pontuarBusca(post, termos, frase) {
       const paginas=Math.max(1,Math.ceil(lista.length/POR_PAGINA));
       estado.p=Math.min(estado.p,paginas);
       const g=document.getElementById('posts-grid');g.innerHTML='';
-      document.getElementById('post-count').textContent=`${lista.length} ${lista.length===1?'artigo':'artigos'}`;
+      const status = document.getElementById("post-search-status");
+      const aviso = termos.length
+        ? (lista.length ? "Resultados para " : "Nenhum artigo encontrado para ") + termos.join(" ")
+        : "";
+      if (status.textContent !== aviso) status.textContent = aviso;
       if(!lista.length)g.innerHTML='<p style="color:var(--ink-3);text-align:center;padding:48px 0;grid-column:1/-1;">Nenhum artigo encontrado. Tente outro termo ou tema.</p>';
       // todos os cards ficam no DOM (links rastreáveis); paginação só esconde
       const ini=(estado.p-1)*POR_PAGINA,fim=estado.p*POR_PAGINA;
       lista.forEach((p,i)=>{const a=document.createElement('a');a.href=`/blog/${p.slug}/`;a.className='card';a.hidden=i<ini||i>=fim;a.innerHTML=cardHTML(p);g.appendChild(a);});
       document.querySelectorAll('.fpill').forEach(b=>{const on=b.dataset.tema===estado.tema;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);});
       const pager=document.getElementById('post-pager');
-      pager.innerHTML=paginas>1?`<button type="button" data-p="${estado.p-1}" ${estado.p<=1?'disabled':''}>← Anterior</button><span>Página ${estado.p} de ${paginas}</span><button type="button" data-p="${estado.p+1}" ${estado.p>=paginas?'disabled':''}>Próxima →</button>`:'';
+      pager.innerHTML=paginas>1?`<button type="button" data-p="${estado.p-1}" ${estado.p<=1?'disabled':''}>← Anterior</button>${termos.length ? "" : `<span>Página ${estado.p} de ${paginas}</span>`}<button type="button" data-p="${estado.p+1}" ${estado.p>=paginas?'disabled':''}>Próxima →</button>`:'';
       if(push!==undefined)syncURL(push);
     }
 
