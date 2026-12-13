@@ -62,6 +62,7 @@
 
 Tutoriais para donos de negócio: o que é cada material (repositório, skill ou documento), para que serve e como instalar e usar.
 
+- [Como tornar seu escritório de advocacia encontrável no Google, no ChatGPT e nas redes](https://advanx.com.br/blog/como-ser-encontrado-no-google-chatgpt-e-redes-soci/): Passo a passo para ver o que Google, ChatGPT e redes sociais mostram sobre o seu escritório, corrigir dados divergentes e repetir os testes.
 - [Como usar o Nano Banana 3 para criar e editar imagens](https://advanx.com.br/blog/como-usar-nano-banana-3-criar-editar-imagens/): Passo a passo para acessar o Nano Banana 3 no Gemini, editar só o elemento que você quer e manter o resto da imagem igual.
 - [FluidVoice: como instalar e usar no Mac](https://advanx.com.br/blog/fluidvoice-como-instalar-e-usar/): Recebeu o link do FluidVoice? Veja onde baixar o aplicativo, quais permissões liberar e como começar a ditar textos no Mac.
 - [Guia breve de uso do Muse](https://advanx.com.br/blog/guia-breve-de-uso-do-muse/): O guia reúne ideias para conversar com o Muse sobre tarefas, analisar conteúdo de concorrentes e considerar o limite de uso citado no vídeo.
