@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});(function(w,d,i){var loaded=false;function load(){if(loaded)return;loaded=true;var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(s);['pointerdown','touchstart','keydown','scroll'].forEach(function(e){w.removeEventListener(e,load)});}['pointerdown','touchstart','keydown','scroll'].forEach(function(e){w.addEventListener(e,load,{once:true,passive:true})});w.addEventListener('load',function(){w.setTimeout(load,3500)},{once:true});})(window,document,'GTM-KXPZNRHK');</script>
+<!-- End Google Tag Manager -->
 <title>Implementação de IA para empresas · Advanx IA</title>
 <meta name="description" content="A gente olha sua operação, do anúncio até o pós-venda, acha onde a IA dá mais retorno e coloca para funcionar junto.">
 <link rel="canonical" href="https://advanx.com.br/implementacao-de-ia/">
@@ -735,6 +738,9 @@ h1 span{display:block;margin-top:14px;font:400 20px/1.4 Figtree,Arial,sans-serif
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KXPZNRHK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <main>
 
 <!-- 1. TOPO -->
@@ -1239,7 +1245,7 @@ function vai(k,foco){
   if(foco) $('input',etapas[k]).focus({preventScroll:true});
 }
 /* envio: grava no banco "Advanx gestão" (edge receber-lead) e no CRM (entrada "Implementação de IA - Formulário de diagnóstico"),
-   os dois juntos; espera no máximo 2,5 s e vai para o WhatsApp de qualquer jeito. keepalive termina o envio após a troca de página.
+   os dois juntos; espera até 2,5 s pelo CRM e 6 s pelo gestão (é ele que confirma o lead) e vai para o WhatsApp de qualquer jeito. keepalive termina o envio após a troca de página.
    No CRM o external_id é o telefone: reenviar (mesmo após recarregar) devolve o mesmo lead, igual ao gestão, que junta por telefone. */
 const GESTAO='https://rbhdpchaawbclzjcwkoe.supabase.co/functions/v1/receber-lead';
 const CRM='https://crm.advanx.com.br/api/v1/webhooks/in/keXoQVJleNeXqNqmWPZ_NWKIeH4aZteO';
@@ -1248,6 +1254,15 @@ const ids={}, novoId=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toStri
 function falhou(destino,codigo){ // só destino e código: nunca dado pessoal no console
   try{console.warn('[lp-ia] gravação falhou: '+destino+' '+codigo)}catch(_){}
   (window.dataLayer=window.dataLayer||[]).push({event:'lead_falha',destino,codigo});
+}
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+// só depois do 200 do gestão, uma vez por sessão. Meta e Plausible leem o dataLayer pelo GTM; o GA4 só lê o gtag (o GTM não tem tag GA4 para este evento)
+function contaLead(sid){
+  try{if(sessionStorage.getItem('lp-ia-lead'))return;sessionStorage.setItem('lp-ia-lead','1')}catch(_){}
+  const x={form_name:ORIGEM,event_id:sid+':lead:v1'};
+  (window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',...x});
+  if(typeof window.gtag==='function') window.gtag('event','generate_lead',x);
+  return espera(300); // tempo de os pixels saírem antes da troca de página
 }
 function envia(){
   const val=n=>(form.elements[n].value||'').trim(), fx=$('input[name=faturamento]:checked',form);
@@ -1263,12 +1278,11 @@ function envia(){
   const corte=ms=>AbortSignal.timeout?AbortSignal.timeout(ms):undefined;
   if(g.site_extra) return Promise.resolve(); // robô (honeypot): não grava nada, só segue para o WhatsApp
   const p1=fetch(GESTAO,{method:'POST',keepalive:true,credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(g),signal:corte(10000)})
-    .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.ok!==true)falhou('gestao',r.status+(j.erro?' '+j.erro:''))}),e=>falhou('gestao',e&&e.name||'rede'));
+    .then(r=>r.json().catch(()=>({})).then(j=>{if(r.ok&&j.ok===true)return contaLead(sid);falhou('gestao',r.status+(j.erro?' '+j.erro:''))}),e=>falhou('gestao',e&&e.name||'rede'));
   // o webhook do CRM não libera CORS: no-cors só acusa falha de rede (status fica opaco)
   const p2=fetch(CRM,{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',body:c,signal:corte(10000)})
     .catch(e=>falhou('crm',e&&e.name||'rede'));
-  (window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',form_name:ORIGEM});
-  return Promise.race([Promise.allSettled([p1,p2]),new Promise(r=>setTimeout(r,2500))]);
+  return Promise.all([Promise.race([p1,espera(6000)]),Promise.race([p2,espera(2500)])]);
 }
 form.addEventListener('submit',ev=>{ev.preventDefault();
   if(form.classList.contains('pronto')) return;
