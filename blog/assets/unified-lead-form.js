@@ -12,20 +12,13 @@
   // Textos aprovados (form-textos.md, Sarabi, 20/11). Entrega sem área do negócio (Rafael, 27/11).
   var WHATSAPP_URL = 'https://wa.advanx.com.br/r'; // link único: o número da API oficial fica só no /r (Rafael, 02/12)
   var OPT_IN_TEXTO ='Quer receber um diagnóstico de onde aplicar IA no seu negócio, com garantia?';
-  var gateActive = false;
+  var gateActive = false; // sempre false desde 17/12 (Rafael): o formulário só abre quando a pessoa clica, nunca ao abrir o artigo
   // Página em outro idioma define window.ADVANX_FORM_I18N = { "texto em pt": "tradução" }; sem ela, tudo fica em pt.
   var I18N = window.ADVANX_FORM_I18N || {};
   function t(pt) { return I18N[pt] || pt; }
   var previousFocus = null;
   var previousOverflow = '';
   var inertElements = [];
-
-  function hasArticleAccess() {
-    try {
-      var entries = JSON.parse(sessionStorage.getItem(ACCESS_STORAGE_KEY) || '{}');
-      return entries[currentArticle().url] === true;
-    } catch (_) { return false; }
-  }
 
   function rememberArticleAccess() {
     try {
@@ -61,15 +54,6 @@
 
   function submitLabel() {
     return gateActive ? (entregaMaterial() ? 'Quero ver o tutorial' : 'Continuar no WhatsApp') : t('Quero conhecer as soluções →');
-  }
-
-  function installArticleGate() {
-    // <meta name="advanx:sem-gate">: página com liberação própria (guia do Codex), sem pop-up ao abrir.
-    if (document.querySelector('meta[name="advanx:sem-gate"]')) return;
-    if (!isArticle() || !isTouchReader() || /bot|crawler|spider|lighthouse/i.test(navigator.userAgent) || hasArticleAccess()) return;
-    gateActive = true;
-    configureForm();
-    openForm();
   }
 
   function cleanText(value, max) {
@@ -565,7 +549,6 @@
     replaceOtherForms();
     bindUnifiedEntryPoints();
     installDesktopWhatsApp();
-    installArticleGate();
     retryPending();
   }
 
