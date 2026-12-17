@@ -707,6 +707,31 @@ h1 span{display:block;margin-top:14px;font:400 20px/1.4 Figtree,Arial,sans-serif
 @media(max-width:860px){@keyframes vai{from{opacity:1;transform:translateX(calc(-100% - 18px))}to{opacity:1;transform:none}}}
 /* celular: tags legíveis (>=11px) e janela com folga para a última linha */
 @media(max-width:860px){.p-tela{height:420px}.janela{height:394px}.cel{height:396px}.tag,.cel .sub .tag{font-size:11px;padding:5px 8px}.kan h4{font-size:10.5px}.lin{padding:9px 10px}}
+/* T218b (pedido do Rafael): realce em volta do quadro do vídeo enquanto ele não tocou.
+   Luz ocre correndo pela borda (3 s) + brilho respirando; só opacity/transform e o ângulo do gradiente; some ao tocar (JS tira .destaque). */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.t-video{isolation:isolate}
+.t-video.destaque::before{content:"";position:absolute;inset:-3px;z-index:1;border-radius:19px;padding:3px;pointer-events:none;
+  background:conic-gradient(from var(--ang),transparent 0 62%,#c8923e 80%,#f6d9a3 88%,#c8923e 95%,transparent) border-box,linear-gradient(#c8923e66,#c8923e66) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:corre-borda 3s linear infinite}
+.t-video.destaque::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:16px;pointer-events:none;box-shadow:0 0 34px 6px #c8923e8c;opacity:.35;animation:respira 4s ease-in-out infinite alternate}
+@keyframes corre-borda{to{--ang:360deg}}
+@keyframes respira{to{opacity:1}}
+.play{width:88px;height:88px;margin:-44px}
+.play svg{width:32px;height:32px}
+.v-leg{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(23,13,8,.82);border:1px solid #c8923e;font-size:17px;line-height:1.2;color:var(--txt)}
+.v-leg::before{content:"▶";color:#c8923e;font-size:13px}
+/* celular: um botão só, o fixo do rodapé; os das seções saem */
+@media(max-width:768px){
+  main a.btn[href="#contato"],main .centro:has(>a.btn[href="#contato"]){display:none}
+  footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+  .play{width:80px;height:80px;margin:-40px}
+  .v-leg{left:12px;bottom:12px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .t-video.destaque::before{background:#c8923e}
+  .t-video.destaque::after{display:none}
+}
 </style>
 </head>
 <body>
@@ -725,7 +750,7 @@ h1 span{display:block;margin-top:14px;font:400 20px/1.4 Figtree,Arial,sans-serif
     </div>
   </div>
   <div class="wrap topo-grid">
-    <div class="t-video">
+    <div class="t-video destaque">
       <button class="video" type="button" aria-label="Assistir ao vídeo: Assista em 2 minutos" data-src="video.mp4" data-poster="poster.jpg">
         <span class="capa" aria-hidden="true">
           <span class="c-no c-raiz"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /> </svg>Sua empresa</span>
@@ -1179,6 +1204,7 @@ capa.addEventListener('click',()=>{
   const v=document.createElement('video');
   v.className='video'; v.controls=true; v.playsInline=true; v.preload='none';
   v.poster=capa.dataset.poster; v.src=capa.dataset.src; v.setAttribute('aria-label','Vídeo: Assista em 2 minutos');
+  capa.parentNode.classList.remove('destaque'); // o realce em volta do quadro some quando o vídeo começa
   capa.replaceWith(v); v.focus({preventScroll:true});
   v.play().catch(()=>{}); // se o navegador recusar, os controles continuam lá
 },{once:true});
@@ -1262,9 +1288,11 @@ $$('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('details'
 
 /* ---------- barra fixa no celular ---------- */
 const fixo=$('.fixo'), alvos=$$('main .btn, .form'), vistos=new Set();
-const atualiza=()=>{const on=scrollY>$('.btn-topo').getBoundingClientRect().bottom+scrollY&&!vistos.size;fixo.classList.toggle('on',on);$('a',fixo).tabIndex=on?0:-1};
+// celular (<=768): é o único botão da página (os das seções ficam ocultos no CSS); some só com o formulário na tela
+const soCel=matchMedia('(max-width:768px)');
+const atualiza=()=>{const on=soCel.matches?!vistos.has(form):scrollY>$('.btn-topo').getBoundingClientRect().bottom+scrollY&&!vistos.size;fixo.classList.toggle('on',on);$('a',fixo).tabIndex=on?0:-1};
 const obs=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vistos.add(x.target):vistos.delete(x.target));atualiza()});
-alvos.forEach(x=>obs.observe(x)); addEventListener('scroll',atualiza,{passive:true});
+alvos.forEach(x=>obs.observe(x)); addEventListener('scroll',atualiza,{passive:true}); soCel.addEventListener('change',atualiza);
 })();
 </script>
 </body>
