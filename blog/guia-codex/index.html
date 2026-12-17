@@ -2,7 +2,6 @@
 <html lang="pt-BR">
 <head>
   <script>(function(){var d=document.documentElement,P="pt-BR",U={"pt-BR":"/blog/guia-codex/","en":"/blog/guia-codex-en/","es":"/blog/guia-codex-es/"};try{
-if(localStorage.getItem('advanx_gc_liberado')!=='1')d.classList.add('gc-trava');
 if(/bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|whatsapp|bingpreview/i.test(navigator.userAgent))return;
 var e=localStorage.getItem('advanx_gc_idioma');
 if(!e){var n=(navigator.language||'').toLowerCase();e=n.indexOf('pt')===0?'pt-BR':n.indexOf('es')===0?'es':n.indexOf('en')===0?'en':P;localStorage.setItem('advanx_gc_idioma',e);}
@@ -26,7 +25,7 @@ if(e!==P&&U[e])location.replace(U[e]+location.search+location.hash);
   <meta property="og:description" content="Manual prático para usar o agente de desenvolvimento do ChatGPT com mais autonomia, contexto e qualidade de execução." />
   <meta property="og:url" content="https://advanx.com.br/blog/guia-codex/" />
   <meta property="og:type" content="article" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Como desbloquear todo o potencial do Codex","alternativeHeadline":"Guia de configuração e autonomia para vibe coding (sem jailbreak)","description":"Manual prático para usar o agente de desenvolvimento do ChatGPT com mais autonomia, contexto e qualidade de execução.","inLanguage":"pt-BR","datePublished":"2026-12-02","dateModified":"2026-12-02","url":"https://advanx.com.br/blog/guia-codex/","mainEntityOfPage":"https://advanx.com.br/blog/guia-codex/","author":{"@type":"Organization","name":"Advanx Tecnologia","url":"https://advanx.com.br"},"publisher":{"@type":"Organization","name":"Advanx Tecnologia","url":"https://advanx.com.br"},"isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".gc-resto"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Como desbloquear todo o potencial do Codex","alternativeHeadline":"Guia de configuração e autonomia para vibe coding (sem jailbreak)","description":"Manual prático para usar o agente de desenvolvimento do ChatGPT com mais autonomia, contexto e qualidade de execução.","inLanguage":"pt-BR","datePublished":"2026-12-02","dateModified":"2026-12-02","url":"https://advanx.com.br/blog/guia-codex/","mainEntityOfPage":"https://advanx.com.br/blog/guia-codex/","author":{"@type":"Organization","name":"Advanx Tecnologia","url":"https://advanx.com.br"},"publisher":{"@type":"Organization","name":"Advanx Tecnologia","url":"https://advanx.com.br"},"isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://advanx.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://advanx.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Como desbloquear todo o potencial do Codex","item":"https://advanx.com.br/blog/guia-codex/"}]}</script>
   <style>
     :root{
@@ -173,19 +172,7 @@ if(e!==P&&U[e])location.replace(U[e]+location.search+location.hash);
 .art-body table{width:100%;border-collapse:collapse;margin:1.2rem 0 1.8rem;font-size:.95rem;display:block;overflow-x:auto}
 .art-body th,.art-body td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
 .gc-cta{margin:2rem 0}
-.gc-trava .gc-resto{max-height:240px;overflow:hidden;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);user-select:none}
-.gc-gate{margin:0 0 2.5rem;padding:28px;border:1px solid var(--border);border-radius:16px;background:var(--accent-soft)}
-.gc-gate-titulo{font-family:inherit;font-size:1.35rem!important;font-weight:700;color:var(--ink)!important;margin:0 0 1rem!important;line-height:1.3!important}
-.gc-label{display:block;font-weight:600;color:var(--ink);margin-bottom:8px}
-.gc-linha{display:flex;gap:10px;flex-wrap:wrap}
-.gc-linha input{flex:1 1 240px;min-height:48px;padding:10px 14px;font:inherit;font-size:16px;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--ink)}
-.gc-linha input[aria-invalid="true"]{border-color:#b42318}
-.gc-linha button{min-height:48px;border:0;cursor:pointer;font:inherit;font-weight:600}
-.gc-erro{color:#b42318;font-size:.92rem;margin:.6rem 0 0!important;min-height:1.2em}
-.gc-erro:empty{display:none}
-.gc-priv{font-size:.82rem!important;color:var(--ink-2);margin:.8rem 0 0!important}
-.gc-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-@media(max-width:640px){.gc-idiomas{padding:80px 24px 0}.gc-gate{padding:22px}.gc-linha button{width:100%}}
+@media(max-width:640px){.gc-idiomas{padding:80px 24px 0}}
 </style>
 </head>
 <body>
@@ -243,7 +230,7 @@ if(e!==P&&U[e])location.replace(U[e]+location.search+location.hash);
   <main class="art-layout">
     <article class="art-body">
 <p class="lead">Guia de configuração e autonomia para vibe coding (sem jailbreak)</p>
-<aside class="cta-inline gc-cta topo"><p style="margin:0;color:var(--ink);flex:1 1 260px;">Quer ajuda para colocar o Codex para trabalhar no seu projeto?</p><a class="btn-accent" href="https://wa.advanx.com.br/r?text=Ol%C3%A1!%20Vim%20pelo%20guia%20do%20Codex%20no%20blog%20da%20Advanx." target="_blank" rel="noopener" data-gc-cta="topo">Fale com a gente &rarr;</a></aside>
+<aside class="cta-inline gc-cta topo"><p style="margin:0;color:var(--ink);flex:1 1 260px;">Quer ajuda para colocar o Codex para trabalhar no seu projeto?</p><a class="btn-accent" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=guia-codex&amp;utm_content=topo" data-commercial-direct="true" data-impl-cta="topo">Quero implementar IA no meu negócio &rarr;</a></aside>
 <p><strong>Edição de dezembro de 2026 | 02/12/2026</strong></p>
 <p>Manual prático para usar o agente de desenvolvimento do ChatGPT com mais autonomia, contexto e qualidade de execução.</p>
 <p><strong>O que você terá ao final</strong></p>
@@ -307,7 +294,6 @@ codex -s read-only -a never
 </code></pre>
 <p>Na interface interativa, /permissions permite alterar permissões disponíveis; /status confirma o resultado. O menu do aplicativo pode oferecer presets com nomes semelhantes a Auto e Full access, sujeitos à versão e política.</p>
 <p><strong>Limite importante:</strong> aprovação de ferramentas externas, sistemas administrativos e políticas de segurança pode continuar existindo. Nenhuma opção local autoriza automaticamente acesso a sistemas de terceiros.</p>
-<div id="gc-resto" class="gc-resto">
 <h2 id="03-configure-o-codex-para-seu-dia-a-dia" tabindex="-1">03 / Configure o Codex para seu dia a dia</h2>
 <h3 id="4-localize-e-faca-backup-do-arquivo" tabindex="-1">4. Localize e faça backup do arquivo</h3>
 <p>Por padrão, o arquivo é ~/.codex/config.toml (ou $CODEX_HOME/config.toml, se essa variável estiver definida). No macOS/Linux:</p>
@@ -625,19 +611,7 @@ model_instructions_file = &quot;../meu-operador.md&quot;
 <li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">Chrome DevTools MCP</a></li>
 </ul>
 <p><strong>Conclusão:</strong> configure o agente para executar trabalho real e validar suas entregas. A autonomia deve crescer junto com isolamento, observabilidade e capacidade de reversão. Não existe um arquivo que libere ilimitadamente o modelo ou os recursos de uma assinatura.</p>
-</div>
-<section id="gc-gate" class="gc-gate" hidden aria-labelledby="gc-gate-titulo">
-<p id="gc-gate-titulo" class="gc-gate-titulo" role="heading" aria-level="2">Para continuar lendo, coloque seu e-mail</p>
-<form id="gc-form" novalidate data-auf-manter>
-<label for="gc-email" class="gc-label">Seu e-mail</label>
-<div class="gc-linha"><input id="gc-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="180" placeholder="nome@empresa.com" aria-describedby="gc-erro">
-<button type="submit" class="btn-accent">Continuar lendo</button></div>
-<div class="gc-hp" aria-hidden="true"><label for="gc-site">Site</label><input id="gc-site" name="site_extra" type="text" tabindex="-1" autocomplete="off"></div>
-<p id="gc-erro" class="gc-erro" role="alert"></p>
-<p class="gc-priv">Ao continuar, você concorda com a <a href="/privacidade.html">Política de Privacidade</a>.</p>
-</form>
-</section>
-<aside class="cta-inline gc-cta fim"><p style="margin:0;color:var(--ink);flex:1 1 260px;">Quer ajuda para colocar o Codex para trabalhar no seu projeto ou no seu negócio?</p><a class="btn-accent" href="https://wa.advanx.com.br/r?text=Ol%C3%A1!%20Vim%20pelo%20guia%20do%20Codex%20no%20blog%20da%20Advanx." target="_blank" rel="noopener" data-gc-cta="fim">Fale com a gente &rarr;</a></aside>
+<aside class="cta-inline gc-cta fim"><p style="margin:0;color:var(--ink);flex:1 1 260px;">Quer ajuda para colocar o Codex para trabalhar no seu projeto ou no seu negócio?</p><a class="btn-accent" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=guia-codex&amp;utm_content=fim" data-commercial-direct="true" data-impl-cta="fim">Quero implementar IA no meu negócio &rarr;</a></aside>
 </article>
 
     <!-- SIDEBAR -->
@@ -963,34 +937,6 @@ model_instructions_file = &quot;../meu-operador.md&quot;
 <script src="/blog/assets/blog-config.js" defer></script>
   <script src="/blog/assets/unified-lead-form.js" defer></script>
 <script src="/blog/assets/post-ux.js" defer></script>
-<script>(function(){
-var d=document.documentElement,KL='advanx_gc_liberado',KP='advanx_gc_pendentes',RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,EP="https://form.advanx.com.br/api/blog-leads";
-var gate=document.getElementById('gc-gate'),resto=document.getElementById('gc-resto'),form=document.getElementById('gc-form'),inp=document.getElementById('gc-email'),erro=document.getElementById('gc-erro');
-function ls(f){try{return f();}catch(_){return null;}}
-// Grava em segundo plano; a leitura nunca espera o CRM. Fila por submission_id, relida a cada mudança (outra aba não sobrescreve).
-// Sai da fila com o recibo do receptor (202: ele guarda e entrega aos 2 destinos) ou recusa definitiva (403/409/413/422); 408, 429, 5xx e rede reenviam na próxima visita, mesmo id e mesmo pacote.
-function fila(f){return ls(function(){var m=JSON.parse(localStorage.getItem(KP)||'{}');if(!m||typeof m!=='object'||Array.isArray(m))m={};if(f){f(m);localStorage.setItem(KP,JSON.stringify(m));}return m;})||{};}
-function enviar(p){try{fetch(EP,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(p)}).then(function(r){if(r.ok||r.status===403||r.status===409||r.status===413||r.status===422)fila(function(m){delete m[p.crm.submission_id];});}).catch(function(){});}catch(_){}}
-function liberar(){d.classList.remove('gc-trava');resto.removeAttribute('inert');gate.hidden=true;}
-var pend=fila();Object.keys(pend).forEach(function(k){var p=pend[k];if(p&&p.crm&&p.supabase&&p.crm.submission_id===k)enviar(p);else fila(function(m){delete m[k];});});
-if(!d.classList.contains('gc-trava'))return;
-resto.setAttribute('inert','');gate.hidden=false;
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||!d.classList.contains('gc-trava'))return;var alvo=document.getElementById(a.getAttribute('href').slice(1));if(alvo&&resto.contains(alvo)){e.preventDefault();gate.scrollIntoView({behavior:'smooth',block:'center'});inp.focus({preventScroll:true});}});
-inp.addEventListener('input',function(){if(erro.textContent&&RE.test(inp.value.trim())){erro.textContent='';inp.removeAttribute('aria-invalid');}});
-form.addEventListener('submit',function(e){e.preventDefault();
-var v=inp.value.trim();
-if(document.getElementById('gc-site').value){liberar();return;}
-if(!RE.test(v)){erro.textContent="Digite um e-mail válido. Ex.: nome@empresa.com";inp.setAttribute('aria-invalid','true');inp.focus();return;}
-var q=new URLSearchParams(location.search),id='gc-'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)+'0000000000000000').slice(0,24));
-var T="Como desbloquear todo o potencial do Codex",U="https://advanx.com.br/blog/guia-codex/",S="guia-codex",u={};
-['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){var x=(q.get(k)||'').slice(0,250);if(x)u[k]=x;});
-var crm={email:v,submission_id:id,origem_lead:'entrega-blog',entregavel:'guia-codex',artigo_slug:S,artigo_url:U,artigo_titulo:T};Object.keys(u).forEach(function(k){crm[k]=u[k];});
-var p={crm:crm,supabase:{email:v,submission_id:id,origem:u.utm_source||'blog',campanha:u.utm_campaign||S,conjunto:u.utm_medium||'organico',anuncio:u.utm_content||T,posicionamento:u.utm_term||U,utm_medium:u.utm_medium||null,
-comentario:'Artigo de origem: '+T+' | URL: '+U+' | Idioma: '+"pt-BR"+(u.fbclid?' | fbclid: '+u.fbclid:'')+(u.gclid?' | gclid: '+u.gclid:'')}};
-fila(function(m){m[id]=p;});ls(function(){localStorage.setItem(KL,'1');});
-liberar();var h=resto.querySelector('h2');if(h)h.focus();
-enviar(p);});
-})();</script>
 <script>document.querySelectorAll('[data-gc-idioma]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('advanx_gc_idioma',a.getAttribute('data-gc-idioma'));}catch(_){}});});</script>
 </body>
 </html>
