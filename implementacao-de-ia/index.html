@@ -1261,8 +1261,11 @@ function contaLead(sid){
   try{if(sessionStorage.getItem('lp-ia-lead'))return;sessionStorage.setItem('lp-ia-lead','1')}catch(_){}
   const x={form_name:ORIGEM,event_id:sid+':lead:v1'};
   (window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',...x});
-  if(typeof window.gtag==='function') window.gtag('event','generate_lead',x);
-  return espera(300); // tempo de os pixels saírem antes da troca de página
+  // o GA4 guarda o evento por até 5 s e só o soltava junto com a troca de página; o event_callback volta antes do envio real.
+  // Por isso o callback dispara um pagehide, que faz o GA4 enviar na hora, e a página dá 250 ms para o pedido sair. No máximo 1 s.
+  const ga=new Promise(ok=>{if(typeof window.gtag!=='function') return ok();
+    window.gtag('event','generate_lead',{...x,transport_type:'beacon',event_callback:()=>setTimeout(()=>{dispatchEvent(new Event('pagehide'));setTimeout(ok,250)},50)})});
+  return Promise.all([espera(300),Promise.race([ga,espera(1000)])]); // 300 ms: tempo de Meta e Plausible saírem
 }
 function envia(){
   const val=n=>(form.elements[n].value||'').trim(), fx=$('input[name=faturamento]:checked',form);
