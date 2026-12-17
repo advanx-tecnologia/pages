@@ -1214,7 +1214,7 @@ function vai(k,foco){
 }
 /* envio: grava no banco "Advanx gestão" (edge receber-lead) e no CRM (entrada "Implementação de IA - Formulário de diagnóstico"),
    os dois juntos; espera no máximo 2,5 s e vai para o WhatsApp de qualquer jeito. keepalive termina o envio após a troca de página.
-   O mesmo preenchimento reenviado (voltar e enviar de novo) leva o mesmo id: o CRM devolve o mesmo lead pelo external_id. */
+   No CRM o external_id é o telefone: reenviar (mesmo após recarregar) devolve o mesmo lead, igual ao gestão, que junta por telefone. */
 const GESTAO='https://rbhdpchaawbclzjcwkoe.supabase.co/functions/v1/receber-lead';
 const CRM='https://crm.advanx.com.br/api/v1/webhooks/in/keXoQVJleNeXqNqmWPZ_NWKIeH4aZteO';
 const WA='https://wa.advanx.com.br/r', ORIGEM='LP Implementação de IA (Valente)';
@@ -1232,7 +1232,7 @@ function envia(){
   const chave=JSON.stringify(d), sid=ids[chave]||(ids[chave]=novoId());
   const g={formulario:ORIGEM,submission_id:sid,...d,...utm,site_extra:val('site_extra'),
     fbclid:q.get('fbclid')||undefined,gclid:q.get('gclid')||undefined,respostas:{pagina:location.origin+location.pathname,faixa:fx.value}};
-  const c=new URLSearchParams({external_id:'lp-implementacao-ia:'+sid,nome:d.nome,telefone:'+'+d.telefone,email:d.email,
+  const c=new URLSearchParams({external_id:'lp-implementacao-ia:'+d.telefone,nome:d.nome,telefone:'+'+d.telefone,email:d.email,
     instagram_pessoal:'@'+d.instagram,faturamento_mensal:d.faturamento,...utm});
   const corte=ms=>AbortSignal.timeout?AbortSignal.timeout(ms):undefined;
   if(g.site_extra) return Promise.resolve(); // robô (honeypot): não grava nada, só segue para o WhatsApp
