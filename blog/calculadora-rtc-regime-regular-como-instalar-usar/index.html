@@ -172,7 +172,7 @@
         <a href="https://advanx.com.br" target="_blank">Advanx.com.br</a>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
-        <button onclick="acmOpen()" class="nav-btn">Falar com Especialista</button>
+        <a class="nav-btn" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=calculadora-rtc-regime-regular-como-instalar-usar&amp;utm_content=cabecalho" data-commercial-direct="true" data-impl-cta="cabecalho">Implementar IA</a>
         <button class="ham" onclick="toggleMob()" aria-label="Menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -184,7 +184,7 @@
         <a href="/#posts" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Artigos</a>
         <a href="/#newsletter" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Newsletter</a>
         <a href="https://advanx.com.br" target="_blank" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Advanx.com.br</a>
-        <button onclick="acmOpen()" class="nav-btn" style="margin-top:10px;text-align:center;width:100%;">Falar com Especialista</button>
+        <a class="nav-btn" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=calculadora-rtc-regime-regular-como-instalar-usar&amp;utm_content=cabecalho" data-commercial-direct="true" data-impl-cta="cabecalho" style="margin-top:10px;text-align:center;width:100%;">Implementar IA</a>
       </div>
     </div>
   </nav>
@@ -217,10 +217,7 @@
 java -version</code></pre>Você não precisa instalar o Maven: o Maven Wrapper do projeto baixa a versão necessária na primeira execução, com acesso à internet.</li><li><strong>Baixe o projeto.</strong> Acesse o repositório pelo link ao fim deste tutorial e siga o <code>README.md</code>. Se for clonar com Git, use os comandos fornecidos pelo projeto:<pre><code>git clone https://github.com/ReceitaFederal/calculadora-rtc-regime-regular.git
 cd calculadora-rtc-regime-regular</code></pre></li><li><strong>Gere o banco de dados.</strong> Execute a migração a partir da raiz do projeto. Esse passo é obrigatório para iniciar a aplicação no perfil offline. No Linux ou macOS:<pre><code>mkdir -p ./calculadora/db
 ./mvnw flyway:migrate -Dflyway.configFiles=./flyway/flyway-pro.conf --batch-mode --errors</code></pre>No Windows:<pre><code>mkdir calculadora\db
-mvnw.cmd flyway:migrate -Dflyway.configFiles=flyway\flyway-pro.conf --batch-mode --errors</code></pre>O arquivo esperado é <code>./calculadora/db/calculadora-pro.db</code>.</li><li><strong>Execute os testes.</strong> Depois de gerar o banco, rode os testes. No Linux ou macOS:<pre><code>./mvnw clean test jacoco:report</code></pre>No Windows:<pre><code>mvnw.cmd clean test jacoco:report</code></pre>O relatório de cobertura fica em <code>target/site/jacoco/index.html</code>.</li><li><strong>Inicie a aplicação.</strong> No Linux ou macOS:<pre><code>./mvnw spring-boot:run -Dspring-boot.run.profiles=offline</code></pre>No Windows:<pre><code>mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=offline"</code></pre>A aplicação estará disponível em <code>http://localhost:8080/api</code>.</li><li><strong>Consulte a API.</strong> Abra <code>http://localhost:8080/api/swagger-ui.html</code> para ver os caminhos, esquemas e exemplos. O arquivo <code>docs/exemplos.md</code> também traz exemplos de utilização.</li></ol><aside class="cta-inline entrega-meio" aria-label="Grupo IA para negócios">
-<p style="margin:0;color:var(--ink);flex:1 1 260px;">Quer ver o que outros donos de negócio estão fazendo com IA? O grupo gratuito <strong>IA para negócios</strong> no WhatsApp está aberto para você.</p>
-<a class="btn-accent" href="https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ" target="_blank" rel="noopener" data-commercial-direct="true">Entrar no grupo &rarr;</a>
-</aside><h2 id="erros-comuns">Erros comuns</h2><ul><li>Tentar iniciar o perfil offline antes de gerar <code>./calculadora/db/calculadora-pro.db</code>. Sem o banco, a aplicação não inicia.</li><li>Executar a migração fora da raiz do projeto. O caminho do banco é relativo a essa pasta.</li><li>Rodar os testes antes de gerar o banco. A maioria é de integração e exige o banco criado no passo anterior.</li><li>Iniciar o Maven Wrapper sem acesso à internet na primeira execução, quando ele precisa baixar a versão necessária.</li></ul><h2 id="onde-baixar">Onde baixar</h2><p>Baixe a <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener">calculadora-rtc-regime-regular no GitHub</a>. O projeto é da ReceitaFederal e usa a licença MIT. Consulte o <code>README.md</code> e o arquivo <code>LICENSE</code> no repositório.</p>
+mvnw.cmd flyway:migrate -Dflyway.configFiles=flyway\flyway-pro.conf --batch-mode --errors</code></pre>O arquivo esperado é <code>./calculadora/db/calculadora-pro.db</code>.</li><li><strong>Execute os testes.</strong> Depois de gerar o banco, rode os testes. No Linux ou macOS:<pre><code>./mvnw clean test jacoco:report</code></pre>No Windows:<pre><code>mvnw.cmd clean test jacoco:report</code></pre>O relatório de cobertura fica em <code>target/site/jacoco/index.html</code>.</li><li><strong>Inicie a aplicação.</strong> No Linux ou macOS:<pre><code>./mvnw spring-boot:run -Dspring-boot.run.profiles=offline</code></pre>No Windows:<pre><code>mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=offline"</code></pre>A aplicação estará disponível em <code>http://localhost:8080/api</code>.</li><li><strong>Consulte a API.</strong> Abra <code>http://localhost:8080/api/swagger-ui.html</code> para ver os caminhos, esquemas e exemplos. O arquivo <code>docs/exemplos.md</code> também traz exemplos de utilização.</li></ol><h2 id="erros-comuns">Erros comuns</h2><ul><li>Tentar iniciar o perfil offline antes de gerar <code>./calculadora/db/calculadora-pro.db</code>. Sem o banco, a aplicação não inicia.</li><li>Executar a migração fora da raiz do projeto. O caminho do banco é relativo a essa pasta.</li><li>Rodar os testes antes de gerar o banco. A maioria é de integração e exige o banco criado no passo anterior.</li><li>Iniciar o Maven Wrapper sem acesso à internet na primeira execução, quando ele precisa baixar a versão necessária.</li></ul><h2 id="onde-baixar">Onde baixar</h2><p>Baixe a <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener">calculadora-rtc-regime-regular no GitHub</a>. O projeto é da ReceitaFederal e usa a licença MIT. Consulte o <code>README.md</code> e o arquivo <code>LICENSE</code> no repositório.</p>
 <!-- FAQ -->
       <section style="margin-top:3rem;">
         <h2 style="font-family:'Lora',serif;font-size:1.45rem;font-weight:700;color:var(--ink);margin-bottom:0;letter-spacing:-.01em;">Perguntas Frequentes</h2>
@@ -249,11 +246,9 @@ mvnw.cmd flyway:migrate -Dflyway.configFiles=flyway\flyway-pro.conf --batch-mode
 <div style="flex:1 1 320px;">
 <h3 id="entrega-fim-titulo" style="font-weight:700;color:var(--ink);font-size:1.1rem;margin-bottom:8px;">Quer a IA trabalhando no seu negócio todo dia?</h3>
 <p style="color:var(--ink-2);line-height:1.65;margin-bottom:8px;">Este tutorial é um primeiro passo. Se você quer agentes de IA que atendem, vendem e cuidam do dia a dia, sem precisar montar tudo sozinho, a gente monta com você.</p>
-<p style="color:var(--ink-2);line-height:1.65;">Se prefere seguir aprendendo no seu ritmo, o grupo gratuito <strong>IA para negócios</strong> no WhatsApp está aberto.</p>
 </div>
 <div class="entrega-botoes">
 <a class="btn-accent" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=calculadora-rtc-regime-regular-como-instalar-usar&amp;utm_content=fim" data-commercial-direct="true" data-entrega-cta="implementar" data-impl-cta="fim"><span class="txt-desk">Quero implementar IA no meu negócio</span><span class="txt-mob">Quero implementar IA</span></a>
-<a class="btn-ghost" href="https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ" target="_blank" rel="noopener" data-commercial-direct="true"><span class="txt-desk">Quero entrar no grupo gratuito</span><span class="txt-mob">Entrar no grupo gratuito</span></a>
 </div>
 </section>
 </article>
@@ -268,10 +263,6 @@ mvnw.cmd flyway:migrate -Dflyway.configFiles=flyway\flyway-pro.conf --batch-mode
 <a href="#erros-comuns" class="toc-link">Erros comuns</a>
 <a href="#onde-baixar" class="toc-link">Onde baixar</a></nav>
       </div>
-      <div class="sidebar-cta">
-<p style="color:var(--ink-2);font-size:.8rem;line-height:1.65;margin-bottom:14px;">Quer ver o que outros donos de negócio estão fazendo com IA? O grupo gratuito <strong>IA para negócios</strong> no WhatsApp está aberto para você.</p>
-<a class="btn-accent" href="https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ" target="_blank" rel="noopener" data-commercial-direct="true" style="display:block;text-align:center;">Entrar no grupo</a>
-</div>
     </aside>
   </main>
 
@@ -297,6 +288,7 @@ mvnw.cmd flyway:migrate -Dflyway.configFiles=flyway\flyway-pro.conf --batch-mode
         <a href="/criacao-de-sites-curitiba/">Criação de sites em Curitiba</a>
         <a href="/criacao-de-sites-sao-paulo/">Criação de sites em São Paulo</a>
       </nav>
+      <p class="footer-grupo" style="margin:0;font-size:12px;color:var(--ink-2);text-align:center;">Grupo gratuito no WhatsApp: <a href="https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ" target="_blank" rel="noopener" data-commercial-direct="true" style="display:inline-block;padding:12px 0;color:inherit;text-decoration:underline;">IA para negócios</a></p>
       <p class="footer-copy">© 2026 Advanx Tecnologia</p>
     </div>
 </footer>

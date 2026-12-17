@@ -165,7 +165,7 @@
         <a href="https://advanx.com.br" target="_blank">Advanx.com.br</a>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
-        <button onclick="acmOpen()" class="nav-btn">Falar com Especialista</button>
+        <a class="nav-btn" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=como-usar-ia-para-encontrar-gargalos-no-atendimento-juridico&amp;utm_content=cabecalho" data-commercial-direct="true" data-impl-cta="cabecalho">Implementar IA</a>
         <button class="ham" onclick="toggleMob()" aria-label="Menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -177,7 +177,7 @@
         <a href="/#posts" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Artigos</a>
         <a href="/#newsletter" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Newsletter</a>
         <a href="https://advanx.com.br" target="_blank" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Advanx.com.br</a>
-        <button onclick="acmOpen()" class="nav-btn" style="margin-top:10px;text-align:center;width:100%;">Falar com Especialista</button>
+        <a class="nav-btn" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=como-usar-ia-para-encontrar-gargalos-no-atendimento-juridico&amp;utm_content=cabecalho" data-commercial-direct="true" data-impl-cta="cabecalho" style="margin-top:10px;text-align:center;width:100%;">Implementar IA</a>
       </div>
     </div>
   </nav>
@@ -205,13 +205,6 @@
   <main class="art-layout">
     <article class="art-body">
 <p class="lead">Para usar IA na captação de clientes para advogados, registre quando cada interessado entrou em contato, recebeu resposta, passou pela triagem e agendou uma conversa. A IA pode organizar esses registros e apontar atrasos ou etapas em que os contatos param. A equipe confere os casos e decide o que ajustar.</p><h2 id="como-usar-ia-na-captacao-de-clientes-para-advogados">Como usar IA na captação de clientes para advogados sem começar pela ferramenta</h2><p>Um escritório pode investir em divulgação e ainda perder o fio de conversas que já começaram. Às vezes, a mensagem chega na sexta-feira e só recebe resposta na segunda. Em outros casos, alguém responde prontamente, mas ninguém assume o próximo passo. A análise começa nesses registros, não em pedir à IA que adivinhe por que um contato desapareceu.</p><p>Este tutorial trata do caminho entre a primeira mensagem e o agendamento. Para uma visão mais ampla das fontes de procura, veja o artigo sobre <a href="/blog/captacao-de-clientes-para-advogados/">captação de clientes para advogados</a>. Se o problema já identificado for a organização das informações iniciais, há um guia específico sobre <a href="/blog/ia-para-triagem-e-qualificacao-de-clientes-na-advocacia/">IA na triagem de contatos na advocacia</a>.</p><h2 id="passo-a-passo-para-encontrar-gargalos">Passo a passo para encontrar gargalos</h2><ol><li><strong>Defina o período e as etapas.</strong> Escolha, por exemplo, as últimas quatro semanas. Use as etapas «novo contato», «primeira resposta», «triagem concluída», «convite para agendar», «agendamento confirmado» e «encerrado». Combine com a equipe o que cada uma significa. Uma mensagem automática de recebimento, por exemplo, não deve contar como primeira resposta humana.</li><li><strong>Monte uma linha por contato.</strong> No CRM ou em uma planilha, registre um código para o contato, canal de origem, data e hora da chegada, data e hora da primeira resposta humana, responsável, etapa atual e horários do convite e da confirmação do agendamento. Acrescente um motivo de encerramento somente quando ele for conhecido. Evite colocar nome, telefone, documentos ou relato jurídico na planilha de análise.</li><li><strong>Confira a qualidade dos registros.</strong> No Google Sheets, selecione a linha de títulos e clique em «Dados &gt; Criar um filtro». Filtre horários vazios, etapas duplicadas e contatos sem responsável. Corrija esses registros antes de pedir uma análise à IA. Se um agendamento ocorreu por telefone e não foi anotado, a ferramenta vai enxergar uma perda que não existiu.</li><li><strong>Calcule o tempo de resposta.</strong> Crie uma coluna «minutos até primeira resposta» subtraindo o horário de chegada do horário da resposta e multiplicando o resultado por 1.440. Separe os contatos recebidos dentro e fora do expediente. Observe a mediana e os casos mais demorados; uma média isolada pode esconder algumas esperas longas.</li><li><strong>Conte as passagens entre etapas.</strong> Em «Inserir &gt; Tabela dinâmica», conte os contatos por etapa, canal e semana. Verifique quantos receberam resposta, quantos concluíram a triagem, quantos receberam convite para agendar e quantos confirmaram. Um contato ainda em andamento deve aparecer como tal, em vez de ser tratado como perdido.</li><li><strong>Peça à IA uma leitura dos números.</strong> Envie apenas os dados necessários e use uma instrução como: «Analise esta tabela agregada por semana, canal e etapa. Mostre onde há maior volume de contatos sem avanço, compare o tempo de resposta dentro do expediente e fora dele, aponte dados ausentes e sugira três hipóteses para conferência humana. Não atribua causa nem estime resultados sem evidência». Peça que a resposta cite as linhas ou totais usados em cada observação.</li><li><strong>Confira uma amostra e ajuste uma rotina.</strong> Se a IA apontar muitos convites sem confirmação, examine algumas conversas com acesso autorizado. Talvez o horário oferecido fosse inviável; talvez a confirmação tenha ocorrido em outro canal. Escolha uma mudança concreta, como definir quem responde a mensagens recebidas no fim do expediente ou registrar o responsável pelo agendamento. Acompanhe a mesma medida nas semanas seguintes.</li></ol><h2 id="como-interpretar-os-numeros">Como interpretar os números no escritório</h2><p>Imagine 80 novos contatos em um mês. Dez não têm horário de primeira resposta, 18 receberam resposta, mas não têm registro de triagem, e 12 receberam convite para agendar sem confirmação anotada. Esses números, aqui apenas ilustrativos, formam uma fila de verificação: primeiro completar os registros; depois examinar onde houve atraso ou falta de encaminhamento.</p><p>Ao olhar os 12 convites, pode aparecer um problema de registro, uma agenda com poucas opções ou contatos que decidiram não seguir. Cada causa pede uma ação diferente. Se o escritório precisa organizar o retorno a quem já procurou atendimento, o guia sobre <a href="/blog/ia-para-advogados-no-follow-up-de-potenciais-clientes/">acompanhamento de potenciais clientes</a> aprofunda essa etapa.</p><h2 id="erros-comuns">Erros comuns</h2><ul><li><strong>Contar resposta automática como atendimento concluído.</strong> Ela confirma o recebimento, mas não mostra quando uma pessoa assumiu o contato.</li><li><strong>Comparar horários sem considerar o expediente.</strong> Uma mensagem enviada à noite exige leitura diferente da recebida durante o horário de atendimento.</li><li><strong>Chamar todo contato sem agendamento de oportunidade perdida.</strong> Alguns não desejam marcar, procuram outra especialidade ou ainda aguardam retorno.</li><li><strong>Enviar conversas completas a uma ferramenta sem avaliar o acesso aos dados.</strong> Comece por informações agregadas e preserve o sigilo profissional. Dados de saúde, frequentes em demandas previdenciárias, recebem proteção específica na LGPD, conforme explica a <a href="https://www.gov.br/anpd/pt-br/acesso-a-informacao/perguntas-frequentes">ANPD</a>.</li><li><strong>Deixar a IA responder consultas jurídicas por conta própria.</strong> Use a análise para apoiar a operação e mantenha o advogado responsável pelas orientações e decisões profissionais. O <a href="https://www.oab.org.br/leisnormas/legislacao/provimentos/205-2021">Provimento 205/2021 da OAB</a> também estabelece limites para publicidade e uso de aplicativos no atendimento jurídico.</li></ul><h2 id="checklist-final">Checklist para repetir a análise toda semana</h2><ul><li>Todos os novos contatos têm origem, horário de chegada e responsável registrados?</li><li>A primeira resposta humana está separada da mensagem automática?</li><li>Os horários dentro e fora do expediente foram analisados separadamente?</li><li>Triagem, convite e confirmação do agendamento têm registros próprios?</li><li>Os contatos em andamento foram separados dos encerrados?</li><li>As hipóteses da IA foram conferidas em registros reais por uma pessoa autorizada?</li><li>A equipe definiu uma mudança de rotina e uma data para revisar a medida?</li></ul><p>Se o seu escritório recebe mais de cinco leads por dia, a Advanx oferece um teste grátis de 14 dias do atendimento com IA e da automação de WhatsApp. Conheça <a href="https://advanx.com.br/">como usar ia na captação de clientes para advogados com a Advanx</a> e avalie se a ferramenta ajuda a registrar e acompanhar essas etapas no seu fluxo de trabalho.</p>
-<div class="cta-inline">
-<div>
-<h3 style="font-weight:700;color:var(--ink);font-size:1rem;margin-bottom:6px;">Quer aplicar isso no seu escritório?</h3>
-<p style="color:var(--ink-2);font-size:.875rem;line-height:1.65;">Converse com um especialista Advanx e descubra qual solução faz sentido para o seu perfil.</p>
-</div>
-<button onclick="acmOpen()" class="btn-accent" style="border:none;cursor:pointer;">Falar com Especialista &rarr;</button>
-</div>
 <!-- FAQ -->
       <section style="margin-top:3rem;">
         <h2 style="font-family:'Lora',serif;font-size:1.45rem;font-weight:700;color:var(--ink);margin-bottom:0;letter-spacing:-.01em;">Perguntas Frequentes</h2>
@@ -244,38 +237,9 @@
         <span class="sidebar-label">Neste Artigo</span>
         <p style="color:var(--ink-3);font-size:.8rem;line-height:1.6;">Leia o artigo completo ao lado.</p>
       </div>
-      <div class="sidebar-cta">
-        <h3 style="font-weight:700;color:var(--ink);font-size:.9rem;margin-bottom:8px;line-height:1.4;">Pronto para crescer?</h3>
-        <p style="color:var(--ink-2);font-size:.8rem;line-height:1.65;margin-bottom:14px;">Fale com um especialista da Advanx e descubra o sistema certo para seu escritório.</p>
-        <button onclick="acmOpen()" class="btn-accent" style="display:block;text-align:center;width:100%;border:none;cursor:pointer;">Falar com Especialista</button>
-      </div>
     </aside>
   </main>
 
-  <!-- NEWSLETTER -->
-  <section id="newsletter" class="nl-section">
-    <div class="nl-wrap">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:16px;display:block;">Newsletter</span>
-      <h2 class="nl-headline">Estratégias toda semana, no seu e-mail</h2>
-      <p class="nl-sub">Uma tática de captação, um case real, uma ferramenta de IA para advogados. Zero spam.</p>
-      <div class="nl-card">
-        <form id="nl-form" onsubmit="submitNewsletter(event)">
-          <div class="nl-row">
-            <div><label class="nl-label">Nome</label><input type="text" id="nl-nome" placeholder="Seu nome" class="nl-input" required/></div>
-            <div><label class="nl-label" for="nl-telefone">WhatsApp (opcional)</label><input type="tel" id="nl-telefone" placeholder="(71) 99999-9999" class="nl-input" maxlength="15" autocomplete="tel"/></div>
-          </div>
-          <div style="margin-bottom:14px;"><label class="nl-label">E-mail</label><input type="email" id="nl-email" placeholder="seu@email.com" class="nl-input" required/></div>
-          <button type="submit" id="nl-btn" class="nl-submit">Receber estratégias por e-mail</button>
-          <p class="nl-note">Sem spam. Cancele quando quiser.</p>
-        </form>
-        <div id="nl-success" style="display:none;text-align:center;padding:32px 0;">
-          <div style="font-size:2.5rem;margin-bottom:12px;">🎯</div>
-          <h3 style="font-family:'Lora',serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:8px;">Você está dentro!</h3>
-          <p style="color:var(--ink-2);font-size:14px;">Verifique seu e-mail. Boas estratégias a caminho.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <footer>
     <div class="footer-inner">
@@ -288,6 +252,7 @@
       <a href="/privacidade.html">Privacidade</a>
         <a href="/termos-de-servico.html">Termos de serviço</a>
       </div>
+      <p class="footer-grupo" style="margin:0;font-size:12px;color:var(--ink-2);text-align:center;">Grupo gratuito no WhatsApp: <a href="https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ" target="_blank" rel="noopener" data-commercial-direct="true" style="display:inline-block;padding:12px 0;color:inherit;text-decoration:underline;">IA para negócios</a></p>
       <p class="footer-copy">© 2026 Advanx Tecnologia</p>
     </div>
   </footer>

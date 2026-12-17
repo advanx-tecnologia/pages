@@ -143,13 +143,15 @@
   var css = document.createElement('style');
   css.textContent =
     '.cta-inline a.btn-accent[data-impl-cta]{white-space:normal;text-align:center;min-height:44px;max-width:100%;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}' +
-    '.impl-flutua{position:fixed;right:96px;bottom:28px;z-index:9980;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;' +
+    '.impl-flutua{position:fixed;right:24px;bottom:28px;z-index:9980;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;' +
     'border-radius:999px;background:var(--accent,#B56A32);color:#fff;font-weight:600;font-size:.9rem;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18);' +
     'transition:opacity .2s,transform .2s,visibility .2s}' +
     '.impl-flutua:focus-visible{outline:3px solid var(--ink,#111);outline-offset:3px}' +
     '.impl-flutua[data-oculto]{opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none}' +
     '@media(max-width:768px){.impl-flutua{left:0;right:0;bottom:0;border-radius:0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}' +
-    'body.impl-com-barra{padding-bottom:calc(64px + env(safe-area-inset-bottom))}}' +
+    'body.impl-com-barra{padding-bottom:calc(64px + env(safe-area-inset-bottom))}' +
+    // Código ou palavra longa alargava a página e cortava o botão do cabeçalho.
+    '.art-body{min-width:0;overflow-wrap:break-word}.art-body pre{overflow-x:auto}}' +
     '@media(prefers-reduced-motion:reduce){.impl-flutua{transition:none}}';
   document.head.appendChild(css);
 
@@ -183,7 +185,7 @@
       es.forEach(function (e) { vistos += e.isIntersecting ? 1 : (e.target._implVisto ? -1 : 0); e.target._implVisto = e.isIntersecting; });
       atualizar();
     });
-    Array.prototype.forEach.call(document.querySelectorAll('a[data-impl-cta]:not(.impl-flutua)'), function (a) { io.observe(a); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-impl-cta="topo"],[data-impl-cta="fim"]'), function (a) { io.observe(a); });
   }
   addEventListener('scroll', function () {
     var y = scrollY;

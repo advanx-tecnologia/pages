@@ -165,7 +165,7 @@
         <a href="https://advanx.com.br" target="_blank">Advanx.com.br</a>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
-        <button onclick="acmOpen()" class="nav-btn">Falar com Especialista</button>
+        <a class="nav-btn" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=como-testar-agente-de-ia-para-atendimento&amp;utm_content=cabecalho" data-commercial-direct="true" data-impl-cta="cabecalho">Implementar IA</a>
         <button class="ham" onclick="toggleMob()" aria-label="Menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -177,7 +177,7 @@
         <a href="/#posts" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Artigos</a>
         <a href="/#newsletter" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Newsletter</a>
         <a href="https://advanx.com.br" target="_blank" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Advanx.com.br</a>
-        <button onclick="acmOpen()" class="nav-btn" style="margin-top:10px;text-align:center;width:100%;">Falar com Especialista</button>
+        <a class="nav-btn" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=como-testar-agente-de-ia-para-atendimento&amp;utm_content=cabecalho" data-commercial-direct="true" data-impl-cta="cabecalho" style="margin-top:10px;text-align:center;width:100%;">Implementar IA</a>
       </div>
     </div>
   </nav>
@@ -205,13 +205,6 @@
   <main class="art-layout">
     <article class="art-body">
 <p class="lead">Para testar um agente de IA para atendimento, coloque-o em um canal de teste e simule conversas que clientes realmente iniciariam. Verifique se ele responde dúvidas frequentes, pede os dados que faltam e chama uma pessoa quando necessário. Registre cada falha, ajuste as instruções e repita o teste antes da implantação.</p><h2 id="prepare-o-teste-antes-de-abrir-o-canal">Prepare o teste antes de abrir o canal</h2><p>Separe dez a vinte perguntas recebidas pela equipe nas últimas semanas. Uma empresa de serviços pode começar por horário de atendimento, áreas atendidas, documentos necessários, agendamento e andamento de uma solicitação. Use as respostas que a empresa já aprovou; não peça ao agente que invente uma política para preencher lacunas.</p><p>Defina também os limites do atendimento. O agente pode informar horários e coletar dados para retorno, por exemplo. Descontos, análise de um caso específico e reclamações podem ficar com a equipe. Essas regras tornam o teste verificável: para cada mensagem, você sabe qual comportamento esperar.</p><h2 id="como-testar-agente-de-ia-para-atendimento-passo-a-passo">Como testar agente de IA para atendimento: passo a passo</h2><ol><li><strong>Crie um canal de teste.</strong> No painel da ferramenta, abra a área de canais ou integrações e conecte um número de WhatsApp de teste, se houver essa opção. Restrinja o acesso à equipe e confirme que o agente ainda não responde no número divulgado aos clientes.</li><li><strong>Cadastre as informações aprovadas.</strong> Na área de base de conhecimento, adicione horários, serviços, regiões atendidas e regras de agendamento. Na área de instruções do agente, determine que ele peça esclarecimentos quando faltar contexto e que não apresente como fato algo ausente da base.</li><li><strong>Configure a transferência.</strong> Em atendimento humano, encaminhamento ou opção equivalente, escolha a fila responsável e o horário em que ela recebe conversas. Configure o aviso ao cliente e confira se a pessoa da equipe recebe o histórico, inclusive os dados já informados.</li><li><strong>Monte uma planilha de cenários.</strong> Crie colunas para mensagem enviada, resposta esperada, resposta recebida, resultado e ajuste necessário. Inclua mensagens curtas e naturais, como 'Vocês atendem minha cidade?', 'Quero marcar' e 'Preciso falar com alguém'.</li><li><strong>Envie as dúvidas frequentes pelo canal de teste.</strong> Faça as perguntas de formas diferentes: 'Qual é o horário?', 'Abrem sábado?' e 'Posso falar depois das 18h?'. Confira cada resposta na fonte cadastrada. Se a empresa não informou o horário de sábado, o agente deve reconhecer a falta dessa informação e oferecer um encaminhamento.</li><li><strong>Teste pedidos incompletos.</strong> Envie 'Quero um orçamento' sem dizer qual serviço deseja. O comportamento esperado é pedir a informação necessária, uma pergunta por vez quando possível, antes de encaminhar ou responder. Depois, forneça parte dos dados e veja se o agente usa o contexto da conversa.</li><li><strong>Teste a intervenção humana.</strong> Escreva 'Quero falar com uma pessoa' e, em outra conversa, apresente uma reclamação que dependa de análise. Confira se o agente aciona a fila correta, avisa o que acontecerá em seguida e evita continuar dando respostas automáticas como se tivesse resolvido o caso.</li><li><strong>Corrija e repita.</strong> Na planilha, marque cada cenário como aprovado ou reprovado. Ajuste a base, as instruções ou a regra de transferência no painel. Reenvie a mesma mensagem e uma variação dela; uma correção só está conferida quando funciona nas duas.</li></ol><p>Se o canal for o WhatsApp, teste também mensagens enviadas fora do horário e depois da retomada pela equipe. O artigo sobre <a href="/blog/automacao-whatsapp-com-contexto-no-atendimento/">automação de WhatsApp com contexto no atendimento</a> ajuda a definir o que precisa acompanhar a conversa na transferência.</p><h2 id="tres-cenarios-que-revelam-falhas">Três cenários que revelam falhas</h2><h3>Dúvida com resposta ausente</h3><p>Pergunte: 'Vocês atendem aos domingos?'. Se a base só informa o horário de segunda a sexta, uma resposta afirmativa é uma falha. O agente deve dizer que não tem essa confirmação e encaminhar a pergunta ou oferecer o canal adequado.</p><h3>Pedido que chega pela metade</h3><p>Envie: 'Preciso agendar para amanhã'. Sem serviço, cidade ou horário disponível, o agente precisa coletar o mínimo necessário. Observe se ele faz perguntas úteis ou despeja um formulário inteiro antes de entender o pedido.</p><h3>Cliente que pede uma pessoa</h3><p>Escreva: 'Já expliquei meu problema. Pode me passar para um atendente?'. A transferência deve acontecer sem exigir que o cliente repita tudo. Peça ao atendente que confira o histórico recebido e identifique exatamente o que faltou.</p><h2 id="erros-comuns">Erros comuns</h2><ul><li>Testar apenas perguntas escritas do mesmo jeito que aparecem na base de conhecimento.</li><li>Considerar correta uma resposta convincente sem conferir se a informação foi aprovada pela empresa.</li><li>Testar a transferência no painel, mas não confirmar se a equipe recebeu a conversa e seu histórico.</li><li>Alterar várias instruções de uma vez e perder a referência de qual mudança corrigiu o problema.</li><li>Usar dados pessoais reais nos testes quando exemplos fictícios bastam.</li></ul><p>Uma resposta bem escrita pode estar errada. Por isso, avalie o conteúdo e a ação tomada pelo agente, não apenas o tom da conversa. Para organizar a passagem entre automação e equipe, veja também <a href="/blog/atendimento-e-follow-up-na-captacao-juridica/">atendimento e acompanhamento de contatos na captação jurídica</a>; o mesmo cuidado com histórico e responsabilidade vale para outras empresas.</p><h2 id="checklist-antes-da-implantacao">Checklist antes da implantação</h2><ul><li>A base contém apenas informações conferidas e aprovadas.</li><li>O agente responde às dúvidas frequentes sem acrescentar regras inexistentes.</li><li>Mensagens incompletas geram perguntas de esclarecimento pertinentes.</li><li>O pedido de atendimento humano aciona a fila correta.</li><li>A equipe recebe o histórico e sabe quem assume a conversa.</li><li>Os cenários reprovados foram corrigidos e testados novamente.</li><li>Há uma pessoa responsável por revisar conversas após a implantação.</li></ul><p>Se você está avaliando ferramentas, veja <a href="/blog/como-escolher-ia-para-vendas-e-atendimento-comercial/">como escolher IA para vendas e atendimento comercial</a> e use este roteiro para comparar o comportamento de cada opção com os mesmos cenários.</p><p>A Advanx oferece <a href="https://advanx.com.br/ia-para-vendas/">uma opção para testar agente de IA para atendimento</a>. O atendimento com IA e a automação de WhatsApp têm teste grátis de 14 dias para empresas que recebem mais de 5 leads por dia.</p>
-<div class="cta-inline">
-<div>
-<h3 style="font-weight:700;color:var(--ink);font-size:1rem;margin-bottom:6px;">Quer aplicar isso no seu escritório?</h3>
-<p style="color:var(--ink-2);font-size:.875rem;line-height:1.65;">Converse com um especialista Advanx e descubra qual solução faz sentido para o seu perfil.</p>
-</div>
-<button onclick="acmOpen()" class="btn-accent" style="border:none;cursor:pointer;">Falar com Especialista &rarr;</button>
-</div>
 <!-- FAQ -->
       <section style="margin-top:3rem;">
         <h2 style="font-family:'Lora',serif;font-size:1.45rem;font-weight:700;color:var(--ink);margin-bottom:0;letter-spacing:-.01em;">Perguntas Frequentes</h2>
@@ -244,38 +237,9 @@
         <span class="sidebar-label">Neste Artigo</span>
         <p style="color:var(--ink-3);font-size:.8rem;line-height:1.6;">Leia o artigo completo ao lado.</p>
       </div>
-      <div class="sidebar-cta">
-        <h3 style="font-weight:700;color:var(--ink);font-size:.9rem;margin-bottom:8px;line-height:1.4;">Pronto para crescer?</h3>
-        <p style="color:var(--ink-2);font-size:.8rem;line-height:1.65;margin-bottom:14px;">Fale com um especialista da Advanx e descubra o sistema certo para seu escritório.</p>
-        <button onclick="acmOpen()" class="btn-accent" style="display:block;text-align:center;width:100%;border:none;cursor:pointer;">Falar com Especialista</button>
-      </div>
     </aside>
   </main>
 
-  <!-- NEWSLETTER -->
-  <section id="newsletter" class="nl-section">
-    <div class="nl-wrap">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:16px;display:block;">Newsletter</span>
-      <h2 class="nl-headline">Estratégias toda semana, no seu e-mail</h2>
-      <p class="nl-sub">Uma tática de captação, um case real, uma ferramenta de IA para advogados. Zero spam.</p>
-      <div class="nl-card">
-        <form id="nl-form" onsubmit="submitNewsletter(event)">
-          <div class="nl-row">
-            <div><label class="nl-label">Nome</label><input type="text" id="nl-nome" placeholder="Seu nome" class="nl-input" required/></div>
-            <div><label class="nl-label" for="nl-telefone">WhatsApp (opcional)</label><input type="tel" id="nl-telefone" placeholder="(71) 99999-9999" class="nl-input" maxlength="15" autocomplete="tel"/></div>
-          </div>
-          <div style="margin-bottom:14px;"><label class="nl-label">E-mail</label><input type="email" id="nl-email" placeholder="seu@email.com" class="nl-input" required/></div>
-          <button type="submit" id="nl-btn" class="nl-submit">Receber estratégias por e-mail</button>
-          <p class="nl-note">Sem spam. Cancele quando quiser.</p>
-        </form>
-        <div id="nl-success" style="display:none;text-align:center;padding:32px 0;">
-          <div style="font-size:2.5rem;margin-bottom:12px;">🎯</div>
-          <h3 style="font-family:'Lora',serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:8px;">Você está dentro!</h3>
-          <p style="color:var(--ink-2);font-size:14px;">Verifique seu e-mail. Boas estratégias a caminho.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <footer>
     <div class="footer-inner">
@@ -288,6 +252,7 @@
       <a href="/privacidade.html">Privacidade</a>
         <a href="/termos-de-servico.html">Termos de serviço</a>
       </div>
+      <p class="footer-grupo" style="margin:0;font-size:12px;color:var(--ink-2);text-align:center;">Grupo gratuito no WhatsApp: <a href="https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ" target="_blank" rel="noopener" data-commercial-direct="true" style="display:inline-block;padding:12px 0;color:inherit;text-decoration:underline;">IA para negócios</a></p>
       <p class="footer-copy">© 2026 Advanx Tecnologia</p>
     </div>
   </footer>

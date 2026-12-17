@@ -168,7 +168,7 @@
         <a href="https://advanx.com.br" target="_blank">Advanx.com.br</a>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
-        <button onclick="acmOpen()" class="nav-btn">Falar com Especialista</button>
+        <a class="nav-btn" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=funil-atendimento-juridico-primeiro-contato-contratacao&amp;utm_content=cabecalho" data-commercial-direct="true" data-impl-cta="cabecalho">Implementar IA</a>
         <button class="ham" onclick="toggleMob()" aria-label="Menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -180,7 +180,7 @@
         <a href="/blog/#posts" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Artigos</a>
         <a href="/blog/#newsletter" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Newsletter</a>
         <a href="https://advanx.com.br" target="_blank" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Advanx.com.br</a>
-        <button onclick="acmOpen()" class="nav-btn" style="margin-top:10px;text-align:center;width:100%;">Falar com Especialista</button>
+        <a class="nav-btn" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=funil-atendimento-juridico-primeiro-contato-contratacao&amp;utm_content=cabecalho" data-commercial-direct="true" data-impl-cta="cabecalho" style="margin-top:10px;text-align:center;width:100%;">Implementar IA</a>
       </div>
     </div>
   </nav>
@@ -325,13 +325,6 @@
 <h2 id="conclusao">Captação ética depende de processo</h2>
 <p>A captação de clientes para advogados não melhora apenas com mais tráfego ou mais mensagens. O ganho operacional costuma aparecer quando o escritório responde com clareza, registra cada etapa e sabe quando a automação deve dar lugar ao atendimento humano.</p>
 <p>Comece pelo básico: roteiro de triagem, etapas visíveis no CRM, prazo de resposta e follow-up respeitoso. Depois, conecte conteúdo, WhatsApp e gestão. Esse arranjo não promete contratos nem êxito jurídico. Ele torna o atendimento mais consistente, rastreável e compatível com a responsabilidade da advocacia.</p>
-<div class="cta-inline">
-<div>
-<h3 style="font-weight:700;color:var(--ink);font-size:1rem;margin-bottom:6px;">Quer aplicar isso no seu escritório?</h3>
-<p style="color:var(--ink-2);font-size:.875rem;line-height:1.65;">Converse com um especialista Advanx e descubra qual solução faz sentido para o seu perfil.</p>
-</div>
-<button onclick="acmOpen()" class="btn-accent" style="border:none;cursor:pointer;">Falar com Especialista &rarr;</button>
-</div>
 <!-- FAQ -->
       <section style="margin-top:3rem;">
         <h2 style="font-family:'Lora',serif;font-size:1.45rem;font-weight:700;color:var(--ink);margin-bottom:0;letter-spacing:-.01em;">Perguntas Frequentes</h2>
@@ -368,38 +361,9 @@
         <span class="sidebar-label">Neste Artigo</span>
         <p style="color:var(--ink-3);font-size:.8rem;line-height:1.6;">Leia o artigo completo ao lado.</p>
       </div>
-      <div class="sidebar-cta">
-        <h3 style="font-weight:700;color:var(--ink);font-size:.9rem;margin-bottom:8px;line-height:1.4;">Pronto para crescer?</h3>
-        <p style="color:var(--ink-2);font-size:.8rem;line-height:1.65;margin-bottom:14px;">Fale com um especialista da Advanx e descubra o sistema certo para seu escritório.</p>
-        <button onclick="acmOpen()" class="btn-accent" style="display:block;text-align:center;width:100%;border:none;cursor:pointer;">Falar com Especialista</button>
-      </div>
     </aside>
   </main>
 
-  <!-- NEWSLETTER -->
-  <section id="newsletter" class="nl-section">
-    <div class="nl-wrap">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:16px;display:block;">Newsletter</span>
-      <h2 class="nl-headline">Estratégias toda semana, no seu e-mail</h2>
-      <p class="nl-sub">Uma tática de captação, um case real, uma ferramenta de IA para advogados. Zero spam.</p>
-      <div class="nl-card">
-        <form id="nl-form" onsubmit="submitNewsletter(event)">
-          <div class="nl-row">
-            <div><label class="nl-label">Nome</label><input type="text" id="nl-nome" placeholder="Seu nome" class="nl-input" required/></div>
-            <div><label class="nl-label" for="nl-telefone">WhatsApp (opcional)</label><input type="tel" id="nl-telefone" placeholder="(71) 99999-9999" class="nl-input" maxlength="15" autocomplete="tel"/></div>
-          </div>
-          <div style="margin-bottom:14px;"><label class="nl-label">E-mail</label><input type="email" id="nl-email" placeholder="seu@email.com" class="nl-input" required/></div>
-          <button type="submit" id="nl-btn" class="nl-submit">Receber estratégias por e-mail</button>
-          <p class="nl-note">Sem spam. Cancele quando quiser.</p>
-        </form>
-        <div id="nl-success" style="display:none;text-align:center;padding:32px 0;">
-          <div style="font-size:2.5rem;margin-bottom:12px;">🎯</div>
-          <h3 style="font-family:'Lora',serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:8px;">Você está dentro!</h3>
-          <p style="color:var(--ink-2);font-size:14px;">Verifique seu e-mail. Boas estratégias a caminho.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <footer>
     <div class="footer-inner">
@@ -412,6 +376,7 @@
       <a href="/privacidade.html">Privacidade</a>
         <a href="/termos-de-servico.html">Termos de serviço</a>
       </div>
+      <p class="footer-grupo" style="margin:0;font-size:12px;color:var(--ink-2);text-align:center;">Grupo gratuito no WhatsApp: <a href="https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ" target="_blank" rel="noopener" data-commercial-direct="true" style="display:inline-block;padding:12px 0;color:inherit;text-decoration:underline;">IA para negócios</a></p>
       <p class="footer-copy">© 2026 Advanx Tecnologia</p>
     </div>
   </footer>

@@ -165,7 +165,7 @@
         <a href="https://advanx.com.br" target="_blank">Advanx.com.br</a>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
-        <button onclick="acmOpen()" class="nav-btn">Falar com Especialista</button>
+        <a class="nav-btn" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=como-acompanhar-contatos-gerados-por-seo-para-advogados&amp;utm_content=cabecalho" data-commercial-direct="true" data-impl-cta="cabecalho">Implementar IA</a>
         <button class="ham" onclick="toggleMob()" aria-label="Menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -177,7 +177,7 @@
         <a href="/#posts" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Artigos</a>
         <a href="/#newsletter" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Newsletter</a>
         <a href="https://advanx.com.br" target="_blank" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Advanx.com.br</a>
-        <button onclick="acmOpen()" class="nav-btn" style="margin-top:10px;text-align:center;width:100%;">Falar com Especialista</button>
+        <a class="nav-btn" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=como-acompanhar-contatos-gerados-por-seo-para-advogados&amp;utm_content=cabecalho" data-commercial-direct="true" data-impl-cta="cabecalho" style="margin-top:10px;text-align:center;width:100%;">Implementar IA</a>
       </div>
     </div>
   </nav>
@@ -205,13 +205,6 @@
   <main class="art-layout">
     <article class="art-body">
 <p class="lead">Para acompanhar contatos gerados por SEO para advogados, combine três registros: as páginas e buscas vistas no Search Console, as ações de contato medidas no GA4 e a origem anotada no CRM. Depois, acompanhe quais contatos chegaram a uma consulta. Essa ligação mostra o caminho provável, sem atribuir uma busca específica a cada pessoa.</p><h2 id="como-acompanhar-contatos-gerados-por-seo-para-advogados">Como acompanhar contatos gerados por SEO para advogados</h2><p>Um relatório de cliques responde quantas pessoas chegaram ao site pela busca. Ele não informa quantas falaram com o escritório. Para chegar a esse número, defina primeiro o que será contado: envio de formulário, mensagem recebida, contato qualificado e consulta realizada são etapas diferentes.</p><p>O processo abaixo funciona para um escritório pequeno, mesmo que o atendimento termine no WhatsApp. Se o SEO ainda está sendo organizado, veja também como estruturar o <a href="/blog/seo-para-advogados-aparecer-no-google/">SEO para advogados aparecerem no Google</a>.</p><h2 id="passo-a-passo-para-registrar-a-origem-e-as-consultas">Passo a passo para registrar a origem e as consultas</h2><ol><li><strong>Escolha as etapas no CRM.</strong> Crie as etapas "Novo contato", "Atendimento iniciado", "Consulta agendada" e "Consulta realizada". Defina uma regra simples: um clique no botão de WhatsApp ainda não é um novo contato; uma mensagem recebida é.</li><li><strong>Confira as buscas no Search Console.</strong> Abra a propriedade do site e acesse "Desempenho" &gt; "Resultados da pesquisa". Selecione um período, consulte a aba "Páginas" e clique na página que deseja avaliar. Depois, abra "Consultas" para ver as buscas associadas àquela página. Anote os cliques e as consultas em um relatório mensal. O <a href="https://support.google.com/webmasters/answer/17010961?hl=pt-BR">guia do Search Console</a> explica esses filtros.</li><li><strong>Meça os envios de formulário no GA4.</strong> No Google Tag Manager, abra "Tags" &gt; "Nova" e crie uma tag "Google Analytics: evento do GA4" com o nome <strong>generate_lead</strong>. Em "Acionamento", escolha um evento que ocorra após o envio confirmado, como a visualização de uma página de confirmação exclusiva. Se usar o acionador "Envio de formulário", ative a verificação de validação e teste se ele dispara apenas quando o envio dá certo. A <a href="https://support.google.com/tagmanager/answer/7679217?hl=pt-BR">documentação do Google Tag Manager</a> detalha esse acionador.</li><li><strong>Separe os cliques de contato.</strong> Se o site usa botões de WhatsApp ou telefone, configure eventos próprios para esses cliques no Tag Manager. Dê nomes distintos, como <strong>click_whatsapp</strong> e <strong>click_telefone</strong>. Teste cada botão no modo "Visualizar" do Tag Manager antes de publicar. Esses eventos medem intenção; a equipe confirma no atendimento se houve conversa.</li><li><strong>Marque o evento principal no GA4.</strong> Depois de confirmar que <strong>generate_lead</strong> aparece nos eventos, acesse "Administrador" &gt; "Eventos" e marque-o como evento principal. Em "Relatórios" &gt; "Aquisição" &gt; "Aquisição de tráfego", examine o grupo de canais da sessão "Organic Search". Esse canal inclui busca orgânica; para analisar especificamente o Google, verifique também a origem da sessão.</li><li><strong>Leve a origem para o CRM.</strong> No formulário, inclua campos internos para a página de entrada e a origem da visita, preenchidos pela configuração do site quando esses dados estiverem disponíveis. Para contatos por WhatsApp ou telefone, peça à recepção que registre a resposta a uma pergunta curta: "Como você encontrou o escritório?". Não substitua a resposta da pessoa por uma origem presumida.</li><li><strong>Revise os registros toda semana.</strong> Filtre no CRM os contatos com origem "Busca orgânica" e confira quantos chegaram às etapas "Consulta agendada" e "Consulta realizada". Compare esses números com os eventos do GA4 e com as páginas do Search Console no mesmo período. Investigue diferenças grandes, como muitos envios medidos e poucos contatos recebidos.</li></ol><h2 id="como-relacionar-a-busca-a-uma-consulta">Como relacionar a busca a uma consulta</h2><p>Imagine que a página sobre inventário recebeu cliques de buscas orgânicas em setembro. No mesmo mês, o GA4 registrou envios do formulário nessa página e o CRM recebeu contatos cuja página de entrada foi a de inventário. Dois deles chegaram à etapa "Consulta realizada". Você pode dizer que a página participou desse caminho. Não pode afirmar que determinada consulta do Search Console pertenceu a um desses contatos.</p><p>Um relatório mensal útil reúne, por página, cliques orgânicos no Google, envios confirmados, contatos recebidos e consultas realizadas. Registre também as lacunas: um visitante pode bloquear a medição, mudar de aparelho ou entrar em contato dias depois por outro canal. A comparação serve para orientar a análise das páginas, não para produzir uma atribuição individual perfeita. Para entender a relação entre busca tradicional e respostas de IA, leia o guia de <a href="/blog/seo-aeo-geo-para-advogados/">SEO, AEO e GEO para advogados</a>.</p><h2 id="erros-comuns">Erros comuns</h2><ul><li><strong>Tratar clique como cliente:</strong> um acesso ao site ou ao WhatsApp não confirma conversa, consulta nem contratação.</li><li><strong>Contar tentativas de formulário:</strong> configure o evento para disparar após o envio confirmado, não ao tocar no botão.</li><li><strong>Deixar a origem em branco:</strong> quando a medição não trouxer a informação, registre "não identificada" e pergunte à pessoa como encontrou o escritório.</li><li><strong>Atribuir uma palavra-chave a uma pessoa:</strong> as consultas do Search Console são dados agregados.</li><li><strong>Guardar detalhes do caso na ferramenta de análise:</strong> envie ao GA4 apenas dados de medição. Mantenha informações do atendimento no sistema com acesso controlado.</li></ul><p>Na advocacia, a análise comercial também precisa respeitar a discrição da publicidade profissional. Revise mensagens e chamadas para ação conforme o <a href="https://www.oab.org.br/leisnormas/legislacao/provimentos/205-2021">Provimento 205/2021 da OAB</a>, sem promessas de êxito.</p><h2 id="checklist-final">Checklist final</h2><ul><li>O Search Console está ativo e mostra páginas e consultas do site.</li><li>O GA4 registra apenas envios de formulário confirmados como <strong>generate_lead</strong>.</li><li>Cliques em WhatsApp e telefone são medidos separadamente.</li><li>O CRM tem campos de origem, página de entrada quando disponível e etapa do atendimento.</li><li>A equipe registra a origem informada pela pessoa quando a medição não a identifica.</li><li>O relatório mensal compara páginas, contatos recebidos e consultas realizadas no mesmo período.</li></ul><p>Se o escritório recebe contatos em vários canais, padronize a triagem antes de ampliar os relatórios. Os <a href="/blog/ia-para-advogados-na-triagem-de-novos-contatos/">critérios de triagem de novos contatos com IA</a> ajudam a organizar o registro e o encaminhamento para uma pessoa da equipe.</p>
-<div class="cta-inline">
-<div>
-<h3 style="font-weight:700;color:var(--ink);font-size:1rem;margin-bottom:6px;">Quer aplicar isso no seu escritório?</h3>
-<p style="color:var(--ink-2);font-size:.875rem;line-height:1.65;">Converse com um especialista Advanx e descubra qual solução faz sentido para o seu perfil.</p>
-</div>
-<button onclick="acmOpen()" class="btn-accent" style="border:none;cursor:pointer;">Falar com Especialista &rarr;</button>
-</div>
 <!-- FAQ -->
       <section style="margin-top:3rem;">
         <h2 style="font-family:'Lora',serif;font-size:1.45rem;font-weight:700;color:var(--ink);margin-bottom:0;letter-spacing:-.01em;">Perguntas Frequentes</h2>
@@ -244,38 +237,9 @@
         <span class="sidebar-label">Neste Artigo</span>
         <p style="color:var(--ink-3);font-size:.8rem;line-height:1.6;">Leia o artigo completo ao lado.</p>
       </div>
-      <div class="sidebar-cta">
-        <h3 style="font-weight:700;color:var(--ink);font-size:.9rem;margin-bottom:8px;line-height:1.4;">Pronto para crescer?</h3>
-        <p style="color:var(--ink-2);font-size:.8rem;line-height:1.65;margin-bottom:14px;">Fale com um especialista da Advanx e descubra o sistema certo para seu escritório.</p>
-        <button onclick="acmOpen()" class="btn-accent" style="display:block;text-align:center;width:100%;border:none;cursor:pointer;">Falar com Especialista</button>
-      </div>
     </aside>
   </main>
 
-  <!-- NEWSLETTER -->
-  <section id="newsletter" class="nl-section">
-    <div class="nl-wrap">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:16px;display:block;">Newsletter</span>
-      <h2 class="nl-headline">Estratégias toda semana, no seu e-mail</h2>
-      <p class="nl-sub">Uma tática de captação, um case real, uma ferramenta de IA para advogados. Zero spam.</p>
-      <div class="nl-card">
-        <form id="nl-form" onsubmit="submitNewsletter(event)">
-          <div class="nl-row">
-            <div><label class="nl-label">Nome</label><input type="text" id="nl-nome" placeholder="Seu nome" class="nl-input" required/></div>
-            <div><label class="nl-label" for="nl-telefone">WhatsApp (opcional)</label><input type="tel" id="nl-telefone" placeholder="(71) 99999-9999" class="nl-input" maxlength="15" autocomplete="tel"/></div>
-          </div>
-          <div style="margin-bottom:14px;"><label class="nl-label">E-mail</label><input type="email" id="nl-email" placeholder="seu@email.com" class="nl-input" required/></div>
-          <button type="submit" id="nl-btn" class="nl-submit">Receber estratégias por e-mail</button>
-          <p class="nl-note">Sem spam. Cancele quando quiser.</p>
-        </form>
-        <div id="nl-success" style="display:none;text-align:center;padding:32px 0;">
-          <div style="font-size:2.5rem;margin-bottom:12px;">🎯</div>
-          <h3 style="font-family:'Lora',serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:8px;">Você está dentro!</h3>
-          <p style="color:var(--ink-2);font-size:14px;">Verifique seu e-mail. Boas estratégias a caminho.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <footer>
     <div class="footer-inner">
@@ -288,6 +252,7 @@
       <a href="/privacidade.html">Privacidade</a>
         <a href="/termos-de-servico.html">Termos de serviço</a>
       </div>
+      <p class="footer-grupo" style="margin:0;font-size:12px;color:var(--ink-2);text-align:center;">Grupo gratuito no WhatsApp: <a href="https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ" target="_blank" rel="noopener" data-commercial-direct="true" style="display:inline-block;padding:12px 0;color:inherit;text-decoration:underline;">IA para negócios</a></p>
       <p class="footer-copy">© 2026 Advanx Tecnologia</p>
     </div>
   </footer>

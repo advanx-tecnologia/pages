@@ -71,19 +71,7 @@
     return { title: title || 'Blog Advanx', url: url, slug: slug };
   }
 
-  function isArticle() {
-    return /^\/blog\/[^/]+\/?$/.test(location.pathname) && !!document.querySelector('.art-body') &&
-      !/^\/blog\/(categories|tags|guia|template)\/?$/.test(location.pathname);
-  }
-
-  function isTouchReader() {
-    return /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
-      (navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 1280);
-  }
-
   // Depois do formulário (fora da página de entrega): WhatsApp da API oficial, com as respostas na mensagem.
-  // O botão flutuante sem formulário (leadName vazio) usa o mesmo número.
   function commercialUrl(leadName, answer) {
     var url = new URL(WHATSAPP_URL);
     var lines = ['Olá! ' + (leadName ? 'Sou ' + leadName + '. ' : '') + 'Vim pelo artigo "' + currentArticle().title + '" do blog da Advanx.'];
@@ -91,17 +79,6 @@
     lines.push('Quero conhecer as soluções.');
     url.searchParams.set('text', lines.join('\n'));
     return url.href;
-  }
-
-  function installDesktopWhatsApp() {
-    if (!isArticle() || isTouchReader()) return;
-    var button = document.createElement('a');
-    button.id = 'auf-whatsapp';
-    button.href = commercialUrl();
-    button.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.52 3.48A11.89 11.89 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.94 11.94 0 0 0 5.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.18-3.48-8.41ZM12.05 21.82h-.01a9.91 9.91 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.89 9.89 0 0 1-1.51-5.27c0-5.48 4.46-9.94 9.94-9.94a9.88 9.88 0 0 1 7.03 2.91 9.88 9.88 0 0 1 2.9 7.04c0 5.48-4.46 9.94-9.99 9.94Zm5.45-7.44c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.71.22 1.35.19 1.86.11.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>';
-    button.setAttribute('aria-label', t('Conversar no WhatsApp comercial sobre este artigo'));
-    button.setAttribute('data-commercial-direct', 'true');
-    document.body.appendChild(button);
   }
 
   function attribution() {
@@ -168,7 +145,6 @@
       '.auf-submit{width:100%;margin-top:14px;padding:14px;border:0;border-radius:var(--radius-md);background:var(--button-primary-bg);color:var(--button-primary-fg);font-weight:700;font-size:1rem;cursor:pointer}.auf-submit[disabled]{opacity:.65;cursor:wait}' +
       '.auf-note{text-align:left;color:var(--muted);font-size:.8rem;margin:0 0 20px;line-height:1.5}.auf-note:empty{display:none}.article-gate .auf-sub{margin-bottom:8px}.article-gate .auf-grid{grid-template-columns:1fr}.auf-error{display:none;margin-top:12px;padding:10px 12px;border:1px solid var(--danger);border-radius:var(--radius-sm);background:var(--surface-raised);color:var(--danger);font-size:.875rem}' +
       '.auf-inline{display:flex;justify-content:center;align-items:center;min-height:54px}.auf-open{border:0;border-radius:var(--radius-md);background:var(--button-primary-bg);color:var(--button-primary-fg);padding:13px 20px;font:600 16px var(--font-body);cursor:pointer}' +
-      '#auf-whatsapp{position:fixed;right:24px;bottom:24px;z-index:9990;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--button-primary-bg);color:var(--button-primary-fg);text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.25);animation:auf-whatsapp-pulse 2.6s ease-in-out infinite}#auf-whatsapp:hover{background:var(--button-primary-hover-bg)}@keyframes auf-whatsapp-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}@media(prefers-reduced-motion:reduce){#auf-whatsapp{animation:none;transform:none}}' +
       '@media(max-width:560px){.auf-grid{grid-template-columns:1fr}.auf-field:first-child{grid-column:auto}.auf-box{padding:28px 20px}}';
     document.head.appendChild(style);
   }
@@ -548,7 +524,6 @@
     installModal();
     replaceOtherForms();
     bindUnifiedEntryPoints();
-    installDesktopWhatsApp();
     retryPending();
   }
 

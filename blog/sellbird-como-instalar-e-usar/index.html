@@ -172,7 +172,7 @@
         <a href="https://advanx.com.br" target="_blank">Advanx.com.br</a>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
-        <button onclick="acmOpen()" class="nav-btn">Falar com Especialista</button>
+        <a class="nav-btn" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=sellbird-como-instalar-e-usar&amp;utm_content=cabecalho" data-commercial-direct="true" data-impl-cta="cabecalho">Implementar IA</a>
         <button class="ham" onclick="toggleMob()" aria-label="Menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -184,7 +184,7 @@
         <a href="/#posts" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Artigos</a>
         <a href="/#newsletter" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Newsletter</a>
         <a href="https://advanx.com.br" target="_blank" style="color:var(--ink-2);text-decoration:none;padding:10px 0;font-size:15px;">Advanx.com.br</a>
-        <button onclick="acmOpen()" class="nav-btn" style="margin-top:10px;text-align:center;width:100%;">Falar com Especialista</button>
+        <a class="nav-btn" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=sellbird-como-instalar-e-usar&amp;utm_content=cabecalho" data-commercial-direct="true" data-impl-cta="cabecalho" style="margin-top:10px;text-align:center;width:100%;">Implementar IA</a>
       </div>
     </div>
   </nav>
@@ -216,10 +216,7 @@
 <p class="lead">Sellbird é uma plataforma de prospecção de código aberto que funciona no seu computador com Claude Code ou Codex. Ela ajuda a encontrar empresas e responsáveis, verificar emails, escrever abordagens personalizadas e acompanhar respostas. Este tutorial mostra como instalar o Sellbird, iniciar a busca e revisar o que está pronto para envio.</p><h2 id="o-que-e">O que é o Sellbird?</h2><p>O Sellbird organiza a prospecção em etapas. Ele procura empresas que combinem com o perfil do seu cliente, consulta os sites delas para identificar sinais de interesse, busca um responsável e verifica o endereço de email antes de preparar a mensagem.</p><p>Você pode acompanhar o trabalho pelo painel. Por padrão, os emails de saída ficam aguardando sua aprovação. O projeto funciona com Claude Code em um plano Claude Pro ou Max, ou com Codex em um plano ChatGPT.</p><h2 id="para-que-serve">Para que serve no dia a dia do negócio?</h2><ul><li>Encontrar empresas que combinem com o tipo de cliente que você quer atender.</li><li>Identificar o dono ou gerente citado no site da empresa.</li><li>Verificar endereços antes de preparar o envio.</li><li>Escrever emails com base nas informações encontradas sobre cada empresa.</li><li>Revisar rascunhos e respostas no painel. Se quiser apenas a lista, parar após a verificação e exportar um CSV.</li></ul><h2 id="como-instalar">Como instalar e usar o Sellbird</h2><p>Antes de começar, você precisa de Python 3.11 ou mais recente, Claude Pro ou Max com a CLI conectada ou um plano ChatGPT com a CLI do Codex, além de uma caixa de email para os envios. Para enviar aos endereços encontrados, você também precisa de um verificador de emails: sem ele, os endereços ficam como suposições e não são enviados.</p><ol><li><strong>Baixe o projeto.</strong> Abra o terminal e copie o repositório. Depois, entre na pasta criada.<pre><code>git clone https://github.com/ethanplusai/sellbird.git
 cd sellbird</code></pre></li><li><strong>Instale o Sellbird.</strong> Na pasta do projeto, crie o ambiente virtual e instale o pacote com a sequência indicada no README.<pre><code>python3.13 -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp; pip install -e .</code></pre></li><li><strong>Configure as credenciais.</strong> Copie o arquivo de exemplo e preencha o <code>.env</code>. As variáveis estão documentadas no próprio arquivo.<pre><code>cp .env.example .env &amp;&amp; $EDITOR .env</code></pre></li><li><strong>Apresente seu negócio.</strong> Use o endereço do site da sua empresa no lugar do endereço de exemplo do comando abaixo. Essa etapa cria o arquivo <code>sellbird.local.yaml</code>.<pre><code>sellbird train https://your-company.com</code></pre></li><li><strong>Confirme os critérios e busque empresas.</strong> Revise os sinais que definem um bom contato para o seu negócio. Depois, inicie a busca; a fonte padrão é gratuita e dispensa conta.<pre><code>sellbird signals --confirm free
 sellbird discover</code></pre></li><li><strong>Abra o painel e inicie o processo.</strong> O painel fornece um link privado. Acompanhe os rascunhos e aprove no aplicativo os emails que quiser enviar.<pre><code>sellbird dashboard
-sellbird run</code></pre></li></ol><aside class="cta-inline entrega-meio" aria-label="Grupo IA para negócios">
-<p style="margin:0;color:var(--ink);flex:1 1 260px;">Quer ver o que outros donos de negócio estão fazendo com IA? O grupo gratuito <strong>IA para negócios</strong> no WhatsApp está aberto para você.</p>
-<a class="btn-accent" href="https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ" target="_blank" rel="noopener" data-commercial-direct="true">Entrar no grupo &rarr;</a>
-</aside><h2 id="erros-comuns">Erros comuns ao começar</h2><ul><li>Usar uma versão antiga do Python. O projeto exige Python 3.11 ou mais recente; a sequência de instalação do README usa <code>python3.13</code>.</li><li>Começar sem conectar a CLI do Claude ou sem preparar a CLI do Codex para o plano ChatGPT.</li><li>Esperar envios para endereços não verificados. Sem um verificador, os endereços encontrados são tratados como suposições e não são enviados.</li><li>Esquecer de configurar uma caixa de email para o envio ou de preencher as credenciais no <code>.env</code>.</li><li>Achar que um rascunho na caixa de saída já foi enviado. Por padrão, ele aguarda sua aprovação.</li></ul><h2 id="onde-baixar">Onde baixar o Sellbird?</h2><p>Baixe o Sellbird no <a href="https://github.com/ethanplusai/sellbird" target="_blank" rel="noopener">repositório de ethanplusai no GitHub</a>. O projeto é distribuído sob a licença AGPL-3.0; o <code>README.md</code> reúne as instruções e os links para a documentação.</p>
+sellbird run</code></pre></li></ol><h2 id="erros-comuns">Erros comuns ao começar</h2><ul><li>Usar uma versão antiga do Python. O projeto exige Python 3.11 ou mais recente; a sequência de instalação do README usa <code>python3.13</code>.</li><li>Começar sem conectar a CLI do Claude ou sem preparar a CLI do Codex para o plano ChatGPT.</li><li>Esperar envios para endereços não verificados. Sem um verificador, os endereços encontrados são tratados como suposições e não são enviados.</li><li>Esquecer de configurar uma caixa de email para o envio ou de preencher as credenciais no <code>.env</code>.</li><li>Achar que um rascunho na caixa de saída já foi enviado. Por padrão, ele aguarda sua aprovação.</li></ul><h2 id="onde-baixar">Onde baixar o Sellbird?</h2><p>Baixe o Sellbird no <a href="https://github.com/ethanplusai/sellbird" target="_blank" rel="noopener">repositório de ethanplusai no GitHub</a>. O projeto é distribuído sob a licença AGPL-3.0; o <code>README.md</code> reúne as instruções e os links para a documentação.</p>
 <!-- FAQ -->
       <section style="margin-top:3rem;">
         <h2 style="font-family:'Lora',serif;font-size:1.45rem;font-weight:700;color:var(--ink);margin-bottom:0;letter-spacing:-.01em;">Perguntas Frequentes</h2>
@@ -248,11 +245,9 @@ sellbird run</code></pre></li></ol><aside class="cta-inline entrega-meio" aria-l
 <div style="flex:1 1 320px;">
 <h3 id="entrega-fim-titulo" style="font-weight:700;color:var(--ink);font-size:1.1rem;margin-bottom:8px;">Quer a IA trabalhando no seu negócio todo dia?</h3>
 <p style="color:var(--ink-2);line-height:1.65;margin-bottom:8px;">Este tutorial é um primeiro passo. Se você quer agentes de IA que atendem, vendem e cuidam do dia a dia, sem precisar montar tudo sozinho, a gente monta com você.</p>
-<p style="color:var(--ink-2);line-height:1.65;">Se prefere seguir aprendendo no seu ritmo, o grupo gratuito <strong>IA para negócios</strong> no WhatsApp está aberto.</p>
 </div>
 <div class="entrega-botoes">
 <a class="btn-accent" href="https://advanx.com.br/implementacao-de-ia/?utm_source=blog&amp;utm_medium=artigo&amp;utm_campaign=sellbird-como-instalar-e-usar&amp;utm_content=fim" data-commercial-direct="true" data-entrega-cta="implementar" data-impl-cta="fim"><span class="txt-desk">Quero implementar IA no meu negócio</span><span class="txt-mob">Quero implementar IA</span></a>
-<a class="btn-ghost" href="https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ" target="_blank" rel="noopener" data-commercial-direct="true"><span class="txt-desk">Quero entrar no grupo gratuito</span><span class="txt-mob">Entrar no grupo gratuito</span></a>
 </div>
 </section>
 </article>
@@ -267,10 +262,6 @@ sellbird run</code></pre></li></ol><aside class="cta-inline entrega-meio" aria-l
 <a href="#erros-comuns" class="toc-link">Erros comuns ao começar</a>
 <a href="#onde-baixar" class="toc-link">Onde baixar o Sellbird?</a></nav>
       </div>
-      <div class="sidebar-cta">
-<p style="color:var(--ink-2);font-size:.8rem;line-height:1.65;margin-bottom:14px;">Quer ver o que outros donos de negócio estão fazendo com IA? O grupo gratuito <strong>IA para negócios</strong> no WhatsApp está aberto para você.</p>
-<a class="btn-accent" href="https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ" target="_blank" rel="noopener" data-commercial-direct="true" style="display:block;text-align:center;">Entrar no grupo</a>
-</div>
     </aside>
   </main>
 
@@ -296,6 +287,7 @@ sellbird run</code></pre></li></ol><aside class="cta-inline entrega-meio" aria-l
         <a href="/criacao-de-sites-curitiba/">Criação de sites em Curitiba</a>
         <a href="/criacao-de-sites-sao-paulo/">Criação de sites em São Paulo</a>
       </nav>
+      <p class="footer-grupo" style="margin:0;font-size:12px;color:var(--ink-2);text-align:center;">Grupo gratuito no WhatsApp: <a href="https://chat.whatsapp.com/Lugpod5qAiB4CUNQsUQsjQ" target="_blank" rel="noopener" data-commercial-direct="true" style="display:inline-block;padding:12px 0;color:inherit;text-decoration:underline;">IA para negócios</a></p>
       <p class="footer-copy">© 2026 Advanx Tecnologia</p>
     </div>
 </footer>
