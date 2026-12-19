@@ -269,6 +269,14 @@ fieldset.on{display:block;animation:entra .25s ease}
 .etapa>label,legend{display:block;font-size:19px;font-weight:600;line-height:1.35;margin-bottom:14px;letter-spacing:-.02em}
 input:not([type=radio]){width:100%;height:52px;padding:0 16px;border:1px solid var(--ctl);border-radius:11px;background:var(--bg);color:var(--txt);font:400 16px Figtree,Arial,sans-serif}
 input::placeholder{color:#A8957C}
+.tel{display:flex;gap:8px}
+.pais{position:relative;display:flex;align-items:center;gap:8px;flex:none;height:52px;padding:0 12px;border:1px solid var(--ctl);border-radius:11px;background:var(--bg);font:400 16px Figtree,Arial,sans-serif}
+.pais:focus-within{outline:2px solid var(--ocre);outline-offset:2px}
+.pais .band{width:24px;height:16px;border-radius:2px;overflow:hidden;flex:none}
+.pais .band svg{display:block;width:100%;height:100%}
+.pais::after{content:"";width:7px;height:7px;margin:-4px 2px 0 0;border:solid var(--sec);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.pais select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.pais option{background:var(--sup);color:var(--txt)}
 .opcoes{display:grid;gap:8px}
 .opcoes label{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border:1px solid var(--linha);border-radius:11px;background:var(--bg);cursor:pointer}
 .opcoes label:has(:checked){border-color:var(--ocre)}
@@ -910,7 +918,7 @@ h1 span{display:block;margin-top:14px;font:400 20px/1.4 Figtree,Arial,sans-serif
       <p>Conta um pouco da sua empresa. Na conversa, a gente mostra por onde começar e o que dá para fazer.</p>
       <div class="barra" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><i></i></div>
       <fieldset class="etapa on"><label for="f-nome">Como podemos te chamar?</label><input id="f-nome" name="nome" autocomplete="name" placeholder="Seu nome"></fieldset>
-      <fieldset class="etapa"><label for="f-wa">Qual o seu WhatsApp? É por ele que a gente vai falar com você.</label><input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000"></fieldset>
+      <fieldset class="etapa"><label for="f-wa">Qual o seu WhatsApp? É por ele que a gente vai falar com você.</label><div class="tel"><span class="pais"><span class="band" aria-hidden="true"></span><span class="ddi" aria-hidden="true">+55</span><select id="f-pais" aria-label="País do WhatsApp"></select></span><input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div></fieldset>
       <fieldset class="etapa"><label for="f-mail">Qual o seu melhor e-mail?</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="voce@empresa.com.br"></fieldset>
       <fieldset class="etapa"><label for="f-ig">Qual o seu @ no Instagram?</label><input id="f-ig" name="instagram" autocapitalize="off" placeholder="@suaempresa"></fieldset>
       <fieldset class="etapa"><legend>Quanto entra por mês, mais ou menos?</legend><div class="opcoes">
@@ -1228,13 +1236,66 @@ new IntersectionObserver(([e],o)=>{if(e.isIntersecting){e.target.classList.add('
 /* ---------- formulário em 5 etapas ---------- */
 const form=$('.form'), etapas=$$('.etapa',form), erro=$('.erro',form), volta=$('.voltar',form);
 let e=0;
+/* WhatsApp internacional: [sigla, país, DDI, regra do celular sem o DDI, grupos da máscara, exemplo, bandeira] */
+const bd=x=>'<svg viewBox="0 0 30 20">'+x+'</svg>', R=(c,x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`,
+  H=(...c)=>c.map((k,i)=>R(k,0,i*20/c.length,30,20/c.length+.1)).join(''), V=(...c)=>c.map((k,i)=>R(k,i*30/c.length,0,30/c.length+.1,20)).join(''), O=(c,x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const PAISES=[
+  ['BR','Brasil','55',null,null,'(00) 00000-0000',R('#009c3b',0,0,30,20)+'<path d="M15 2.5 27.5 10 15 17.5 2.5 10z" fill="#ffdf00"/>'+O('#002776',15,10,4.6)],
+  ['DE','Alemanha','49',/^1[5-7]\d{8,9}$/,[3,4,4],'151 2345 6789',H('#000','#d00','#ffce00')],
+  ['AO','Angola','244',/^9\d{8}$/,[3,3,3],'923 123 456',H('#cc092f','#000')+O('#ffcb00',15,10,3)],
+  ['AR','Argentina','54',/^9\d{10}$/,[1,2,4,4],'9 11 2345 6789',H('#74acdf','#fff','#74acdf')+O('#f6b40e',15,10,2.2)],
+  ['CL','Chile','56',/^9\d{8}$/,[1,4,4],'9 6123 4567',H('#fff','#d52b1e')+R('#0039a6',0,0,10,10)+O('#fff',5,5,2)],
+  ['CO','Colômbia','57',/^3\d{9}$/,[3,3,4],'321 123 4567',R('#fcd116',0,0,30,10)+R('#003893',0,10,30,5)+R('#ce1126',0,15,30,5)],
+  ['ES','Espanha','34',/^[67]\d{8}$/,[3,3,3],'612 345 678',R('#aa151b',0,0,30,20)+R('#f1bf00',0,5,30,10)],
+  ['US','EUA e Canadá','1',/^[2-9]\d{2}[2-9]\d{6}$/,[3,3,4],'201 555 0123',H('#b22234','#fff','#b22234','#fff','#b22234','#fff','#b22234')+R('#3c3b6e',0,0,13,11.4)],
+  ['FR','França','33',/^[67]\d{8}$/,[1,2,2,2,2],'6 12 34 56 78',V('#002395','#fff','#ed2939')],
+  ['IE','Irlanda','353',/^8\d{8}$/,[2,3,4],'85 012 3456',V('#169b62','#fff','#ff883e')],
+  ['IT','Itália','39',/^3\d{8,9}$/,[3,3,4],'312 345 6789',V('#009246','#fff','#ce2b37')],
+  ['MX','México','52',/^[1-9]\d{9}$/,[2,4,4],'55 1234 5678',V('#006847','#fff','#ce1126')+O('#8c6239',15,10,2)],
+  ['MZ','Moçambique','258',/^8\d{8}$/,[2,3,4],'82 123 4567',H('#009a44','#000','#ffd100')+'<path d="M0 0 12 10 0 20z" fill="#d21034"/>'],
+  ['PY','Paraguai','595',/^9\d{8}$/,[3,3,3],'961 456 789',H('#d52b1e','#fff','#0038a8')+O('#009b3a',15,10,1.8)],
+  ['PT','Portugal','351',/^9\d{8}$/,[3,3,3],'912 345 678',R('#f00',0,0,30,20)+R('#060',0,0,12,20)+O('#ff0',12,10,3.6)],
+  ['GB','Reino Unido','44',/^7\d{9}$/,[4,6],'7400 123456',R('#012169',0,0,30,20)+'<path d="M0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6.6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="4"/>'],
+  ['CH','Suíça','41',/^7\d{8}$/,[2,3,2,2],'78 123 45 67',R('#d52b1e',0,0,30,20)+R('#fff',13,4,4,12)+R('#fff',9,8,12,4)],
+  ['UY','Uruguai','598',/^9\d{7}$/,[2,3,3],'94 231 234',H('#fff','#0038a8','#fff','#0038a8','#fff')+R('#fff',0,0,11,12)+O('#fcd116',5.5,6,3)],
+  ['XX','Outro país','',/^[1-9]\d{7,14}$/,[15],'código do país + número','<g fill="none" stroke="#D9CCB6" stroke-width="1.4"><circle cx="15" cy="10" r="8"/><ellipse cx="15" cy="10" rx="3.5" ry="8"/><path d="M7 10h16"/></g>']
+].map(([id,nome,ddi,re,grupos,ex,svg])=>({id,nome,ddi,re,grupos,ex,svg}));
+const wa=$('#f-wa'), sel=$('#f-pais');
+sel.innerHTML=PAISES.map(p=>`<option value="${p.id}">${p.nome}${p.ddi?' +'+p.ddi:''}</option>`).join('');
+const pais=()=>PAISES.find(p=>p.id===sel.value)||PAISES[0];
+function pinta(){const p=pais();$('.band').innerHTML=bd(p.svg);$('.ddi').textContent='+'+p.ddi;wa.placeholder=p.ex}
+// só os dígitos do número, sem o DDI e sem o 0 de ligação; corta o que passar do tamanho do país
+function nacional(p,v){let d=String(v).replace(/\D/g,'');
+  if(p.id==='BR'){if(d.length>=13&&d.startsWith('55'))d=d.slice(2);if(d[0]==='0')d=d.slice(1);return d.slice(0,d.startsWith('55')&&d[2]!=='9'?13:11)}
+  if(p.id!=='XX')d=d.replace(/^0/,'');
+  if(p.id==='AR'&&d&&d[0]!=='9')d=d.length>=10?'9'+d:d;
+  return d.slice(0,p.grupos.reduce((a,b)=>a+b,0))}
+function mascara(p,d){
+  if(p.id==='BR') return d.length>11?d:d.length<3?d:'('+d.slice(0,2)+') '+d.slice(2,7)+(d.length>7?'-'+d.slice(7):'');
+  let i=0;return p.grupos.map(n=>d.slice(i,i+=n)).filter(Boolean).join(' ')}
+// E.164 sem o "+", ou '' se não fechar com a regra do país
+function telefone(){const p=pais(), d=nacional(p,wa.value);
+  if(p.id==='BR') return celBR(d);
+  return !/^\s*\+/.test(wa.value)&&p.re.test(d)&&!/^(\d)\1+$/.test(d)&&!(p.id==='XX'&&d.startsWith('55'))?p.ddi+d:''}
+function formata(){
+  let v=wa.value;
+  if(/^\s*(\+|00)/.test(v)){ // "+351…" colado, digitado ou do preenchimento automático: troca a bandeira
+    const d=v.replace(/\D/g,'').replace(/^00/,''), p=PAISES.find(x=>x.ddi&&d.startsWith(x.ddi));
+    if(!p&&d.length<4) return;
+    sel.value=p?p.id:'XX'; pinta(); v=d.slice(p?p.ddi.length:0);
+  }else if(wa.selectionStart!==wa.value.length) return; // corrigindo no meio: não mexe no cursor
+  wa.value=mascara(pais(),nacional(pais(),v));
+}
+wa.addEventListener('input',formata); wa.addEventListener('blur',()=>{if(!/^\s*\+/.test(wa.value))wa.value=mascara(pais(),nacional(pais(),wa.value))});
+sel.addEventListener('change',()=>{pinta();wa.value=mascara(pais(),nacional(pais(),wa.value));erro.textContent='';wa.removeAttribute('aria-invalid');wa.focus({preventScroll:true})});
+pinta();
 // celular BR igual ao do servidor (receber-lead): DDD válido + 9 + 8 dígitos, sem repetir tudo
 const DDDS='11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' ');
 function celBR(v){let d=String(v).replace(/\D/g,'');if(d.length===13&&d.startsWith('55'))d=d.slice(2);if(d.length===12&&d[0]==='0')d=d.slice(1);
   return /^[1-9]{2}9\d{8}$/.test(d)&&DDDS.includes(d.slice(0,2))&&!/^(\d)\1+$/.test(d.slice(2))?'55'+d:''}
 const regras=[
   v=>v.trim().length>1||'Escreva o seu nome.',
-  v=>!!celBR(v)||'WhatsApp com DDD, só os números.',
+  ()=>!!telefone()||(pais().id==='BR'?'WhatsApp com DDD e 9 na frente. Ex.: (71) 99999-0000.':pais().id==='XX'?'Escreva o código do país e o número.':'Confira o número de '+pais().nome+'. Ex.: '+pais().ex+'.'),
   v=>/^\S+@\S+\.\S+$/.test(v)||'Confira o e-mail.',
   v=>/^@?[\w.]{2,30}$/.test(v.trim())||'Escreva o @ do Instagram.',
   ()=>!!$('input[name=faturamento]:checked',form)||'Escolha uma faixa.'];
@@ -1271,10 +1332,10 @@ function envia(){
   const val=n=>(form.elements[n].value||'').trim(), fx=$('input[name=faturamento]:checked',form);
   const q=new URLSearchParams(location.search), utm={};
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{const v=(q.get(k)||'').trim().slice(0,150);if(v)utm[k]=v});
-  const d={nome:val('nome').slice(0,120),telefone:celBR(val('whatsapp')),email:val('email').toLowerCase().slice(0,180),
+  const d={nome:val('nome').slice(0,120),telefone:telefone(),email:val('email').toLowerCase().slice(0,180),
     instagram:val('instagram').replace(/^@+/,'').slice(0,30),faturamento:fx.parentNode.textContent.trim()};
   const chave=JSON.stringify(d), sid=ids[chave]||(ids[chave]=novoId());
-  const g={formulario:ORIGEM,submission_id:sid,...d,...utm,site_extra:val('site_extra'),
+  const g={formulario:ORIGEM,submission_id:sid,...d,telefone:'+'+d.telefone,...utm,site_extra:val('site_extra'),
     fbclid:q.get('fbclid')||undefined,gclid:q.get('gclid')||undefined,respostas:{pagina:location.origin+location.pathname,faixa:fx.value}};
   const c=new URLSearchParams({external_id:'lp-implementacao-ia:'+d.telefone,nome:d.nome,telefone:'+'+d.telefone,email:d.email,
     instagram_pessoal:'@'+d.instagram,faturamento_mensal:d.faturamento,...utm});
