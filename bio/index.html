@@ -691,6 +691,8 @@ var Envio=(function(){
      O pacote fica na fila deste navegador ANTES do envio e só sai com 200 ok. 400 = o servidor nunca aceitará: sai.
      Outra falha (rede, 403, 5xx) fica na fila com o código do erro e volta a tentar ao reabrir a bio ou voltar a rede.
      atalho: o erro fica só neste navegador; se a pessoa não voltar, o lead chega só pela conversa no WhatsApp oficial. */
+  /* 22/12: banco oficial primeiro; URL_SB (edge antiga) fica de reserva. Mesmo corpo e submission_id: não duplica. */
+  var URL_NOVO='https://cs.advanx.com.br/leads/formulario';
   var URL_SB='https://rbhdpchaawbclzjcwkoe.supabase.co/functions/v1/receber-lead', CHAVE_SB='advanx_bio_supa_pendentes_v1';
   function filaSb(f){grava(CHAVE_SB,f(le(CHAVE_SB)).slice(-5))}
   function montaSupa(r){
@@ -702,7 +704,10 @@ var Envio=(function(){
   }
   function mandaSupa(c){
     var id=c.submission_id;
-    return fetch(URL_SB,{method:'POST',keepalive:true,credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(c,function(k,v){return this===c&&(k==='created'||k==='erro'||k==='erro_em')?undefined:v})})
+    var corpo=JSON.stringify(c,function(k,v){return this===c&&(k==='created'||k==='erro'||k==='erro_em')?undefined:v});
+    var post=function(url){return fetch(url,{method:'POST',keepalive:true,credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:corpo})};
+    /* Rede, 429 ou 5xx no banco oficial: reserva. 400/413 = dado recusado, não repete. */
+    return post(URL_NOVO).then(function(r){return r.ok||r.status===400||r.status===413?r:post(URL_SB)},function(){return post(URL_SB)})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){
         if(r.ok&&j.ok===true){filaSb(function(l){return l.filter(function(x){return x.submission_id!==id})});return true}
         if(r.status===400) filaSb(function(l){return l.filter(function(x){return x.submission_id!==id})});
