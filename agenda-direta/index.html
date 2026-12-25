@@ -480,7 +480,9 @@ function valida(){var ok=true,primeiro=null;
 
 var ENVIO='https://cs.advanx.com.br/api/agenda-direta/'; // receptor do pacote p30 (sem instalar); a prévia nunca chama
 // WhatsApp comercial que recebe a mensagem pronta depois de marcar. Número e texto: confirmar com o Rafael antes de publicar.
-var WA='https://wa.advanx.com.br/r';function textoWa(q){return 'Oi! Gostaria de confirmar nossa conversa sobre fechar 6 a 12 novos clientes em até 37 dias. Escolhi '+fmtDia.format(q)+', às '+fmtHora.format(q)+'.'+(dados&&dados.respostas&&dados.respostas.p1==='sim'?' E consigo investir no mínimo R$ 100 por dia.':'')} // frase do investimento só para quem respondeu sim
+var WA='https://wa.advanx.com.br/r';function textoWa(q){var r=(dados&&dados.respostas)||{},quando=' Escolhi '+fmtDia.format(q)+', às '+fmtHora.format(q)+'.'; // p2 só existe depois do 2º envio
+  if(r.p1!=='sim'&&r.p2==='sim')return 'Oi! Gostaria de confirmar nossa conversa sobre a solução mais simples para prospectar sem tráfego pago.'+quando+' E consigo investir a parcela de R$ 500.';
+  return 'Oi! Gostaria de confirmar nossa conversa sobre fechar 6 a 12 novos clientes em até 37 dias.'+quando+(r.p1==='sim'?' E consigo investir no mínimo R$ 100 por dia.':'')}
 function utm(){var q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){var v=q.get(k);if(v)o[k]=v.slice(0,200)});
   // cookies do Meta (_fbp/_fbc) para o evento do servidor casar com o do navegador; sem _fbc, monta pelo fbclid
   ['_fbp','_fbc'].forEach(function(k){var m=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]{1,200})'));if(m)o[k.slice(1)]=m[1]});if(!o.fbc&&o.fbclid)o.fbc='fb.1.'+Date.now()+'.'+o.fbclid;return o}
