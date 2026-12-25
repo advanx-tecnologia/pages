@@ -264,7 +264,7 @@ h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
   </div>
 
   <section class="numeros entra d2" id="numeros" aria-labelledby="ex-t">
-    <h2 id="ex-t">Os números do plano, por nicho</h2>
+    <h2 id="ex-t">Veja o que o plano pode gerar no seu nicho</h2>
     <div class="nichos">
       <article class="nicho"><h3>Advocacia</h3><p class="fat"><span>Faturamento</span><b>R$&nbsp;68.450</b></p><dl class="conta"><div><dt>Investimento</dt><dd>R$&nbsp;4.870</dd></div><div><dt>Leads</dt><dd>163</dd></div><div><dt>Custo por lead</dt><dd>R$&nbsp;29,88</dd></div><div><dt>Reuniões agendadas</dt><dd>58</dd></div><div><dt>Reuniões realizadas</dt><dd>41</dd></div><div><dt>Custo por reunião realizada</dt><dd>R$&nbsp;118,78</dd></div><div><dt>Vendas</dt><dd>7</dd></div><div><dt>Custo por venda</dt><dd>R$&nbsp;695,71</dd></div><div><dt>Valor médio por venda</dt><dd>R$&nbsp;9.778,57</dd></div><div><dt>Faturamento</dt><dd>R$&nbsp;68.450</dd></div><div><dt>Retorno sobre o investimento</dt><dd>14,06x</dd></div></dl></article>
       <article class="nicho"><h3>Contabilidade</h3><p class="fat"><span>Faturamento</span><b>R$&nbsp;41.760</b></p><dl class="conta"><div><dt>Investimento</dt><dd>R$&nbsp;3.940</dd></div><div><dt>Leads</dt><dd>137</dd></div><div><dt>Custo por lead</dt><dd>R$&nbsp;28,76</dd></div><div><dt>Reuniões agendadas</dt><dd>49</dd></div><div><dt>Reuniões realizadas</dt><dd>34</dd></div><div><dt>Custo por reunião realizada</dt><dd>R$&nbsp;115,88</dd></div><div><dt>Vendas</dt><dd>8</dd></div><div><dt>Custo por venda</dt><dd>R$&nbsp;492,50</dd></div><div><dt>Valor médio por venda</dt><dd>R$&nbsp;5.220,00</dd></div><div><dt>Faturamento</dt><dd>R$&nbsp;41.760</dd></div><div><dt>Retorno sobre o investimento</dt><dd>10,60x</dd></div></dl></article>
@@ -305,7 +305,8 @@ function foneOk(){var d=digitos(),p=pais;if(d.length<min(p)||d.length>max(p))ret
 // tira o 0 de tronco (menos Itália) e o DDI repetido
 function normaliza(d,p){if(p[0]!=='it')d=d.replace(/^0+/,'');if(d.length===max(p)+p[2].length&&d.indexOf(p[2])===0)d=d.slice(p[2].length);return d}
 var ultimo=''; // último valor aceito: dígito além do tamanho do país não entra, nem digitado nem colado
-function poeFone(d,p){var f=$('fone');if(d.length>max(p)){f.value=d;ruim('c-fone')}else{f.value=formata(d,p);limpa('c-fone')}ultimo=f.value}
+var recusado=false; // dígito a mais recusado: segura o envio até a pessoa mexer no número (Kiara, Média P1)
+function poeFone(d,p){var f=$('fone');recusado=false;if(d.length>max(p)){f.value=d;ruim('c-fone')}else{f.value=formata(d,p);limpa('c-fone')}ultimo=f.value}
 
 function escolhe(p,foco){pais=p;$('pais-img').src='a/flags/'+p[0]+'.png';$('pais-ddi').textContent='+'+p[2];$('pais').setAttribute('aria-label','País: '+p[1]+' +'+p[2]);
   var rf=p[0]==='br'?'Seu WhatsApp com DDD':'Seu WhatsApp';$('fone').placeholder=rf;$('fone').setAttribute('aria-label',rf);poeFone(normaliza(digitos(),p),p);fecha();if(foco)$('fone').focus()}
@@ -340,7 +341,7 @@ $('fone').addEventListener('input',function(e){var v=this.value,d=v.replace(/\D/
   d=normaliza(d,alvo);
   if(d.length>max(alvo)){ // DDI digitado sem "+": aceita até max+DDI, marcado como erro, e o normaliza tira o DDI no último dígito
     if(d.indexOf(alvo[2])===0&&d.length<max(alvo)+alvo[2].length){if(alvo!==pais){pais=alvo;escolhe(alvo,false)}poeFone(d,alvo);return}
-    this.value=ultimo;ruim('c-fone');return} // sobrou dígito: não aceita, mantém o que havia e avisa
+    this.value=ultimo;recusado=true;ruim('c-fone');return} // sobrou dígito: não aceita, mantém o que havia e avisa
   if(alvo!==pais){pais=alvo;escolhe(alvo,false)}
   poeFone(d,pais)});
 
@@ -370,7 +371,7 @@ function limpa(id){$(id).classList.remove('ruim');inv(id,false)}
 function ruim(id){$(id).classList.add('ruim');inv(id,true)}
 function valida(){var ok=true,primeiro=null;
   var nm=$('nome').value.trim().replace(/\s+/g,' ');if(!/^\S{2,}( \S+)+$/.test(nm)||/\d/.test(nm)){ruim('c-nome');ok=false;primeiro=primeiro||$('nome')}
-  if(!foneOk()){ruim('c-fone');ok=false;primeiro=primeiro||$('fone')}
+  if(!foneOk()||recusado){ruim('c-fone');ok=false;primeiro=primeiro||$('fone')}
   var em=$('email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){ruim('c-email');ok=false;primeiro=primeiro||$('email')}
   if(!$('area').value){ruim('c-area');ok=false;primeiro=primeiro||$('area')}
   if(!document.querySelector('input[name=p1]:checked')){ruim('c-p1');ok=false;primeiro=primeiro||document.querySelector('input[name=p1]')}
