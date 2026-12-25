@@ -243,7 +243,8 @@ $('fone').addEventListener('input',function(){var v=this.value,d=v.replace(/\D/g
   // colou com DDI (+351..., 00351...): troca o país
   if(/^\s*(\+|00)/.test(v)){var raw=v.replace(/^\s*(\+|00)/,'').replace(/\D/g,''),ach=null;
     P.forEach(function(p){if(raw.indexOf(p[2])===0&&(!ach||p[2].length>ach[2].length))ach=p});
-    if(ach){if(ach[2]==='1'&&pais[2]==='1')ach=pais;pais=ach;escolhe(ach,false);d=raw.slice(ach[2].length)}}
+    if(!ach){this.value='+'+raw.slice(0,4);return} // ainda digitando o DDI
+    if(ach[2]==='1'&&pais[2]==='1')ach=pais;pais=ach;escolhe(ach,false);d=raw.slice(ach[2].length)}
   else if(pais[0]==='br'&&d.length===13&&d.indexOf('55')===0)d=d.slice(2);
   this.value=formata(d.slice(0,max(pais)),pais);limpa('c-fone')});
 
