@@ -130,12 +130,16 @@ h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
 .horas button{height:44px;border-radius:12px;border:1px solid var(--tx-20);background:transparent;font-size:15px}
 .horas button[aria-pressed=true]{background:var(--botao);color:var(--botao-tx);border-color:var(--botao)}
 
-.numeros{background:var(--cartao);border:1px solid var(--tx-10);border-radius:22px;padding:24px 24px 22px}
-.numeros h2{font:400 24px/1.2 Gloock,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.numeros{grid-column:1/-1}
+.numeros h2{font:400 30px/1.2 Gloock,Georgia,serif;margin:0 0 18px;text-wrap:balance}
+.nichos{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:16px;margin-bottom:14px}
+.nicho{background:var(--cartao);border:1px solid var(--tx-10);border-radius:22px;padding:22px 22px 12px}
+.nicho h3{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-70);margin:0 0 6px}
+.fat{margin:0 0 10px;display:grid}.fat span{font-size:13.5px;color:var(--tx-50)}.fat b{font:400 32px/1.15 Gloock,Georgia,serif;color:var(--destaque)}
+.nicho .conta div{padding:7px 0;font-size:14px}
 .conta{margin:6px 0 14px;display:grid;gap:0}
 .conta div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--tx-10);font-size:15px}
 .conta dt{color:var(--tx-70)}.conta dd{margin:0;font-weight:600;text-align:right}
-.conta .total{border-top:1px solid var(--tx-20)}.conta .total dd{font:400 22px/1.2 Gloock,Georgia,serif;color:var(--destaque)}
 .nota{font-size:12.5px;line-height:1.5;color:var(--tx-50);margin:0}
 
 .entra{animation:entra .6s var(--ease) both}
@@ -154,7 +158,9 @@ h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
   h1{order:2;font-size:min(8.2vw,38px)}
   .players{order:3;margin:0 0 24px}
   .cartao{order:4;padding:22px 18px;border-radius:20px;margin-bottom:22px}
-  .numeros{order:5;padding:20px 18px;margin-bottom:34px}
+  .numeros{order:5;margin-bottom:34px}
+  .numeros h2{font-size:26px}
+  .nichos{grid-template-columns:minmax(0,1fr)}
   .apoio{order:6;font-size:17px}
   .metodo{order:7;grid-template-columns:1fr;gap:12px}
   .publico{order:8;font-size:14px}
@@ -255,12 +261,21 @@ h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
     </div>
   </section>
 
-  <section class="numeros entra d2" id="numeros" aria-labelledby="ex-t" aria-live="polite">
-    <h2 id="ex-t">Os números do plano para o seu negócio</h2>
-    <dl class="conta" id="ex-conta"></dl>
+  </div>
+
+  <section class="numeros entra d2" id="numeros" aria-labelledby="ex-t">
+    <h2 id="ex-t">Os números do plano, por nicho</h2>
+    <div class="nichos">
+      <article class="nicho"><h3>Advocacia</h3><p class="fat"><span>Faturamento</span><b>R$&nbsp;68.450</b></p><dl class="conta"><div><dt>Investimento</dt><dd>R$&nbsp;4.870</dd></div><div><dt>Leads</dt><dd>163</dd></div><div><dt>Custo por lead</dt><dd>R$&nbsp;29,88</dd></div><div><dt>Reuniões agendadas</dt><dd>58</dd></div><div><dt>Reuniões realizadas</dt><dd>41</dd></div><div><dt>Custo por reunião realizada</dt><dd>R$&nbsp;118,78</dd></div><div><dt>Vendas</dt><dd>7</dd></div><div><dt>Custo por venda</dt><dd>R$&nbsp;695,71</dd></div><div><dt>Valor médio por venda</dt><dd>R$&nbsp;9.778,57</dd></div><div><dt>Faturamento</dt><dd>R$&nbsp;68.450</dd></div><div><dt>Retorno sobre o investimento</dt><dd>14,06x</dd></div></dl></article>
+      <article class="nicho"><h3>Contabilidade</h3><p class="fat"><span>Faturamento</span><b>R$&nbsp;41.760</b></p><dl class="conta"><div><dt>Investimento</dt><dd>R$&nbsp;3.940</dd></div><div><dt>Leads</dt><dd>137</dd></div><div><dt>Custo por lead</dt><dd>R$&nbsp;28,76</dd></div><div><dt>Reuniões agendadas</dt><dd>49</dd></div><div><dt>Reuniões realizadas</dt><dd>34</dd></div><div><dt>Custo por reunião realizada</dt><dd>R$&nbsp;115,88</dd></div><div><dt>Vendas</dt><dd>8</dd></div><div><dt>Custo por venda</dt><dd>R$&nbsp;492,50</dd></div><div><dt>Valor médio por venda</dt><dd>R$&nbsp;5.220,00</dd></div><div><dt>Faturamento</dt><dd>R$&nbsp;41.760</dd></div><div><dt>Retorno sobre o investimento</dt><dd>10,60x</dd></div></dl></article>
+      <article class="nicho"><h3>Mentoria</h3><p class="fat"><span>Faturamento</span><b>R$&nbsp;88.470</b></p><dl class="conta"><div><dt>Investimento</dt><dd>R$&nbsp;6.350</dd></div><div><dt>Leads</dt><dd>218</dd></div><div><dt>Custo por lead</dt><dd>R$&nbsp;29,13</dd></div><div><dt>Reuniões agendadas</dt><dd>83</dd></div><div><dt>Reuniões realizadas</dt><dd>52</dd></div><div><dt>Custo por reunião realizada</dt><dd>R$&nbsp;122,12</dd></div><div><dt>Vendas</dt><dd>9</dd></div><div><dt>Custo por venda</dt><dd>R$&nbsp;705,56</dd></div><div><dt>Valor médio por venda</dt><dd>R$&nbsp;9.830,00</dd></div><div><dt>Faturamento</dt><dd>R$&nbsp;88.470</dd></div><div><dt>Retorno sobre o investimento</dt><dd>13,93x</dd></div></dl></article>
+      <article class="nicho"><h3>Consultoria</h3><p class="fat"><span>Faturamento</span><b>R$&nbsp;93.680</b></p><dl class="conta"><div><dt>Investimento</dt><dd>R$&nbsp;7.280</dd></div><div><dt>Leads</dt><dd>231</dd></div><div><dt>Custo por lead</dt><dd>R$&nbsp;31,52</dd></div><div><dt>Reuniões agendadas</dt><dd>76</dd></div><div><dt>Reuniões realizadas</dt><dd>57</dd></div><div><dt>Custo por reunião realizada</dt><dd>R$&nbsp;127,72</dd></div><div><dt>Vendas</dt><dd>8</dd></div><div><dt>Custo por venda</dt><dd>R$&nbsp;910,00</dd></div><div><dt>Valor médio por venda</dt><dd>R$&nbsp;11.710,00</dd></div><div><dt>Faturamento</dt><dd>R$&nbsp;93.680</dd></div><div><dt>Retorno sobre o investimento</dt><dd>12,87x</dd></div></dl></article>
+      <article class="nicho"><h3>Corretora</h3><p class="fat"><span>Faturamento</span><b>R$&nbsp;57.530</b></p><dl class="conta"><div><dt>Investimento</dt><dd>R$&nbsp;5.460</dd></div><div><dt>Leads</dt><dd>187</dd></div><div><dt>Custo por lead</dt><dd>R$&nbsp;29,20</dd></div><div><dt>Reuniões agendadas</dt><dd>71</dd></div><div><dt>Reuniões realizadas</dt><dd>44</dd></div><div><dt>Custo por reunião realizada</dt><dd>R$&nbsp;124,09</dd></div><div><dt>Vendas</dt><dd>11</dd></div><div><dt>Custo por venda</dt><dd>R$&nbsp;496,36</dd></div><div><dt>Valor médio por venda</dt><dd>R$&nbsp;5.230,00</dd></div><div><dt>Faturamento</dt><dd>R$&nbsp;57.530</dd></div><div><dt>Retorno sobre o investimento</dt><dd>10,54x</dd></div></dl></article>
+      <article class="nicho"><h3>BPO financeiro</h3><p class="fat"><span>Faturamento</span><b>R$&nbsp;31.740</b></p><dl class="conta"><div><dt>Investimento</dt><dd>R$&nbsp;4.190</dd></div><div><dt>Leads</dt><dd>142</dd></div><div><dt>Custo por lead</dt><dd>R$&nbsp;29,51</dd></div><div><dt>Reuniões agendadas</dt><dd>53</dd></div><div><dt>Reuniões realizadas</dt><dd>37</dd></div><div><dt>Custo por reunião realizada</dt><dd>R$&nbsp;113,24</dd></div><div><dt>Vendas</dt><dd>6</dd></div><div><dt>Custo por venda</dt><dd>R$&nbsp;698,33</dd></div><div><dt>Valor médio por venda</dt><dd>R$&nbsp;5.290,00</dd></div><div><dt>Faturamento</dt><dd>R$&nbsp;31.740</dd></div><div><dt>Retorno sobre o investimento</dt><dd>7,58x</dd></div></dl></article>
+      <article class="nicho"><h3>Consórcio</h3><p class="fat"><span>Comissão, recebida em parcelas</span><b>R$&nbsp;336.870</b></p><dl class="conta"><div><dt>Investimento</dt><dd>R$&nbsp;13.940</dd></div><div><dt>Leads</dt><dd>987</dd></div><div><dt>Custo por lead</dt><dd>R$&nbsp;14,12</dd></div><div><dt>Reuniões agendadas</dt><dd>64</dd></div><div><dt>Reuniões realizadas</dt><dd>49</dd></div><div><dt>Custo por reunião realizada</dt><dd>R$&nbsp;284,49</dd></div><div><dt>Vendas</dt><dd>16</dd></div><div><dt>Custo por venda</dt><dd>R$&nbsp;871,25</dd></div><div><dt>Comissão média por venda</dt><dd>R$&nbsp;21.054,38</dd></div><div><dt>Comissão, recebida em parcelas</dt><dd>R$&nbsp;336.870</dd></div><div><dt>Retorno sobre o investimento</dt><dd>24,17x</dd></div></dl></article>
+    </div>
     <p class="nota">Exemplo. Os resultados variam de um negócio para outro.</p>
   </section>
-  </div>
 </main>
 
 <script>
@@ -346,7 +361,7 @@ $('email').addEventListener('keydown',function(e){var it=$('sug').querySelectorA
 
 $('nome').addEventListener('input',function(){limpa('c-nome')});
 [].forEach.call(document.querySelectorAll('input[name=p1]'),function(r){r.addEventListener('change',function(){limpa('c-p1')})});
-$('area').addEventListener('change',function(){limpa('c-area');numerosArea(this.value)});
+$('area').addEventListener('change',function(){limpa('c-area')});
 $('nome').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('fone').focus()}});
 $('fone').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('email').focus()}});
 
@@ -423,16 +438,6 @@ var tr=document.querySelector('.trilho'),orig=tr.querySelector('.logos'),cp=orig
 [].forEach.call(cp.querySelectorAll('li'),function(li){li.removeAttribute('role');li.removeAttribute('aria-label')});tr.appendChild(cp);
 function escala(){var k=matchMedia('(max-width:900px)').matches?.8:1;document.documentElement.style.setProperty('--k',k)}escala();addEventListener('resize',escala);
 
-// exemplo por área (copy v9): segue a "Sua área" do formulário; antes da escolha, "Outra". Números da tabela do plano 13h30, seção 3
-var EX={'Advocacia':['advocacia','4.870','163','58','41','7','R$\u00a068.450'],'Contabilidade':['contabilidade','3.940','137','49','34','8','R$\u00a041.760'],
-'Mentoria':['mentoria','6.350','218','83','52','9','R$\u00a088.470'],'Consultoria':['consultoria','7.280','231','76','57','8','R$\u00a093.680'],
-'Corretora':['corretora','5.460','187','71','44','11','R$\u00a057.530'],'BPO financeiro':['BPO financeiro','4.190','142','53','37','6','R$\u00a031.740'],
-'Consórcio':['consórcio','13.940','987','64','49','16','R$\u00a0336.870, recebida em parcelas'],'Outra':['o seu negócio','4.630','151','57','39','7','R$\u00a061.390']};
-function numerosArea(a){var c=$('ex-conta'),e=EX[a]||EX.Outra;c.textContent='';
-  var l=[['Investimento','R$\u00a0'+e[1]],['Leads',e[2]],['Reuniões agendadas',e[3]],['Reuniões realizadas',e[4]],['Vendas',e[5]],[a==='Consórcio'?'Comissão':'Faturamento',e[6]]];
-  $('ex-t').textContent='Os números do plano para '+e[0];
-  l.forEach(function(r,i){var d=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');if(i===l.length-1)d.className='total';dt.textContent=r[0];dd.textContent=r[1];d.appendChild(dt);d.appendChild(dd);c.appendChild(d)})}
-numerosArea($('area').value);
 })();
 </script>
 </body>
