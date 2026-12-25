@@ -171,7 +171,7 @@ h1 .l2{display:block;color:var(--accent-ink);margin-top:.3em}
 .enviar:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent-hover);opacity:0;transition:opacity .2s var(--ease)}
 .enviar:after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent,var(--reflexo),transparent);transform:translateX(-130%);animation:brilho 1.2s var(--ease) 1.4s 1 both}
 .enviar:active{transform:scale(.98)}
-@media (hover:hover){.enviar:hover:before{opacity:1}.enviar:hover:after{animation:brilho2 .9s var(--ease) 1 both}.enviar:hover{transform:translateY(-1px)}.enviar:active{transform:scale(.98)}.opcoes button:hover,.horas button:hover{border-color:var(--accent)}}
+@media (hover:hover){.enviar:hover:before{opacity:1}.enviar:hover:after{animation:brilho2 .9s var(--ease) 1 both}.enviar:hover{transform:translateY(-1px)}.enviar:active{transform:scale(.98)}.opcoes button:hover,.horas button:hover,.datas button:hover{border-color:var(--accent)}}
 a.enviar{text-decoration:none;margin-top:16px}
 .enviar[disabled],.opcoes button[disabled]{opacity:.6;cursor:progress}
 .priv{font-size:13px;color:var(--text-muted);text-align:center;margin:12px 0 0}
@@ -180,7 +180,13 @@ a.enviar{text-decoration:none;margin-top:16px}
 .fim h2{font:700 26px/1.22 var(--font-display);letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
 .fim p{color:var(--text-secondary);margin:0 0 18px}
 .dias{display:grid;gap:14px}
-.dia b{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.datas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.datas button{min-height:64px;border-radius:var(--radius-sm);border:1px solid var(--border-field);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px}
+.datas button span{font-size:13px;color:var(--text-secondary)}
+.datas button b{font-size:16px;font-weight:600}
+.datas button[aria-pressed=true]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.datas button[aria-pressed=true] span{color:inherit}
+.dica{font-size:14px;color:var(--text-muted);margin:0}
 #marcar{margin-top:18px}
 .horas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .horas button{height:44px;border-radius:var(--radius-sm);border:1px solid var(--border-field);background:transparent;font-size:15px}
@@ -223,8 +229,8 @@ h1 .l2{animation:entra .75s var(--ease) .38s both}
 .fim:not([hidden])>*{animation:entra .55s var(--ease) both}
 .fim:not([hidden])>.dias{animation:none}
 .fim:not([hidden])>:nth-child(2){animation-delay:.07s}.fim:not([hidden])>:nth-child(3){animation-delay:.14s}.fim:not([hidden])>:nth-child(n+4){animation-delay:.2s}
-.dia{animation:entra .5s var(--ease) backwards}
-.dia:nth-child(2){animation-delay:.08s}.dia:nth-child(3){animation-delay:.16s}.dia:nth-child(n+4){animation-delay:.24s}
+.datas button{animation:entra .5s var(--ease) backwards}
+.datas button:nth-child(2){animation-delay:.08s}.datas button:nth-child(3){animation-delay:.16s}
 .horas button{animation:entra .45s var(--ease) backwards}
 .horas button:nth-child(2){animation-delay:.05s}.horas button:nth-child(3){animation-delay:.1s}
 /* cartões aparecem na rolagem (CSS puro; sem suporte, ficam visíveis) */
@@ -236,7 +242,7 @@ h1 .l2{animation:entra .75s var(--ease) .38s both}
 }
 /* movimento reduzido = versão suave: só opacidade, sem deslocamento; a faixa de logos continua, mais lenta */
 @media (prefers-reduced-motion:reduce){
-  .esq>*,h1 .l2,.cartao.entra,.fim:not([hidden])>*,.dia,.horas button{animation-name:aparece;animation-duration:.6s}
+  .esq>*,h1 .l2,.cartao.entra,.fim:not([hidden])>*,.datas button,.horas button{animation-name:aparece;animation-duration:.6s}
   .ruim>.msg,.pop{animation-name:aparece;animation-duration:.25s}
   .metodo li:before{animation-name:aparece;animation-duration:.6s}
   .enviar:after{animation:none;display:none}
@@ -348,7 +354,8 @@ h1 .l2{animation:entra .75s var(--ease) .38s both}
     </div>
     <div class="fim" id="fim-sim" hidden tabindex="-1">
       <h2 id="ag-tit">Escolha o horário da sua reunião</h2>
-      <div class="dias" id="dias" aria-live="polite"></div>
+      <div class="dias" id="dias"></div>
+      <p class="sr" id="ag-status" aria-live="polite"></p>
       <button class="enviar" id="marcar" type="button" hidden>CONFIRMAR HORÁRIO →</button>
       <p class="falha" id="falha3" role="alert" hidden></p>
     </div>
@@ -526,14 +533,34 @@ function exemplo(){var out=[],t=Date.now(),n=0,sem=new Intl.DateTimeFormat('en-U
   return {slots:out}}
 function aviso3(t){var f=$('falha3');f.textContent=t;f.hidden=false}
 function semAgenda(){$('dias').textContent='';$('marcar').hidden=true;aviso3('Não conseguimos abrir a agenda agora. A gente fala com você pelo WhatsApp para combinar o horário.')}
-function agenda(){if(marcado)return;var box=$('dias');box.textContent='Carregando horários…';$('marcar').hidden=true;$('falha3').hidden=true;escolha=null;
-  (window.PREVIA?Promise.resolve(exemplo()):api('slots')).then(function(r){var dias={},ordem=[];
-    (r.slots||[]).forEach(function(x){var k=cap(fmtDia.format(new Date(x.start)));if(!dias[k]){dias[k]=[];ordem.push(k)}dias[k].push(x.start)});
-    box.textContent='';if(!ordem.length)return semAgenda();
-    ordem.forEach(function(k){var dia=document.createElement('div');dia.className='dia';var b=document.createElement('b');b.textContent=k;var h=document.createElement('div');h.className='horas';
-      dias[k].forEach(function(st){var bt=document.createElement('button');bt.type='button';bt.textContent=fmtHora.format(new Date(st));bt.setAttribute('aria-pressed','false');
-        bt.addEventListener('click',function(){[].forEach.call(box.querySelectorAll('button'),function(o){o.setAttribute('aria-pressed','false')});bt.setAttribute('aria-pressed','true');escolha=st;$('marcar').hidden=false});h.appendChild(bt)});
-      dia.append(b,h);box.appendChild(dia)})}).catch(semAgenda)}
+// Horários buscados quando a pessoa começa a preencher (só leitura, sem lead): a agenda abre na hora e atualiza por trás.
+// Tela: só as 3 próximas datas com horário livre; tocar numa data mostra os horários dela.
+var horarios=null,buscando=null,diaSel=null;
+function busca(){if(!buscando)buscando=(window.PREVIA?Promise.resolve(exemplo()):api('slots')).then(function(r){horarios=r.slots||[];return horarios}).finally(function(){buscando=null});return buscando}
+['input','focusin'].forEach(function(ev){$('f').addEventListener(ev,function(){if(!horarios)busca().catch(function(){})},{once:true})});
+function porDia(sl){var dias={},ordem=[];sl.forEach(function(x){var k=fmtDia.format(new Date(x.start));if(!dias[k]){dias[k]=[];ordem.push(k)}dias[k].push(x.start)});
+  ordem=ordem.slice(0,3);return ordem.map(function(k){return {k:k,horas:dias[k]}})}
+var fmtSem=new Intl.DateTimeFormat('pt-BR',{weekday:'short',timeZone:FUSO}),fmtDm=new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'short',timeZone:FUSO});
+function desenha(sl){var box=$('dias'),ds=porDia(sl);box.textContent='';if(!ds.length)return semAgenda();
+  if(!ds.some(function(d){return d.k===diaSel}))diaSel=null;
+  if(escolha&&!sl.some(function(x){return x.start===escolha})){escolha=null;$('marcar').hidden=true}
+  var g=document.createElement('div');g.className='datas';g.setAttribute('role','group');g.setAttribute('aria-label','Datas disponíveis');
+  var h=document.createElement('div');h.className='horas';h.setAttribute('role','group');
+  function horas(d,anuncia){h.textContent='';h.setAttribute('aria-label','Horários de '+d.k);
+    d.horas.forEach(function(st){var bt=document.createElement('button');bt.type='button';bt.textContent=fmtHora.format(new Date(st));bt.setAttribute('aria-pressed',String(st===escolha));
+      bt.addEventListener('click',function(){[].forEach.call(h.querySelectorAll('button'),function(o){o.setAttribute('aria-pressed','false')});bt.setAttribute('aria-pressed','true');escolha=st;$('marcar').hidden=false});h.appendChild(bt)});
+    if(anuncia)$('ag-status').textContent=d.horas.length+(d.horas.length>1?' horários livres em ':' horário livre em ')+d.k+'.'}
+  ds.forEach(function(d){var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-pressed',String(d.k===diaSel));bt.setAttribute('aria-label',cap(d.k));
+    var s=document.createElement('span');s.textContent=cap(fmtSem.format(new Date(d.horas[0])).replace('.',''));var n=document.createElement('b');n.textContent=fmtDm.format(new Date(d.horas[0])).replace('.','').replace(' de ',' ');s.setAttribute('aria-hidden','true');n.setAttribute('aria-hidden','true');bt.append(s,n);
+    bt.addEventListener('click',function(){if(diaSel!==d.k){diaSel=d.k;escolha=null;$('marcar').hidden=true}[].forEach.call(g.children,function(o){o.setAttribute('aria-pressed',String(o===bt))});horas(d,true)});g.appendChild(bt)});
+  box.appendChild(g);
+  var sel=ds.filter(function(d){return d.k===diaSel})[0];
+  if(sel){box.appendChild(h);horas(sel,false)}else{var p=document.createElement('p');p.className='dica';p.textContent='Toque numa data para ver os horários.';box.appendChild(p);
+    g.addEventListener('click',function(){if(p.parentNode)p.replaceWith(h)})}}
+function agenda(){if(marcado)return;var box=$('dias');$('falha3').hidden=true;
+  if(horarios){desenha(horarios);busca().then(function(sl){if(!marcado&&!$('fim-sim').hidden&&!enviando)desenha(sl)}).catch(function(){});return} // na tela já; atualiza por trás
+  box.textContent='Carregando horários…';$('marcar').hidden=true;$('falha3').hidden=true;escolha=null;
+  busca().then(function(sl){if(!marcado)desenha(sl)}).catch(semAgenda)}
 $('marcar').addEventListener('click',function(){if(enviando||!escolha)return;enviando=true;$('marcar').disabled=true;$('falha3').hidden=true;
   api('book',{submission_id:sid,start:escolha}).then(function(r){marcado=true;var q=new Date(r.start||escolha);
     $('ag-tit').textContent='Reunião marcada para '+fmtDia.format(q)+', às '+fmtHora.format(q)+'.';
@@ -541,7 +568,7 @@ $('marcar').addEventListener('click',function(){if(enviando||!escolha)return;env
     var a=document.createElement('a');a.className='enviar';a.id='wa';a.href=WA+'?text='+encodeURIComponent(textoWa(q));a.textContent='CONFIRMAR NO WHATSAPP →';
     $('dias').textContent='';$('dias').append(p,a);$('marcar').hidden=true;$('fim-sim').focus({preventScroll:true});$('form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
     if(!r.previa)push('schedule')}) // schedule = gatilho do GTM (Meta Schedule); o WhatsApp só abre quando a pessoa toca no botão (Rafael 25/12)
-    .catch(function(e){if(e.status===409&&/ocupado/.test(e.msg)){agenda();aviso3(e.msg)}else aviso3(e.msg||'Não foi possível confirmar agora. Tente de novo.')})
+    .catch(function(e){if(e.status===409&&/ocupado/.test(e.msg)){horarios=null;escolha=null;agenda();aviso3(e.msg)}else aviso3(e.msg||'Não foi possível confirmar agora. Tente de novo.')})
     .finally(function(){enviando=false;$('marcar').disabled=false})});
 
 // faixa de logos: lista duplicada (cópia escondida do leitor de tela) = volta sem salto; toque pausa
