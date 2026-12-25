@@ -47,7 +47,7 @@ html{-webkit-text-size-adjust:100%;background:var(--fundo)}
 body{margin:0;min-height:100dvh;color:var(--tx);font:400 16px/1.5 Figtree,system-ui,sans-serif;
   background:url(a/reboco.webp) 0 0/600px 600px,var(--ceu) 0 0/100% 100% no-repeat;background-color:var(--fundo);
   background-blend-mode:soft-light,normal;-webkit-tap-highlight-color:transparent}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 button{touch-action:manipulation;cursor:pointer}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -55,8 +55,7 @@ button{touch-action:manipulation;cursor:pointer}
 main{width:min(1240px,100% - 40px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start;padding:56px 0 64px}
 .esq,.dir,.esq>*,.dir>*{min-width:0}
 .dir{display:grid;gap:22px}
-.assina{font:400 30px/1 "La Belle Aurore",cursive;color:var(--tx);position:relative;display:inline-block;margin-bottom:28px;justify-self:start}
-.assina:after{content:"";position:absolute;left:18px;right:-26px;bottom:-4px;height:2px;background:var(--tx);opacity:.55;transform:rotate(-1.5deg)}
+.marca{display:block;width:180px;aspect-ratio:1048/434;background:var(--tx);-webkit-mask:url(a/marca-valente.svg) center/contain no-repeat;mask:url(a/marca-valente.svg) center/contain no-repeat;margin-bottom:28px}
 h1{font:400 min(50px,3.5vw)/1.1 Gloock,Georgia,serif;margin:0 0 22px;letter-spacing:-.01em;text-wrap:balance}
 h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
 .apoio{font-size:18px;line-height:1.55;color:var(--tx-70);margin:0 0 26px;max-width:34em}
@@ -66,21 +65,24 @@ h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
 .metodo b:before{content:counter(p) ". ";color:var(--destaque)}
 .metodo span{font-size:14.5px;line-height:1.5;color:var(--tx-70)}
 .publico{font-size:15px;color:var(--tx-50);margin:0;max-width:38em}
-.players{margin-top:40px;min-width:0}
-.players p{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-50);margin:0 0 16px}
+.players{margin:4px 0 34px;min-width:0}
+.players p{font-size:16px;line-height:1.45;color:var(--tx-70);margin:0 0 16px}
 .faixa{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#2b1a12 9%,#2b1a12 91%,transparent);mask:linear-gradient(90deg,transparent,#2b1a12 9%,#2b1a12 91%,transparent);outline:none}
 .faixa:focus-visible{outline:2px solid var(--destaque);outline-offset:4px}
 .trilho{display:flex;width:max-content;animation:rola 42s linear infinite}
-.faixa:hover .trilho,.faixa:focus-within .trilho,.faixa.para .trilho{animation-play-state:paused}
+.faixa:focus-visible .trilho{animation-play-state:paused}
 @keyframes rola{to{transform:translateX(-50%)}}
 .logos{display:flex;align-items:center;list-style:none;margin:0;padding:0}
 .logos li{flex:none;height:26px;margin-right:46px;background:var(--tx);opacity:.66;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 
 .cartao{background:var(--cartao);border:1px solid var(--tx-10);border-radius:22px;padding:30px;box-shadow:0 30px 60px var(--sombra);backdrop-filter:blur(6px)}
 .campo{position:relative;margin-bottom:14px}
-.campo label,.pergunta legend{display:block;font-size:14px;font-weight:600;margin:0 0 6px;color:var(--tx)}
+.pergunta legend{display:block;font-size:14px;font-weight:600;margin:0 0 6px;color:var(--tx)}
 .entrada{width:100%;height:52px;border-radius:14px;border:1px solid var(--tx-20);background:var(--campo);padding:0 16px;font-size:16px;outline:none;transition:border-color .16s var(--ease)}
 .entrada::placeholder{color:var(--tx-50);opacity:1}
+.sel{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;background:var(--campo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E") right 18px center/12px 8px no-repeat}
+.sel:invalid{color:var(--tx-50)}
+.sel option{color:var(--tx);background:var(--pop)}
 .entrada:focus{border-color:var(--destaque)}
 .campo.ruim .entrada,.campo.ruim .fone{border-color:var(--erro)}
 .msg{display:none;font-size:13px;color:var(--erro);margin-top:5px}
@@ -104,15 +106,13 @@ h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
 .pergunta{border:0;padding:0;margin:4px 0 16px;min-width:0}
 .pergunta legend{padding:0}
 .pergunta.p1 legend{font-weight:400;font-size:15.5px;line-height:1.45;margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label,.opcoes label,.opcoes button{position:relative;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid var(--tx-20);background:transparent;font-weight:600;cursor:pointer;transition:background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease)}
-.chips label{height:40px;padding:0 14px;font-size:14px}
+.opcoes label,.opcoes button{position:relative;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid var(--tx-20);background:transparent;font-weight:600;cursor:pointer;transition:background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease)}
 .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opcoes label,.opcoes button{height:48px;font-size:15px;width:100%}
-.chips input,.opcoes input{position:absolute;opacity:0;pointer-events:none}
-.chips label:has(input:checked),.opcoes label:has(input:checked){background:var(--botao);border-color:var(--botao);color:var(--botao-tx)}
-.chips label:has(input:focus-visible),.opcoes label:has(input:focus-visible){outline:2px solid var(--destaque);outline-offset:2px}
-.opcoes button:active,.chips label:active{transform:scale(.98)}
+.opcoes input{position:absolute;opacity:0;pointer-events:none}
+.opcoes label:has(input:checked){background:var(--botao);border-color:var(--botao);color:var(--botao-tx)}
+.opcoes label:has(input:focus-visible){outline:2px solid var(--destaque);outline-offset:2px}
+.opcoes button:active{transform:scale(.98)}
 .pergunta.ruim label{border-color:var(--erro)}
 
 .enviar{display:flex;align-items:center;justify-content:center;width:100%;height:60px;border:0;border-radius:999px;background:var(--botao);color:var(--botao-tx);font-size:18px;font-weight:600;letter-spacing:.02em;transition:transform .16s var(--ease),opacity .16s var(--ease)}
@@ -125,31 +125,27 @@ h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
 .fim p{color:var(--tx-70);margin:0 0 18px}
 .dias{display:grid;gap:14px}
 .dia b{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
-.dia b:first-letter{text-transform:uppercase}
+#marcar{margin-top:18px}
+#ret-op{margin-top:4px}
 .horas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .horas button{height:44px;border-radius:12px;border:1px solid var(--tx-20);background:transparent;font-size:15px}
 .horas button[aria-pressed=true]{background:var(--botao);color:var(--botao-tx);border-color:var(--botao)}
 
-.sims{background:var(--cartao);border:1px solid var(--tx-10);border-radius:22px;padding:18px 18px 22px}
-.abas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px 14px;padding:0 4px 2px}
-.abas::-webkit-scrollbar{display:none}
-.abas button{flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--tx-20);background:transparent;font-size:13.5px;font-weight:600;color:var(--tx-70)}
-.abas button[aria-selected=true]{background:var(--botao);border-color:var(--botao);color:var(--botao-tx)}
+.simul{background:var(--cartao);border:1px solid var(--tx-10);border-radius:22px;padding:24px 24px 22px}
 .selo{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-50);border:1px solid var(--tx-20);border-radius:999px;padding:3px 10px;margin-bottom:12px}
-.conversa{display:flex;flex-direction:column;gap:8px}
-.balao{max-width:84%;padding:9px 13px 10px;border-radius:16px;font-size:14.5px;line-height:1.42}
-.balao small{display:block;font-size:11.5px;font-weight:600;opacity:.7;margin-bottom:2px}
-.balao.ele{align-self:flex-start;background:var(--tx-10);border-bottom-left-radius:5px}
-.balao.eu{align-self:flex-end;background:var(--balao-eu);color:var(--balao-eu-tx);border-bottom-right-radius:5px}
-.conversa.troca .balao{animation:balao .38s var(--ease) both}
-.conversa.troca .balao:nth-child(2){animation-delay:.05s}.conversa.troca .balao:nth-child(3){animation-delay:.1s}.conversa.troca .balao:nth-child(n+4){animation-delay:.15s}
-@keyframes balao{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.simul h2{font:400 24px/1.2 Gloock,Georgia,serif;margin:0 0 16px;text-wrap:balance}
+.conta{margin:6px 0 14px;display:grid;gap:0}
+.conta div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--tx-10);font-size:15px}
+.conta dt{color:var(--tx-70)}.conta dd{margin:0;font-weight:600;text-align:right}
+.conta .total{border-top:1px solid var(--tx-20)}.conta .total dd{font:400 22px/1.2 Gloock,Georgia,serif;color:var(--destaque)}
+.conta .total dd.vazio{font:400 14px/1.4 Figtree,system-ui,sans-serif;color:var(--tx-50)}
+.nota{font-size:12.5px;line-height:1.5;color:var(--tx-50);margin:0}
 
 .entra{animation:entra .6s var(--ease) both}
 .entra.d2{animation-delay:.08s}
 @keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
-  .entra,.conversa.troca .balao{animation:none}*{transition:none!important}
+  .entra{animation:none}*{transition:none!important}
   .trilho{animation:none;width:auto}.faixa{-webkit-mask:none;mask:none}
   .logos{flex-wrap:wrap;gap:18px 0}.logos[aria-hidden]{display:none}
 }
@@ -157,15 +153,15 @@ h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
 @media (max-width:900px){
   main{grid-template-columns:minmax(0,1fr);gap:0;padding:24px 0 48px}
   .esq,.dir{display:contents}
-  .assina{order:1;font-size:26px;margin-bottom:20px}
+  .marca{order:1;width:150px;margin-bottom:20px}
   h1{order:2;font-size:min(8.2vw,38px)}
-  .cartao{order:3;padding:22px 18px;border-radius:20px;margin-bottom:22px}
-  .sims{order:4;margin-bottom:34px}
-  .apoio{order:5;font-size:17px}
-  .metodo{order:6;grid-template-columns:1fr;gap:12px}
-  .publico{order:7;font-size:14px}
-  .players{order:8;margin-top:30px}
-  .players p{font-size:11.5px;margin-bottom:12px}
+  .players{order:3;margin:0 0 24px}
+  .cartao{order:4;padding:22px 18px;border-radius:20px;margin-bottom:22px}
+  .simul{order:5;padding:20px 18px;margin-bottom:34px}
+  .apoio{order:6;font-size:17px}
+  .metodo{order:7;grid-template-columns:1fr;gap:12px}
+  .publico{order:8;font-size:14px}
+  .players p{font-size:15px;margin-bottom:12px}
   .logos li{height:21px;margin-right:34px}
 }
 </style>
@@ -173,17 +169,10 @@ h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
 <body>
 <main>
   <section class="esq entra" aria-labelledby="titulo">
-    <div class="assina" aria-label="Rafael">Rafael</div>
+    <div class="marca" role="img" aria-label="Rafael Valente"></div>
     <h1 id="titulo">Vou criar o plano para você fechar 6&nbsp;a&nbsp;12 novos clientes em até 37 dias. <span class="l2">Não bateu a meta? Não paga a nossa parte!</span></h1>
-    <p class="apoio">Com o Método Agenda Direta, quem se interessa pelo seu serviço é atendido em segundos no WhatsApp por uma secretária digital que faz as perguntas certas e só então marca a reunião. Você deixa de correr atrás de contato frio e entra na conversa para fechar.</p>
-    <ol class="metodo">
-      <li><b>Atrair</b><span>Montamos a estrutura para chegar até quem precisa do seu serviço.</span></li>
-      <li><b>Qualificar</b><span>A secretária digital responde na hora e entende quem tem interesse de verdade.</span></li>
-      <li><b>Agendar</b><span>A reunião entra na sua agenda. O fechamento é com você.</span></li>
-    </ol>
-    <p class="publico">Para advogados, contadores, mentores, consultores, corretoras, BPO financeiro e consórcios.</p>
     <div class="players">
-      <p id="players-t">Grandes nomes das áreas para as quais este plano foi pensado</p>
+      <p id="players-t">A estratégia que os maiores do mercado usam, aplicada ao seu negócio</p>
       <div class="faixa" id="faixa" tabindex="0" aria-labelledby="players-t">
         <div class="trilho">
           <ul class="logos">
@@ -200,48 +189,42 @@ h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
         </div>
       </div>
     </div>
+    <p class="apoio">Com o Método Agenda Direta, quem se interessa pelo seu serviço é atendido em segundos no WhatsApp, responde às perguntas certas e chega com a reunião marcada. Você entra na conversa para fechar.</p>
+    <ol class="metodo">
+      <li><b>Atrair</b><span>Montamos a estrutura para chegar até quem precisa do seu serviço.</span></li>
+      <li><b>Qualificar</b><span>A pessoa é atendida em segundos e responde às perguntas certas.</span></li>
+      <li><b>Agendar</b><span>A reunião entra na sua agenda. O fechamento é com você.</span></li>
+    </ol>
+    <p class="publico">Para advogados, contadores, mentores, consultores, corretoras, BPO financeiro e consórcios.</p>
   </section>
 
   <div class="dir">
   <section class="cartao entra d2" id="form" aria-label="Agendar reunião">
     <form id="f" novalidate>
       <div class="campo" id="c-nome">
-        <label for="nome">Nome completo</label>
-        <input class="entrada" id="nome" name="nome" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Ana Souza Lima" maxlength="80" required aria-describedby="e-nome">
-        <div class="msg" id="e-nome">Digite nome e sobrenome.</div>
+        <input class="entrada" id="nome" name="nome" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Seu nome completo" aria-label="Seu nome completo" maxlength="80" required aria-describedby="e-nome">
+        <div class="msg" id="e-nome">Escreva seu nome completo</div>
       </div>
       <div class="campo" id="c-fone">
-        <label for="fone">Telefone</label>
         <div class="fone">
           <button type="button" class="pais" id="pais" aria-haspopup="listbox" aria-expanded="false" aria-label="País: Brasil +55"><img id="pais-img" src="a/flags/br.png" alt="" width="22" height="15"><span id="pais-ddi">+55</span></button>
-          <input class="entrada" id="fone" name="fone" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" placeholder="(11) 91234-5678" required aria-describedby="e-fone">
+          <input class="entrada" id="fone" name="fone" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" placeholder="Seu WhatsApp com DDD" aria-label="Seu WhatsApp com DDD" required aria-describedby="e-fone">
         </div>
         <div class="pop" id="pop" hidden>
           <input class="entrada" id="busca" type="search" autocomplete="off" placeholder="Buscar país" aria-label="Buscar país" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="paises">
           <ul class="lista" id="paises" role="listbox" aria-label="Países"></ul>
         </div>
-        <div class="msg" id="e-fone">Confira o número.</div>
+        <div class="msg" id="e-fone">Confira o número com DDD</div>
       </div>
       <div class="campo" id="c-email">
-        <label for="email">E-mail</label>
-        <input class="entrada" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="ana@gmail.com" maxlength="120" required aria-describedby="e-email" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
+        <input class="entrada" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Seu e-mail" aria-label="Seu e-mail" maxlength="120" required aria-describedby="e-email" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
         <ul class="pop lista" id="sug" role="listbox" aria-label="Sugestões de e-mail" hidden></ul>
-        <div class="msg" id="e-email">Confira o e-mail.</div>
+        <div class="msg" id="e-email">Confira o e-mail</div>
       </div>
-      <fieldset class="pergunta" id="c-area" aria-describedby="e-area">
-        <legend>Sua área</legend>
-        <div class="chips">
-          <label><input type="radio" name="area" value="Advocacia"><span>Advocacia</span></label>
-          <label><input type="radio" name="area" value="Contabilidade"><span>Contabilidade</span></label>
-          <label><input type="radio" name="area" value="Mentoria"><span>Mentoria</span></label>
-          <label><input type="radio" name="area" value="Consultoria"><span>Consultoria</span></label>
-          <label><input type="radio" name="area" value="Corretora"><span>Corretora</span></label>
-          <label><input type="radio" name="area" value="BPO financeiro"><span>BPO financeiro</span></label>
-          <label><input type="radio" name="area" value="Consórcio"><span>Consórcio</span></label>
-          <label><input type="radio" name="area" value="Outra"><span>Outra</span></label>
-        </div>
-        <div class="msg" id="e-area">Escolha uma opção.</div>
-      </fieldset>
+      <div class="campo" id="c-area">
+        <select class="entrada sel" id="area" name="nicho" required aria-label="Sua área" aria-describedby="e-area"><option value="" disabled selected>Sua área</option><option>Advocacia</option><option>Contabilidade</option><option>Mentoria</option><option>Consultoria</option><option>Corretora</option><option>BPO financeiro</option><option>Consórcio</option><option>Outra</option></select>
+        <div class="msg" id="e-area">Escolha sua área</div>
+      </div>
       <fieldset class="pergunta p1" id="c-p1" aria-describedby="e-p1">
         <legend>Hoje, você conseguiria investir R$&nbsp;100 por dia em estrutura?</legend>
         <div class="opcoes">
@@ -252,11 +235,11 @@ h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
       </fieldset>
       <button class="enviar" id="enviar" type="submit">AGENDAR HORÁRIO →</button>
       <p class="falha" id="falha" role="alert" hidden>Não foi possível enviar agora. Tente de novo.</p>
-      <p class="priv">Seus dados são usados só para entrar em contato com você.</p>
+      <p class="priv">A Advanx vai falar com você pelo WhatsApp. Seus dados são usados só para esse contato.</p>
     </form>
     <div class="fim" id="fim-p2" hidden tabindex="-1">
       <h2>Obrigado pela sinceridade. Talvez este não seja o momento para o plano completo.</h2>
-      <p>Existe uma solução mais simples para prospectar sem tráfego pago, a partir de R$&nbsp;500 por mês. Você conseguiria?</p>
+      <p>Existe uma solução mais simples para prospectar sem tráfego pago, com parcela de R$&nbsp;500. Você conseguiria?</p>
       <div class="opcoes">
         <button type="button" id="p2-sim">Sim</button>
         <button type="button" id="p2-nao">Não</button>
@@ -264,20 +247,38 @@ h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
       <p class="falha" id="falha2" role="alert" hidden>Não foi possível enviar agora. Tente de novo.</p>
     </div>
     <div class="fim" id="fim-sim" hidden tabindex="-1">
-      <h2>Escolha o horário da sua reunião</h2>
-      <div class="dias" id="dias"></div>
+      <h2 id="ag-tit">Escolha o horário da sua reunião</h2>
+      <div class="dias" id="dias" aria-live="polite"></div>
+      <button class="enviar" id="marcar" type="button" hidden>CONFIRMAR HORÁRIO →</button>
+      <p class="falha" id="falha3" role="alert" hidden></p>
     </div>
     <div class="fim" id="fim-nao" hidden tabindex="-1">
-      <h2>Tudo bem, e obrigado pelo seu tempo. Quando fizer sentido para você, será um prazer conversar.</h2>
+      <h2 id="ret-tit">Tudo bem, e obrigado pelo seu tempo.</h2>
+      <div id="ret-box">
+        <p>Quando você acha que conseguiria? Posso retornar quando você conseguir?</p>
+        <div class="opcoes" id="ret-op">
+          <button type="button" data-v="Em 1 mês">Em 1 mês</button>
+          <button type="button" data-v="Em 3 meses">Em 3 meses</button>
+          <button type="button" data-v="Em 6 meses">Em 6 meses</button>
+          <button type="button" data-v="Não precisa retornar">Não precisa</button>
+        </div>
+        <p class="falha" id="falha4" role="alert" hidden>Não foi possível enviar agora. Tente de novo.</p>
+      </div>
     </div>
   </section>
 
-  <section class="sims entra d2" aria-label="Simulação de conversa">
-    <div class="abas" role="tablist" id="abas"></div>
-    <div role="tabpanel" id="painel" tabindex="0">
-      <span class="selo">Simulação</span>
-      <div class="conversa" id="conversa"></div>
-    </div>
+  <section class="simul entra d2" id="simul" aria-labelledby="sim-t">
+    <span class="selo">Simulação</span>
+    <h2 id="sim-t">Quanto R$&nbsp;100 por dia podem virar em 37 dias</h2>
+    <div class="campo"><select class="entrada sel" id="s-area" required aria-label="Sua área (simulação)"><option value="" disabled selected>Sua área</option><option>Advocacia</option><option>Contabilidade</option><option>Mentoria</option><option>Consultoria</option><option>Corretora</option><option>BPO financeiro</option><option>Consórcio</option><option>Outra</option></select></div>
+    <div class="campo"><input class="entrada" id="s-valor" type="text" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="Valor de um contrato (R$)" aria-label="Valor de um contrato (R$)" aria-describedby="s-fat"></div>
+    <dl class="conta">
+      <div><dt>Investimento</dt><dd>R$&nbsp;100 por dia x 37 dias = R$&nbsp;3.700</dd></div>
+      <div><dt>Reuniões realizadas</dt><dd>cerca de 24</dd></div>
+      <div><dt>Contratos fechados</dt><dd>6 a 8</dd></div>
+      <div class="total"><dt>Faturamento simulado</dt><dd id="s-fat" class="vazio" aria-live="polite">Digite o valor de um contrato</dd></div>
+    </dl>
+    <p class="nota">Conta feita com R$&nbsp;150 por reunião realizada e 25% a 35% de fechamento. É uma simulação, não é garantia de faturamento. O valor do serviço não está incluído.</p>
   </section>
   </div>
 </main>
@@ -312,7 +313,7 @@ var ultimo=''; // último valor aceito: dígito além do tamanho do país não e
 function poeFone(d,p){var f=$('fone');if(d.length>max(p)){f.value=d;ruim('c-fone')}else{f.value=formata(d,p);limpa('c-fone')}ultimo=f.value}
 
 function escolhe(p,foco){pais=p;$('pais-img').src='a/flags/'+p[0]+'.png';$('pais-ddi').textContent='+'+p[2];$('pais').setAttribute('aria-label','País: '+p[1]+' +'+p[2]);
-  $('fone').placeholder=p[3];poeFone(normaliza(digitos(),p),p);fecha();if(foco)$('fone').focus()}
+  var rf=p[0]==='br'?'Seu WhatsApp com DDD':'Seu WhatsApp';$('fone').placeholder=rf;$('fone').setAttribute('aria-label',rf);poeFone(normaliza(digitos(),p),p);fecha();if(foco)$('fone').focus()}
 function lista(){var q=sem($('busca').value.trim().replace(/^\+/,'')),ul=$('paises');ul.textContent='';
   var r=P.filter(function(p){return !q||sem(p[1]).indexOf(q)>-1||p[2].indexOf(q)===0||p[0]===q});
   if(!r.length){var v=document.createElement('li');v.className='vazio';v.textContent='Nenhum país encontrado';ul.appendChild(v)}
@@ -363,40 +364,41 @@ $('email').addEventListener('keydown',function(e){var it=$('sug').querySelectorA
 
 $('nome').addEventListener('input',function(){limpa('c-nome')});
 [].forEach.call(document.querySelectorAll('input[name=p1]'),function(r){r.addEventListener('change',function(){limpa('c-p1')})});
-[].forEach.call(document.querySelectorAll('input[name=area]'),function(r){r.addEventListener('change',function(){limpa('c-area');if(SIM[r.value])abre_sim(r.value,true)})});
+$('area').addEventListener('change',function(){limpa('c-area');if(!simMexeu){$('s-area').value=this.value;simula()}});
 $('nome').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('fone').focus()}});
 $('fone').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('email').focus()}});
 
-function inv(id,v){[].forEach.call($(id).querySelectorAll('input:not(#busca)'),function(i){v?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid')})}
+function inv(id,v){[].forEach.call($(id).querySelectorAll('input:not(#busca),select'),function(i){v?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid')})}
 function limpa(id){$(id).classList.remove('ruim');inv(id,false)}
 function ruim(id){$(id).classList.add('ruim');inv(id,true)}
 function valida(){var ok=true,primeiro=null;
   var nm=$('nome').value.trim().replace(/\s+/g,' ');if(!/^\S{2,}( \S+)+$/.test(nm)||/\d/.test(nm)){ruim('c-nome');ok=false;primeiro=primeiro||$('nome')}
   if(!foneOk()){ruim('c-fone');ok=false;primeiro=primeiro||$('fone')}
   var em=$('email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){ruim('c-email');ok=false;primeiro=primeiro||$('email')}
-  if(!document.querySelector('input[name=area]:checked')){ruim('c-area');ok=false;primeiro=primeiro||document.querySelector('input[name=area]')}
+  if(!$('area').value){ruim('c-area');ok=false;primeiro=primeiro||$('area')}
   if(!document.querySelector('input[name=p1]:checked')){ruim('c-p1');ok=false;primeiro=primeiro||document.querySelector('input[name=p1]')}
   if(primeiro)primeiro.focus();return ok}
 
-var ENVIO=''; // receptor de leads: definir na instalação (a prévia não envia)
+var ENVIO='https://cs.advanx.com.br/api/implementacao-ia/tese37/'; // receptor do pacote p30 r3 (sem instalar); a prévia nunca chama
 function utm(){var q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){var v=q.get(k);if(v)o[k]=v.slice(0,200)});return o}
-function envia(d){if(window.PREVIA){window.__envios=(window.__envios||[]).concat([d]);return Promise.resolve({ok:true,previa:true})}
-  if(!ENVIO)return Promise.reject(new Error('sem receptor'));
-  var c=new AbortController(),t=setTimeout(function(){c.abort()},15000);
-  return fetch(ENVIO,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:c.signal,keepalive:true})
-    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.ok!==true)throw new Error('http '+r.status);return j})})
+// rota 'lead' (POST, submission_id no corpo), 'slots' (GET) e 'book' (POST): a sessão é o sid. Prévia: só registra em window.__envios.
+function api(rota,d){if(window.PREVIA){window.__envios=(window.__envios||[]).concat([Object.assign({rota:rota},d||{})]);return Promise.resolve({ok:true,previa:true})}
+  var c=new AbortController(),t=setTimeout(function(){c.abort()},20000),h=d?{'Content-Type':'application/json'}:{'Authorization':'Bearer '+sid};
+  return fetch(ENVIO+rota,{method:d?'POST':'GET',headers:h,body:d?JSON.stringify(d):undefined,signal:c.signal})
+    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.ok!==true){var e=new Error('http '+r.status);e.status=r.status;e.msg=typeof j.message==='string'?j.message:'';throw e}return j})})
     .finally(function(){clearTimeout(t)})}
+function envia(d){return api('lead',d)}
 
-var OF_T37='Tese 37',OF_500='R$ 500 por mês sem anúncios',dados=null;
+var OF_T37='Tese 37',OF_500='Parcela de R$ 500 sem anúncios',dados=null;
 function push(ev){window.dataLayer.push({event:ev,form_name:'tese37',event_id:sid+':'+ev+':v1'})}
-function mostra(id){['f','fim-p2','fim-sim','fim-nao'].forEach(function(x){$(x).hidden=x!==id});if(id==='fim-sim')agenda();var el=$(id);el.focus({preventScroll:true});
+function mostra(id){['f','fim-p2','fim-sim','fim-nao'].forEach(function(x){$(x).hidden=x!==id});$('simul').hidden=!(dados&&dados.oferta===OF_T37);if(id==='fim-sim')agenda();var el=$(id);el.focus({preventScroll:true});
   $('form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 // 1º envio cria o lead; as respostas seguintes atualizam o mesmo lead (mesmo submission_id)
 $('f').addEventListener('submit',function(e){e.preventDefault();if(enviando)return;$('falha').hidden=true;if(!valida())return;
   enviando=true;$('enviar').disabled=true;
   var p1=document.querySelector('input[name=p1]:checked').value;
   dados={submission_id:sid,etapa:'dados',nome:$('nome').value.trim().replace(/\s+/g,' '),telefone:'+'+pais[2]+digitos(),pais:pais[0],email:$('email').value.trim().toLowerCase(),
-    area:document.querySelector('input[name=area]:checked').value,respostas:{p1:p1},oferta:p1==='sim'?OF_T37:'',form_name:'tese37',pagina:location.pathname,utm:utm()};
+    nicho:$('area').value,respostas:{p1:p1},oferta:p1==='sim'?OF_T37:'',form_name:'tese37',pagina:location.pathname,utm:utm()};
   envia(dados).then(function(r){
     var ja=null;try{ja=sessionStorage.getItem('t37-lead');sessionStorage.setItem('t37-lead',sid)}catch(_){} // sem storage não vira falha com o lead já gravado
     if(!r.previa&&ja!==sid){window.dataLayer.push({event:'generate_lead',form_name:'tese37',event_id:sid+':lead:v1'});if(p1==='sim')push('lead_qualificado')}
@@ -409,44 +411,53 @@ function p2(resp){if(enviando)return;enviando=true;$('falha2').hidden=true;$('p2
 $('p2-sim').addEventListener('click',function(){p2('sim')});
 $('p2-nao').addEventListener('click',function(){p2('nao')});
 
-// atalho: na prévia os horários são só a próxima tela (sem agenda real); na instalação vêm do receptor
-function agenda(){var box=$('dias'),dt=new Date(),n=0,fmt=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long'});box.textContent='';
+// Agenda: horários reais do receptor (Cal.com, evento da ligação). Prévia: 3 dias úteis de tela, nada marcado.
+var FUSO='America/Sao_Paulo',escolha=null,marcado=false;
+var fmtDia=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:FUSO}),fmtHora=new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:FUSO});
+function cap(x){return x.charAt(0).toUpperCase()+x.slice(1)} // só a 1ª letra: "Segunda-feira, 28 de dezembro"
+function exemplo(){var out=[],dt=new Date(),n=0;
   while(n<3){dt.setDate(dt.getDate()+1);if(dt.getDay()===0||dt.getDay()===6)continue;n++;
-    var dia=document.createElement('div');dia.className='dia';var b=document.createElement('b');b.textContent=fmt.format(dt);var h=document.createElement('div');h.className='horas';
-    ['10:00','14:00','16:30'].forEach(function(x){var bt=document.createElement('button');bt.type='button';bt.textContent=x;bt.setAttribute('aria-pressed','false');
-      bt.addEventListener('click',function(){[].forEach.call(box.querySelectorAll('button'),function(o){o.setAttribute('aria-pressed','false')});bt.setAttribute('aria-pressed','true')});h.appendChild(bt)});
-    dia.append(b,h);box.appendChild(dia)}}
+    [[10,0],[14,0],[16,30]].forEach(function(h){var x=new Date(dt);x.setHours(h[0],h[1],0,0);out.push({start:x.toISOString()})})}
+  return {slots:out}}
+function aviso3(t){var f=$('falha3');f.textContent=t;f.hidden=false}
+function semAgenda(){$('dias').textContent='';$('marcar').hidden=true;aviso3('Não conseguimos abrir a agenda agora. A gente fala com você pelo WhatsApp para combinar o horário.')}
+function agenda(){if(marcado)return;var box=$('dias');box.textContent='Carregando horários…';$('marcar').hidden=true;$('falha3').hidden=true;escolha=null;
+  (window.PREVIA?Promise.resolve(exemplo()):api('slots')).then(function(r){var dias={},ordem=[];
+    (r.slots||[]).forEach(function(x){var k=cap(fmtDia.format(new Date(x.start)));if(!dias[k]){dias[k]=[];ordem.push(k)}dias[k].push(x.start)});
+    box.textContent='';if(!ordem.length)return semAgenda();
+    ordem.forEach(function(k){var dia=document.createElement('div');dia.className='dia';var b=document.createElement('b');b.textContent=k;var h=document.createElement('div');h.className='horas';
+      dias[k].forEach(function(st){var bt=document.createElement('button');bt.type='button';bt.textContent=fmtHora.format(new Date(st));bt.setAttribute('aria-pressed','false');
+        bt.addEventListener('click',function(){[].forEach.call(box.querySelectorAll('button'),function(o){o.setAttribute('aria-pressed','false')});bt.setAttribute('aria-pressed','true');escolha=st;$('marcar').hidden=false});h.appendChild(bt)});
+      dia.append(b,h);box.appendChild(dia)})}).catch(semAgenda)}
+$('marcar').addEventListener('click',function(){if(enviando||!escolha)return;enviando=true;$('marcar').disabled=true;$('falha3').hidden=true;
+  api('book',{submission_id:sid,start:escolha}).then(function(r){marcado=true;var q=new Date(r.start||escolha);
+    $('ag-tit').textContent='Reunião marcada para '+fmtDia.format(q)+', às '+fmtHora.format(q)+'.';
+    var p=document.createElement('p');p.textContent='O convite com o link chega no seu e-mail. Até lá!';$('dias').textContent='';$('dias').appendChild(p);$('marcar').hidden=true;$('fim-sim').focus({preventScroll:true})})
+    .catch(function(e){if(e.status===409&&/ocupado/.test(e.msg)){agenda();aviso3(e.msg)}else aviso3(e.msg||'Não foi possível confirmar agora. Tente de novo.')})
+    .finally(function(){enviando=false;$('marcar').disabled=false})});
+
+// "Ainda não": pergunta quando a pessoa consegue e se pode retornar; a resposta vai ao mesmo lead (etapa retorno)
+[].forEach.call($('ret-op').querySelectorAll('button'),function(b){b.addEventListener('click',function(){retorno(b.getAttribute('data-v'))})});
+function retorno(v){if(enviando)return;enviando=true;$('falha4').hidden=true;var bs=$('ret-op').querySelectorAll('button');[].forEach.call(bs,function(x){x.disabled=true});
+  var d=Object.assign({},dados,{etapa:'retorno',respostas:Object.assign({},dados.respostas,{retorno:v})});
+  envia(d).then(function(){dados=d;$('ret-box').hidden=true;$('ret-tit').textContent=v==='Não precisa retornar'?'Combinado. Obrigado pelo seu tempo.':'Combinado, retorno '+v.replace('Em','em')+'. Obrigado pelo seu tempo.';$('fim-nao').focus({preventScroll:true})})
+    .catch(function(){$('falha4').hidden=false}).finally(function(){enviando=false;[].forEach.call(bs,function(x){x.disabled=false})})}
 
 // faixa de logos: lista duplicada (cópia escondida do leitor de tela) = volta sem salto; toque pausa
 var tr=document.querySelector('.trilho'),orig=tr.querySelector('.logos'),cp=orig.cloneNode(true);cp.setAttribute('aria-hidden','true');
 [].forEach.call(cp.querySelectorAll('li'),function(li){li.removeAttribute('role');li.removeAttribute('aria-label')});tr.appendChild(cp);
-var fx=$('faixa');fx.addEventListener('pointerdown',function(){fx.classList.add('para')});
-['pointerup','pointercancel','pointerleave'].forEach(function(ev){fx.addEventListener(ev,function(){fx.classList.remove('para')})});
 function escala(){var k=matchMedia('(max-width:900px)').matches?.8:1;document.documentElement.style.setProperty('--k',k)}escala();addEventListener('resize',escala);
 
-// simulações por área (copy v6); abre na área marcada no formulário
-var C='c',S='s';
-var SIM={
-'Advocacia':[[C,'Boa noite. Fui desligado do trabalho e fiquei com dúvida sobre as verbas. Vocês atendem isso?'],[S,'Boa noite! O escritório atende casos trabalhistas. Posso saber quando foi o desligamento?'],[C,'Foi no mês passado.'],[S,'Obrigada. Para a análise do caso, há horário quinta às 10h ou sexta às 15h. Algum deles fica bom?'],[C,'Quinta às 10h.'],[S,'Reunião marcada para quinta às 10h. Se tiver os documentos da rescisão, eles ajudam na conversa.']],
-'Contabilidade':[[C,'Oi, quero trocar de contador. Como funciona?'],[S,'Oi! Para entender: qual é o ramo da empresa e o regime de impostos hoje?'],[C,'Comércio, no Simples.'],[S,'Certo. Tenho quarta às 14h ou quinta às 9h. Qual fica melhor?'],[C,'Quarta às 14h.'],[S,'Reunião marcada para quarta às 14h.']],
-'Mentoria':[[C,'Vi a mentoria e queria saber se serve para mim.'],[S,'Que bom ter você aqui. Em que fase está o seu negócio hoje?'],[C,'Já vendo, mas dependo de indicação.'],[S,'E o que você quer mudar primeiro?'],[C,'Ter cliente chegando com mais constância.'],[S,'Vale uma conversa. Terça às 11h fica bom? Se sim, já deixo marcado.']],
-'Consultoria':[[C,'Preciso de ajuda para organizar os processos da empresa.'],[S,'Posso ajudar com o agendamento. Qual área está mais travada hoje?'],[C,'O comercial.'],[S,'Entendi. Há horário segunda às 9h ou terça às 16h. Qual prefere?'],[C,'Segunda às 9h.'],[S,'Sua reunião ficou marcada para segunda às 9h.']],
-'Corretora':[[C,'Quero fazer um seguro para o meu carro.'],[S,'Claro! Qual é o modelo e o ano do carro?'],[C,'Um sedã 2022.'],[S,'O corretor pode falar com você amanhã às 11h ou às 16h. Qual fica bom?'],[C,'Às 16h.'],[S,'Marcado para amanhã às 16h, já com essas informações.']],
-'BPO financeiro':[[C,'Vocês cuidam do contas a pagar e receber?'],[S,'Cuidamos, sim. Como o financeiro é feito hoje aí?'],[C,'Eu mesmo faço, numa planilha.'],[S,'Entendi. Temos quinta às 17h ou sexta às 10h. Qual fica melhor?'],[C,'Quinta às 17h.'],[S,'Reunião marcada para quinta às 17h.']],
-'Consórcio':[[C,'Queria entender o consórcio de imóvel.'],[S,'Claro! Qual valor de crédito você tem em mente?'],[C,'Em torno de 300 mil.'],[S,'O consultor explica as opções na sexta às 10h ou às 15h. Qual prefere?'],[C,'Às 10h.'],[S,'Anotado. Sua reunião está marcada para sexta às 10h.']]};
-var abas=$('abas'),nomes=Object.keys(SIM);
-nomes.forEach(function(n,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='aba-'+i;b.setAttribute('aria-controls','painel');b.textContent=n;
-  b.addEventListener('click',function(){abre_sim(n,true)});abas.appendChild(b)});
-abas.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var bs=[].slice.call(abas.children),i=bs.indexOf(document.activeElement);if(i<0)return;
-  e.preventDefault();var n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.focus();n.click()});
-function abre_sim(n,anima){var box=$('conversa');box.textContent='';box.classList.remove('troca');
-  [].forEach.call(abas.children,function(b){var on=b.textContent===n;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
-    if(on){$('painel').setAttribute('aria-labelledby',b.id);var l=b.offsetLeft-abas.offsetLeft-8;abas.scrollTo({left:l,behavior:'auto'})}});
-  var antes='';SIM[n].forEach(function(m){var d=document.createElement('div');d.className='balao '+(m[0]===S?'eu':'ele');
-    if(m[0]!==antes){var q=document.createElement('small');q.textContent=m[0]===S?'Secretária':'Cliente';d.appendChild(q)}antes=m[0];
-    d.appendChild(document.createTextNode(m[1]));box.appendChild(d)});
-  if(anima){void box.offsetWidth;box.classList.add('troca')}}
-abre_sim(nomes[0],false);
+// simulação (copy v7): R$ 3.700 / R$ 150 por reunião = 24 reuniões; 25% a 35% fecham = 6 a 8 contratos
+var ROT={'Advocacia':'Valor de um contrato de honorários (R$)','Contabilidade':'Valor de um contrato contábil (R$)','Mentoria':'Valor de uma mentoria vendida (R$)',
+'Consultoria':'Valor de um projeto de consultoria (R$)','Corretora':'Quanto um contrato rende para você (R$)','BPO financeiro':'Valor de um contrato de BPO (R$)',
+'Consórcio':'Quanto uma cota vendida rende para você (R$)','Outra':'Valor de um contrato (R$)'},simMexeu=false;
+var brl=function(n){return 'R$\u00a0'+n.toLocaleString('pt-BR')};
+function simula(){var a=$('s-area').value,v=$('s-valor'),n=parseInt(v.value.replace(/\D/g,''),10)||0,f=$('s-fat');
+  v.placeholder=ROT[a]||ROT.Outra;v.setAttribute('aria-label',v.placeholder);
+  if(n>0){f.classList.remove('vazio');f.textContent=brl(6*n)+' a '+brl(8*n)}else{f.classList.add('vazio');f.textContent='Digite o valor de um contrato'}}
+$('s-area').addEventListener('change',function(){simMexeu=true;simula()});
+$('s-valor').addEventListener('input',function(){var d=this.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,9);this.value=d?Number(d).toLocaleString('pt-BR'):'';simula()});
 })();
 </script>
 </body>
