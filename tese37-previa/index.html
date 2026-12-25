@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2b1a12">
 <meta name="robots" content="noindex,nofollow">
-<meta name="robots" content="noindex,nofollow">
-<title>6 a 12 contratos novos em até 37 dias | Rafael Valente</title>
-<meta name="description" content="Meta inicial: 6&nbsp;a&nbsp;12 contratos novos em até 37 dias. Não atingiu a meta? Não paga a nossa parte.">
+<title>6 a 12 novos clientes em até 37 dias | Rafael Valente</title>
+<meta name="description" content="Vou criar o plano para você fechar 6 a 12 novos clientes em até 37 dias. Não bateu a meta? Não paga a nossa parte!">
 <link rel="preload" href="a/Gloock-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="a/Figtree-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* Prévia (rota com -previa ou arquivo local): sem GTM, sem envio, sem evento. */
 window.PREVIA = /-previa\//.test(location.pathname) || location.protocol === 'file:';
+/* Versão clara: ?tema=claro (mesmo código, paleta invertida). */
+if (/[?&]tema=claro\b/.test(location.search)) { document.documentElement.setAttribute('data-tema','claro'); document.querySelector('meta[name=theme-color]').setAttribute('content','#f1e6d2'); }
 window.dataLayer = window.dataLayer || [];
 if (!window.PREVIA) {
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KXPZNRHK');
@@ -25,124 +26,183 @@ if (!window.PREVIA) {
 @font-face{font-family:"La Belle Aurore";src:url(a/LaBelleAurore-400.woff2) format("woff2");font-display:swap}
 :root{
   --choc:#2b1a12;--choc-claro:#4a2b18;--choc-fundo:#170d08;--ocre:#c8923e;--creme:#f1e6d2;
-  --creme-70:rgba(241,230,210,.72);--creme-50:rgba(241,230,210,.5);--creme-20:rgba(241,230,210,.2);--creme-10:rgba(241,230,210,.1);
-  --erro:#c8923e;
+  --tx:#f1e6d2;--tx-70:rgba(241,230,210,.72);--tx-50:rgba(241,230,210,.5);--tx-20:rgba(241,230,210,.2);--tx-10:rgba(241,230,210,.1);
+  --destaque:#c8923e;--erro:#c8923e;--fundo:#170d08;
+  --ceu:radial-gradient(120% 90% at 70% 35%,#4a2b18 0%,#2b1a12 48%,#170d08 100%);
+  --cartao:rgba(23,13,8,.55);--sombra:rgba(23,13,8,.45);--campo:rgba(43,26,18,.75);--pop:#170d08;
+  --botao:#f1e6d2;--botao-tx:#2b1a12;--balao-eu:#4a2b18;--balao-eu-tx:#f1e6d2;
   --ease:cubic-bezier(.16,1,.3,1);
 }
+/* versão clara: mesma paleta Valente invertida; ocre não passa contraste em creme, o destaque vira choc-claro */
+[data-tema=claro]{
+  --tx:#2b1a12;--tx-70:rgba(43,26,18,.78);--tx-50:rgba(43,26,18,.62);--tx-20:rgba(43,26,18,.22);--tx-10:rgba(43,26,18,.08);
+  --destaque:#4a2b18;--erro:#4a2b18;--fundo:#f1e6d2;
+  --ceu:linear-gradient(#f1e6d2,#f1e6d2);
+  --cartao:rgba(241,230,210,.7);--sombra:rgba(43,26,18,.12);--campo:rgba(241,230,210,.9);--pop:#f1e6d2;
+  --botao:#2b1a12;--botao-tx:#f1e6d2;--balao-eu:#2b1a12;--balao-eu-tx:#f1e6d2;
+}
+[data-tema=claro] .msg{font-weight:600}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--choc-fundo)}
-body{margin:0;min-height:100dvh;color:var(--creme);font:400 16px/1.5 Figtree,system-ui,sans-serif;
-  background:url(a/reboco.webp) 0 0/600px 600px,radial-gradient(120% 90% at 70% 35%,#4a2b18 0%,#2b1a12 48%,#170d08 100%) fixed;
+html{-webkit-text-size-adjust:100%;background:var(--fundo)}
+body{margin:0;min-height:100dvh;color:var(--tx);font:400 16px/1.5 Figtree,system-ui,sans-serif;
+  background:url(a/reboco.webp) 0 0/600px 600px,var(--ceu) 0 0/100% 100% no-repeat;background-color:var(--fundo);
   background-blend-mode:soft-light,normal;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
 button{touch-action:manipulation;cursor:pointer}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-main{width:min(1240px,100% - 40px);margin:0 auto;min-height:100dvh;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;padding:40px 0}
-.assina{font:400 30px/1 "La Belle Aurore",cursive;color:var(--creme);position:relative;display:inline-block;margin-bottom:28px}
-.assina:after{content:"";position:absolute;left:18px;right:-26px;bottom:-4px;height:2px;background:var(--creme);opacity:.55;transform:rotate(-1.5deg)}
-h1{font:400 min(54px,3.75vw)/1.08 Gloock,Georgia,serif;margin:0 0 22px;letter-spacing:-.01em;text-wrap:balance}
-h1 .l2{display:block;color:var(--ocre);margin-top:.28em}
-.apoio{font-size:19px;line-height:1.55;color:var(--creme-70);margin:0 0 14px;max-width:34em}
-.publico{font-size:15px;color:var(--creme-50);margin:0;max-width:38em}
-.players{margin-top:44px}
-.players p{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--creme-50);margin:0 0 16px}
-.logos{display:flex;flex-wrap:wrap;align-items:center;gap:22px 34px;list-style:none;margin:0;padding:0}
-.logos li{height:26px;background:var(--creme);opacity:.62;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+main{width:min(1240px,100% - 40px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start;padding:56px 0 64px}
+.esq,.dir,.esq>*,.dir>*{min-width:0}
+.dir{display:grid;gap:22px}
+.assina{font:400 30px/1 "La Belle Aurore",cursive;color:var(--tx);position:relative;display:inline-block;margin-bottom:28px;justify-self:start}
+.assina:after{content:"";position:absolute;left:18px;right:-26px;bottom:-4px;height:2px;background:var(--tx);opacity:.55;transform:rotate(-1.5deg)}
+h1{font:400 min(50px,3.5vw)/1.1 Gloock,Georgia,serif;margin:0 0 22px;letter-spacing:-.01em;text-wrap:balance}
+h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
+.apoio{font-size:18px;line-height:1.55;color:var(--tx-70);margin:0 0 26px;max-width:34em}
+.metodo{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:p}
+.metodo li{border-top:1px solid var(--tx-20);padding-top:14px;counter-increment:p}
+.metodo b{display:block;font:400 21px/1.2 Gloock,Georgia,serif;margin-bottom:6px}
+.metodo b:before{content:counter(p) ". ";color:var(--destaque)}
+.metodo span{font-size:14.5px;line-height:1.5;color:var(--tx-70)}
+.publico{font-size:15px;color:var(--tx-50);margin:0;max-width:38em}
+.players{margin-top:40px;min-width:0}
+.players p{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-50);margin:0 0 16px}
+.faixa{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#2b1a12 9%,#2b1a12 91%,transparent);mask:linear-gradient(90deg,transparent,#2b1a12 9%,#2b1a12 91%,transparent);outline:none}
+.faixa:focus-visible{outline:2px solid var(--destaque);outline-offset:4px}
+.trilho{display:flex;width:max-content;animation:rola 42s linear infinite}
+.faixa:hover .trilho,.faixa:focus-within .trilho,.faixa.para .trilho{animation-play-state:paused}
+@keyframes rola{to{transform:translateX(-50%)}}
+.logos{display:flex;align-items:center;list-style:none;margin:0;padding:0}
+.logos li{flex:none;height:26px;margin-right:46px;background:var(--tx);opacity:.66;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 
-.cartao{background:rgba(23,13,8,.55);border:1px solid var(--creme-10);border-radius:22px;padding:30px;box-shadow:0 30px 60px rgba(23,13,8,.45);backdrop-filter:blur(6px)}
+.cartao{background:var(--cartao);border:1px solid var(--tx-10);border-radius:22px;padding:30px;box-shadow:0 30px 60px var(--sombra);backdrop-filter:blur(6px)}
 .campo{position:relative;margin-bottom:14px}
-.campo label,.pergunta legend{display:block;font-size:14px;font-weight:600;margin:0 0 6px;color:var(--creme)}
-.entrada{width:100%;height:52px;border-radius:14px;border:1px solid var(--creme-20);background:rgba(43,26,18,.75);padding:0 16px;font-size:16px;outline:none;transition:border-color .16s var(--ease)}
-.entrada::placeholder{color:var(--creme-50);opacity:1}
-.entrada:focus{border-color:var(--ocre)}
+.campo label,.pergunta legend{display:block;font-size:14px;font-weight:600;margin:0 0 6px;color:var(--tx)}
+.entrada{width:100%;height:52px;border-radius:14px;border:1px solid var(--tx-20);background:var(--campo);padding:0 16px;font-size:16px;outline:none;transition:border-color .16s var(--ease)}
+.entrada::placeholder{color:var(--tx-50);opacity:1}
+.entrada:focus{border-color:var(--destaque)}
 .campo.ruim .entrada,.campo.ruim .fone{border-color:var(--erro)}
 .msg{display:none;font-size:13px;color:var(--erro);margin-top:5px}
-.ruim .msg{display:block}
+.ruim>.msg{display:block}
 
-.fone{display:flex;height:52px;border-radius:14px;border:1px solid var(--creme-20);background:rgba(43,26,18,.75);transition:border-color .16s var(--ease)}
-.fone:focus-within{border-color:var(--ocre)}
+.fone{display:flex;height:52px;border-radius:14px;border:1px solid var(--tx-20);background:var(--campo);transition:border-color .16s var(--ease)}
+.fone:focus-within{border-color:var(--destaque)}
 .fone .entrada{border:0;background:transparent;height:50px;padding-left:10px}
-.pais{display:flex;align-items:center;gap:7px;padding:0 10px 0 14px;border:0;background:transparent;border-right:1px solid var(--creme-20);border-radius:14px 0 0 14px;font-size:15px;white-space:nowrap}
+.pais{display:flex;align-items:center;gap:7px;padding:0 10px 0 14px;border:0;background:transparent;border-right:1px solid var(--tx-20);border-radius:14px 0 0 14px;font-size:15px;white-space:nowrap}
 .pais img{width:22px;height:15px;border-radius:2px;object-fit:cover}
-.pais:after{content:"";width:7px;height:7px;border-right:1.5px solid var(--creme-50);border-bottom:1.5px solid var(--creme-50);transform:translateY(-2px) rotate(45deg);margin-left:2px}
-.pop{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);background:var(--choc-fundo);border:1px solid var(--creme-20);border-radius:14px;box-shadow:0 20px 40px rgba(23,13,8,.6);overflow:hidden}
-.pop .entrada{border:0;border-bottom:1px solid var(--creme-10);border-radius:0;background:transparent;height:48px}
+.pais:after{content:"";width:7px;height:7px;border-right:1.5px solid var(--tx-50);border-bottom:1.5px solid var(--tx-50);transform:translateY(-2px) rotate(45deg);margin-left:2px}
+.pop{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);background:var(--pop);border:1px solid var(--tx-20);border-radius:14px;box-shadow:0 20px 40px var(--sombra);overflow:hidden}
+.pop .entrada{border:0;border-bottom:1px solid var(--tx-10);border-radius:0;background:transparent;height:48px}
 .lista{list-style:none;margin:0;padding:6px;max-height:248px;overflow:auto;overscroll-behavior:contain}
 .lista li{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;cursor:pointer;font-size:15px}
 .lista li img{width:22px;height:15px;border-radius:2px;object-fit:cover}
-.lista li span{margin-left:auto;color:var(--creme-50)}
-.lista li[aria-selected=true],.lista li:hover{background:var(--creme-10)}
-.lista .vazio{color:var(--creme-50);cursor:default}
+.lista li span{margin-left:auto;color:var(--tx-50)}
+.lista li[aria-selected=true],.lista li:hover{background:var(--tx-10)}
+.lista .vazio{color:var(--tx-50);cursor:default}
 
-.pergunta{border:0;padding:0;margin:6px 0 18px}
-.pergunta legend{font-weight:400;font-size:15px;line-height:1.45;margin-bottom:10px}
+.pergunta{border:0;padding:0;margin:4px 0 16px;min-width:0}
+.pergunta legend{padding:0}
+.pergunta.p1 legend{font-weight:400;font-size:15.5px;line-height:1.45;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label,.opcoes label,.opcoes button{position:relative;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid var(--tx-20);background:transparent;font-weight:600;cursor:pointer;transition:background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease)}
+.chips label{height:40px;padding:0 14px;font-size:14px}
 .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opcoes label{position:relative;display:flex;align-items:center;justify-content:center;height:48px;border-radius:999px;border:1px solid var(--creme-20);font-size:15px;font-weight:600;cursor:pointer;transition:background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease)}
-.opcoes input{position:absolute;opacity:0;pointer-events:none}
-.opcoes input:checked+span{color:var(--choc)}
-.opcoes label:has(input:checked){background:var(--creme);border-color:var(--creme)}
-.opcoes label:has(input:focus-visible){outline:2px solid var(--ocre);outline-offset:2px}
-.pergunta.ruim .opcoes label{border-color:var(--erro)}
+.opcoes label,.opcoes button{height:48px;font-size:15px;width:100%}
+.chips input,.opcoes input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked),.opcoes label:has(input:checked){background:var(--botao);border-color:var(--botao);color:var(--botao-tx)}
+.chips label:has(input:focus-visible),.opcoes label:has(input:focus-visible){outline:2px solid var(--destaque);outline-offset:2px}
+.opcoes button:active,.chips label:active{transform:scale(.98)}
+.pergunta.ruim label{border-color:var(--erro)}
 
-.enviar,.barra a{display:flex;align-items:center;justify-content:center;width:100%;height:60px;border:0;border-radius:999px;background:var(--creme);color:var(--choc);font-size:18px;font-weight:600;letter-spacing:.02em;text-decoration:none;transition:transform .16s var(--ease),opacity .16s var(--ease)}
-.enviar:active,.barra a:active{transform:scale(.98)}
-.enviar[disabled]{opacity:.6;cursor:progress}
-.priv{font-size:12.5px;color:var(--creme-50);text-align:center;margin:12px 0 0}
+.enviar{display:flex;align-items:center;justify-content:center;width:100%;height:60px;border:0;border-radius:999px;background:var(--botao);color:var(--botao-tx);font-size:18px;font-weight:600;letter-spacing:.02em;transition:transform .16s var(--ease),opacity .16s var(--ease)}
+.enviar:active{transform:scale(.98)}
+.enviar[disabled],.opcoes button[disabled]{opacity:.6;cursor:progress}
+.priv{font-size:12.5px;color:var(--tx-50);text-align:center;margin:12px 0 0}
 .falha{font-size:14px;color:var(--erro);text-align:center;margin:10px 0 0}
 
-.fim h2{font:400 30px/1.15 Gloock,Georgia,serif;margin:0 0 18px}
-.fim p{color:var(--creme-70);margin:0}
+.fim h2{font:400 28px/1.18 Gloock,Georgia,serif;margin:0 0 18px;text-wrap:balance}
+.fim p{color:var(--tx-70);margin:0 0 18px}
 .dias{display:grid;gap:14px}
-.dia b{display:block;font-size:14px;font-weight:600;margin-bottom:8px;text-transform:capitalize}
+.dia b{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.dia b:first-letter{text-transform:uppercase}
 .horas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.horas button{height:44px;border-radius:12px;border:1px solid var(--creme-20);background:transparent;font-size:15px}
-.horas button[aria-pressed=true]{background:var(--creme);color:var(--choc);border-color:var(--creme)}
+.horas button{height:44px;border-radius:12px;border:1px solid var(--tx-20);background:transparent;font-size:15px}
+.horas button[aria-pressed=true]{background:var(--botao);color:var(--botao-tx);border-color:var(--botao)}
 
-.barra{display:none}
+.sims{background:var(--cartao);border:1px solid var(--tx-10);border-radius:22px;padding:18px 18px 22px}
+.abas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px 14px;padding:0 4px 2px}
+.abas::-webkit-scrollbar{display:none}
+.abas button{flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--tx-20);background:transparent;font-size:13.5px;font-weight:600;color:var(--tx-70)}
+.abas button[aria-selected=true]{background:var(--botao);border-color:var(--botao);color:var(--botao-tx)}
+.selo{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-50);border:1px solid var(--tx-20);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.conversa{display:flex;flex-direction:column;gap:8px}
+.balao{max-width:84%;padding:9px 13px 10px;border-radius:16px;font-size:14.5px;line-height:1.42}
+.balao small{display:block;font-size:11.5px;font-weight:600;opacity:.7;margin-bottom:2px}
+.balao.ele{align-self:flex-start;background:var(--tx-10);border-bottom-left-radius:5px}
+.balao.eu{align-self:flex-end;background:var(--balao-eu);color:var(--balao-eu-tx);border-bottom-right-radius:5px}
+.conversa.troca .balao{animation:balao .38s var(--ease) both}
+.conversa.troca .balao:nth-child(2){animation-delay:.05s}.conversa.troca .balao:nth-child(3){animation-delay:.1s}.conversa.troca .balao:nth-child(n+4){animation-delay:.15s}
+@keyframes balao{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
 .entra{animation:entra .6s var(--ease) both}
 .entra.d2{animation-delay:.08s}
 @keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.entra{animation:none}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){
+  .entra,.conversa.troca .balao{animation:none}*{transition:none!important}
+  .trilho{animation:none;width:auto}.faixa{-webkit-mask:none;mask:none}
+  .logos{flex-wrap:wrap;gap:18px 0}.logos[aria-hidden]{display:none}
+}
 
 @media (max-width:900px){
-  main{grid-template-columns:1fr;gap:28px;padding:24px 0 112px;align-items:start;min-height:0}
-  .assina{font-size:26px;margin-bottom:20px}
-  h1{font-size:min(8.6vw,40px)}
-  .apoio{font-size:17px}
-  .publico{font-size:14px}
-  .players{margin-top:26px}
+  main{grid-template-columns:minmax(0,1fr);gap:0;padding:24px 0 48px}
+  .esq,.dir{display:contents}
+  .assina{order:1;font-size:26px;margin-bottom:20px}
+  h1{order:2;font-size:min(8.2vw,38px)}
+  .cartao{order:3;padding:22px 18px;border-radius:20px;margin-bottom:22px}
+  .sims{order:4;margin-bottom:34px}
+  .apoio{order:5;font-size:17px}
+  .metodo{order:6;grid-template-columns:1fr;gap:12px}
+  .publico{order:7;font-size:14px}
+  .players{order:8;margin-top:30px}
   .players p{font-size:11.5px;margin-bottom:12px}
-  .logos{gap:16px 24px}
-  .logos li{height:20px}
-  .cartao{padding:22px 18px;border-radius:20px;scroll-margin-top:16px}
-  .barra{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(23,13,8,.96) 55%,rgba(23,13,8,0));transition:opacity .2s var(--ease),transform .2s var(--ease)}
-  .barra.some{opacity:0;transform:translateY(100%);pointer-events:none}
-  .barra a{height:58px;font-size:17px}
+  .logos li{height:21px;margin-right:34px}
 }
 </style>
 </head>
 <body>
 <main>
-  <section class="topo entra" aria-labelledby="titulo">
+  <section class="esq entra" aria-labelledby="titulo">
     <div class="assina" aria-label="Rafael">Rafael</div>
-    <h1 id="titulo">Meta inicial: 6&nbsp;a&nbsp;12 contratos novos em até 37 dias. <span class="l2">Não atingiu a meta? Não paga a nossa parte.</span></h1>
-    <p class="apoio">A IA atende seu potencial cliente no WhatsApp em segundos, qualifica e marca a reunião. Você entra para fechar.</p>
+    <h1 id="titulo">Vou criar o plano para você fechar 6&nbsp;a&nbsp;12 novos clientes em até 37 dias. <span class="l2">Não bateu a meta? Não paga a nossa parte!</span></h1>
+    <p class="apoio">Com o Método Agenda Direta, quem se interessa pelo seu serviço é atendido em segundos no WhatsApp por uma secretária digital que faz as perguntas certas e só então marca a reunião. Você deixa de correr atrás de contato frio e entra na conversa para fechar.</p>
+    <ol class="metodo">
+      <li><b>Atrair</b><span>Montamos a estrutura para chegar até quem precisa do seu serviço.</span></li>
+      <li><b>Qualificar</b><span>A secretária digital responde na hora e entende quem tem interesse de verdade.</span></li>
+      <li><b>Agendar</b><span>A reunião entra na sua agenda. O fechamento é com você.</span></li>
+    </ol>
     <p class="publico">Para advogados, contadores, mentores, consultores, corretoras, BPO financeiro e consórcios.</p>
     <div class="players">
-      <p>com o funil previsível que os maiores players do mercado utilizam</p>
-      <ul class="logos">
-        <li role="img" aria-label="Contabilizei" style="--m:url(a/logos/contabilizei.svg);width:128px"></li>
-        <li role="img" aria-label="Agilize" style="--m:url(a/logos/agilize.svg);width:86px"></li>
-        <li role="img" aria-label="Urbano Vitalino" style="--m:url(a/logos/urbano.svg);width:68px"></li>
-        <li role="img" aria-label="TozziniFreire" style="--m:url(a/logos/tozzini.svg);width:150px"></li>
-        <li role="img" aria-label="Mattos Filho" style="--m:url(a/logos/mattos.svg);width:170px"></li>
-        <li role="img" aria-label="Machado Meyer" style="--m:url(a/logos/machado.svg);width:164px"></li>
-      </ul>
+      <p id="players-t">Grandes nomes das áreas para as quais este plano foi pensado</p>
+      <div class="faixa" id="faixa" tabindex="0" aria-labelledby="players-t">
+        <div class="trilho">
+          <ul class="logos">
+            <li role="img" aria-label="Machado Meyer" style="--m:url(a/logos/machado.svg);width:calc(164px*var(--k,1))"></li>
+            <li role="img" aria-label="Contabilizei" style="--m:url(a/logos/contabilizei.svg);width:calc(128px*var(--k,1))"></li>
+            <li role="img" aria-label="Falconi" style="--m:url(a/logos/falconi.svg);width:calc(100px*var(--k,1))"></li>
+            <li role="img" aria-label="XP" style="--m:url(a/logos/xp.svg);width:calc(30px*var(--k,1))"></li>
+            <li role="img" aria-label="Embracon" style="--m:url(a/logos/embracon.svg);width:calc(52px*var(--k,1))"></li>
+            <li role="img" aria-label="Mattos Filho" style="--m:url(a/logos/mattos.svg);width:calc(170px*var(--k,1))"></li>
+            <li role="img" aria-label="Agilize" style="--m:url(a/logos/agilize.svg);width:calc(86px*var(--k,1))"></li>
+            <li role="img" aria-label="TozziniFreire" style="--m:url(a/logos/tozzini.svg);width:calc(150px*var(--k,1))"></li>
+            <li role="img" aria-label="Urbano Vitalino" style="--m:url(a/logos/urbano.svg);width:calc(68px*var(--k,1))"></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
+  <div class="dir">
   <section class="cartao entra d2" id="form" aria-label="Agendar reunião">
     <form id="f" novalidate>
       <div class="campo" id="c-nome">
@@ -168,29 +228,59 @@ h1 .l2{display:block;color:var(--ocre);margin-top:.28em}
         <ul class="pop lista" id="sug" role="listbox" aria-label="Sugestões de e-mail" hidden></ul>
         <div class="msg" id="e-email">Confira o e-mail.</div>
       </div>
-      <fieldset class="pergunta" id="c-parcela" aria-describedby="e-parcela">
-        <legend>Hoje, você conseguiria investir uma parcela de R$ 500?</legend>
-        <div class="opcoes">
-          <label><input type="radio" name="parcela" value="sim"><span>Sim</span></label>
-          <label><input type="radio" name="parcela" value="ainda_nao"><span>Ainda não</span></label>
+      <fieldset class="pergunta" id="c-area" aria-describedby="e-area">
+        <legend>Sua área</legend>
+        <div class="chips">
+          <label><input type="radio" name="area" value="Advocacia"><span>Advocacia</span></label>
+          <label><input type="radio" name="area" value="Contabilidade"><span>Contabilidade</span></label>
+          <label><input type="radio" name="area" value="Mentoria"><span>Mentoria</span></label>
+          <label><input type="radio" name="area" value="Consultoria"><span>Consultoria</span></label>
+          <label><input type="radio" name="area" value="Corretora"><span>Corretora</span></label>
+          <label><input type="radio" name="area" value="BPO financeiro"><span>BPO financeiro</span></label>
+          <label><input type="radio" name="area" value="Consórcio"><span>Consórcio</span></label>
+          <label><input type="radio" name="area" value="Outra"><span>Outra</span></label>
         </div>
-        <div class="msg" id="e-parcela">Escolha uma opção.</div>
+        <div class="msg" id="e-area">Escolha uma opção.</div>
+      </fieldset>
+      <fieldset class="pergunta p1" id="c-p1" aria-describedby="e-p1">
+        <legend>Hoje, você conseguiria investir R$&nbsp;100 por dia em estrutura?</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="p1" value="sim"><span>Sim</span></label>
+          <label><input type="radio" name="p1" value="nao"><span>Não</span></label>
+        </div>
+        <div class="msg" id="e-p1">Escolha uma opção.</div>
       </fieldset>
       <button class="enviar" id="enviar" type="submit">AGENDAR HORÁRIO →</button>
       <p class="falha" id="falha" role="alert" hidden>Não foi possível enviar agora. Tente de novo.</p>
       <p class="priv">Seus dados são usados só para entrar em contato com você.</p>
     </form>
+    <div class="fim" id="fim-p2" hidden tabindex="-1">
+      <h2>Obrigado pela sinceridade. Talvez este não seja o momento para o plano completo.</h2>
+      <p>Existe uma solução mais simples para prospectar sem tráfego pago, a partir de R$&nbsp;500 por mês. Você conseguiria?</p>
+      <div class="opcoes">
+        <button type="button" id="p2-sim">Sim</button>
+        <button type="button" id="p2-nao">Não</button>
+      </div>
+      <p class="falha" id="falha2" role="alert" hidden>Não foi possível enviar agora. Tente de novo.</p>
+    </div>
     <div class="fim" id="fim-sim" hidden tabindex="-1">
-      <h2>Escolha o horário da sua reunião.</h2>
+      <h2>Escolha o horário da sua reunião</h2>
       <div class="dias" id="dias"></div>
     </div>
     <div class="fim" id="fim-nao" hidden tabindex="-1">
-      <h2>Recebi seus dados.</h2>
-      <p>Quando couber no seu negócio, é só voltar aqui.</p>
+      <h2>Tudo bem, e obrigado pelo seu tempo. Quando fizer sentido para você, será um prazer conversar.</h2>
     </div>
   </section>
+
+  <section class="sims entra d2" aria-label="Simulação de conversa">
+    <div class="abas" role="tablist" id="abas"></div>
+    <div role="tabpanel" id="painel" tabindex="0">
+      <span class="selo">Simulação</span>
+      <div class="conversa" id="conversa"></div>
+    </div>
+  </section>
+  </div>
 </main>
-<div class="barra" id="barra"><a href="#form">AGENDAR HORÁRIO →</a></div>
 
 <script>
 (function(){
@@ -216,9 +306,10 @@ var min=function(p){return p[4]||max(p)};
 function formata(dig,p){var m=p[3],o='',i=0;for(var k=0;k<m.length&&i<dig.length;k++){if(/\d/.test(m[k]))o+=dig[i++];else o+=m[k]}return o}
 function digitos(){return $('fone').value.replace(/\D/g,'')}
 function foneOk(){var d=digitos(),p=pais;if(d.length<min(p)||d.length>max(p))return false;if(p[0]==='br')return /^[1-9][1-9]9\d{8}$/.test(d);if(p[2]==='1')return /^[2-9]/.test(d);return true}
-// Kiara M1: tira o 0 de tronco (menos Itália) e o DDI repetido; número que ainda passa do tamanho fica como está e marcado, nunca cortado
+// tira o 0 de tronco (menos Itália) e o DDI repetido
 function normaliza(d,p){if(p[0]!=='it')d=d.replace(/^0+/,'');if(d.length===max(p)+p[2].length&&d.indexOf(p[2])===0)d=d.slice(p[2].length);return d}
-function poeFone(d,p){var f=$('fone');if(d.length>max(p)){f.value=d;ruim('c-fone')}else{f.value=formata(d,p);limpa('c-fone')}}
+var ultimo=''; // último valor aceito: dígito além do tamanho do país não entra, nem digitado nem colado
+function poeFone(d,p){var f=$('fone');if(d.length>max(p)){f.value=d;ruim('c-fone')}else{f.value=formata(d,p);limpa('c-fone')}ultimo=f.value}
 
 function escolhe(p,foco){pais=p;$('pais-img').src='a/flags/'+p[0]+'.png';$('pais-ddi').textContent='+'+p[2];$('pais').setAttribute('aria-label','País: '+p[1]+' +'+p[2]);
   $('fone').placeholder=p[3];poeFone(normaliza(digitos(),p),p);fecha();if(foco)$('fone').focus()}
@@ -242,13 +333,18 @@ $('busca').addEventListener('keydown',function(e){var it=$('paises').querySelect
   else if(e.key==='Enter'){e.preventDefault();if(it[ativo])escolhe(it[ativo]._p,true)}else if(e.key==='Escape'){fecha();$('pais').focus()}});
 document.addEventListener('click',function(e){if(aberta&&!e.target.closest('#pop,#pais'))fecha();if(!e.target.closest('#c-email'))fechaSug()});
 
-$('fone').addEventListener('input',function(){var v=this.value,d=v.replace(/\D/g,'');
-  // colou com DDI (+351..., 00351...): troca o país
+$('fone').addEventListener('input',function(e){var v=this.value,d=v.replace(/\D/g,''),alvo=pais,t=e.inputType||'';
+  // apagou só um separador (")", "-", espaço): apaga o dígito antes dele
+  if(t.indexOf('delete')===0&&d===ultimo.replace(/\D/g,'')&&v.length<ultimo.length)d=d.slice(0,-1);
+  // com DDI (+351..., 00351...): acha o país
   if(/^\s*(\+|00)/.test(v)){var raw=v.replace(/^\s*(\+|00)/,'').replace(/\D/g,''),ach=null;
     P.forEach(function(p){if(raw.indexOf(p[2])===0&&(!ach||p[2].length>ach[2].length))ach=p});
-    if(!ach){this.value='+'+raw;if(raw.length>3)ruim('c-fone');return} // ainda digitando o DDI (ou país fora da lista: marca, não trava)
-    if(ach[2]==='1'&&pais[2]==='1')ach=pais;pais=ach;escolhe(ach,false);d=raw.slice(ach[2].length)}
-  poeFone(normaliza(d,pais),pais)});
+    if(!ach){if(raw.length>3){this.value=ultimo;return}this.value='+'+raw;return} // ainda digitando o DDI
+    if(ach[2]==='1'&&pais[2]==='1')ach=pais;alvo=ach;d=raw.slice(ach[2].length)}
+  d=normaliza(d,alvo);
+  if(d.length>max(alvo)){this.value=ultimo;return} // sobrou dígito: não aceita e mantém o que havia
+  if(alvo!==pais){pais=alvo;escolhe(alvo,false)}
+  poeFone(d,pais)});
 
 function fechaSug(){$('sug').hidden=true;$('email').setAttribute('aria-expanded','false');$('email').removeAttribute('aria-activedescendant');sugAtivo=-1}
 function sugere(){var v=$('email').value,a=v.indexOf('@'),ul=$('sug');ul.textContent='';
@@ -266,7 +362,8 @@ $('email').addEventListener('keydown',function(e){var it=$('sug').querySelectorA
   else if((e.key==='Enter'||e.key==='Tab')&&sugAtivo>-1){e.preventDefault();it[sugAtivo].click()}else if(e.key==='Escape')fechaSug()});
 
 $('nome').addEventListener('input',function(){limpa('c-nome')});
-[].forEach.call(document.querySelectorAll('input[name=parcela]'),function(r){r.addEventListener('change',function(){limpa('c-parcela')})});
+[].forEach.call(document.querySelectorAll('input[name=p1]'),function(r){r.addEventListener('change',function(){limpa('c-p1')})});
+[].forEach.call(document.querySelectorAll('input[name=area]'),function(r){r.addEventListener('change',function(){limpa('c-area');if(SIM[r.value])abre_sim(r.value,true)})});
 $('nome').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('fone').focus()}});
 $('fone').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('email').focus()}});
 
@@ -277,30 +374,40 @@ function valida(){var ok=true,primeiro=null;
   var nm=$('nome').value.trim().replace(/\s+/g,' ');if(!/^\S{2,}( \S+)+$/.test(nm)||/\d/.test(nm)){ruim('c-nome');ok=false;primeiro=primeiro||$('nome')}
   if(!foneOk()){ruim('c-fone');ok=false;primeiro=primeiro||$('fone')}
   var em=$('email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){ruim('c-email');ok=false;primeiro=primeiro||$('email')}
-  if(!document.querySelector('input[name=parcela]:checked')){ruim('c-parcela');ok=false;primeiro=primeiro||document.querySelector('input[name=parcela]')}
+  if(!document.querySelector('input[name=area]:checked')){ruim('c-area');ok=false;primeiro=primeiro||document.querySelector('input[name=area]')}
+  if(!document.querySelector('input[name=p1]:checked')){ruim('c-p1');ok=false;primeiro=primeiro||document.querySelector('input[name=p1]')}
   if(primeiro)primeiro.focus();return ok}
 
 var ENVIO=''; // receptor de leads: definir na instalação (a prévia não envia)
 function utm(){var q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){var v=q.get(k);if(v)o[k]=v.slice(0,200)});return o}
-function envia(d){if(window.PREVIA)return Promise.resolve({ok:true,previa:true});
+function envia(d){if(window.PREVIA){window.__envios=(window.__envios||[]).concat([d]);return Promise.resolve({ok:true,previa:true})}
   if(!ENVIO)return Promise.reject(new Error('sem receptor'));
   var c=new AbortController(),t=setTimeout(function(){c.abort()},15000);
   return fetch(ENVIO,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:c.signal,keepalive:true})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.ok!==true)throw new Error('http '+r.status);return j})})
     .finally(function(){clearTimeout(t)})}
 
+var OF_T37='Tese 37',OF_500='R$ 500 por mês sem anúncios',dados=null;
+function push(ev){window.dataLayer.push({event:ev,form_name:'tese37',event_id:sid+':'+ev+':v1'})}
+function mostra(id){['f','fim-p2','fim-sim','fim-nao'].forEach(function(x){$(x).hidden=x!==id});if(id==='fim-sim')agenda();var el=$(id);el.focus({preventScroll:true});
+  $('form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+// 1º envio cria o lead; as respostas seguintes atualizam o mesmo lead (mesmo submission_id)
 $('f').addEventListener('submit',function(e){e.preventDefault();if(enviando)return;$('falha').hidden=true;if(!valida())return;
   enviando=true;$('enviar').disabled=true;
-  var parcela=document.querySelector('input[name=parcela]:checked').value;
-  var d={submission_id:sid,nome:$('nome').value.trim().replace(/\s+/g,' '),telefone:'+'+pais[2]+digitos(),pais:pais[0],email:$('email').value.trim().toLowerCase(),
-    consegue_parcela:parcela,oferta:'tese37',pagina:location.pathname,utm:utm()};
-  envia(d).then(function(r){
-    var ja=null;try{ja=sessionStorage.getItem('t37-lead');sessionStorage.setItem('t37-lead',sid)}catch(_){} // Kiara B2: sem storage não vira falha com o lead já gravado
-    if(!r.previa&&ja!==sid){
-      window.dataLayer.push({event:'generate_lead',form_name:'tese37',event_id:sid+':lead:v1'})}
-    $('f').hidden=true;var fim=parcela==='sim'?$('fim-sim'):$('fim-nao');if(parcela==='sim')agenda();fim.hidden=false;fim.focus();
-    $('form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  var p1=document.querySelector('input[name=p1]:checked').value;
+  dados={submission_id:sid,etapa:'dados',nome:$('nome').value.trim().replace(/\s+/g,' '),telefone:'+'+pais[2]+digitos(),pais:pais[0],email:$('email').value.trim().toLowerCase(),
+    area:document.querySelector('input[name=area]:checked').value,respostas:{p1:p1},oferta:p1==='sim'?OF_T37:'',form_name:'tese37',pagina:location.pathname,utm:utm()};
+  envia(dados).then(function(r){
+    var ja=null;try{ja=sessionStorage.getItem('t37-lead');sessionStorage.setItem('t37-lead',sid)}catch(_){} // sem storage não vira falha com o lead já gravado
+    if(!r.previa&&ja!==sid){window.dataLayer.push({event:'generate_lead',form_name:'tese37',event_id:sid+':lead:v1'});if(p1==='sim')push('lead_qualificado')}
+    mostra(p1==='sim'?'fim-sim':'fim-p2');
   }).catch(function(){$('falha').hidden=false}).finally(function(){enviando=false;$('enviar').disabled=false})});
+function p2(resp){if(enviando)return;enviando=true;$('falha2').hidden=true;$('p2-sim').disabled=$('p2-nao').disabled=true;
+  var d=Object.assign({},dados,{etapa:'p2',respostas:{p1:'nao',p2:resp},oferta:resp==='sim'?OF_500:''});
+  envia(d).then(function(r){dados=d;if(!r.previa)push(resp==='sim'?'lead_qualificado':'lead_desqualificado');mostra(resp==='sim'?'fim-sim':'fim-nao')})
+    .catch(function(){$('falha2').hidden=false}).finally(function(){enviando=false;$('p2-sim').disabled=$('p2-nao').disabled=false})}
+$('p2-sim').addEventListener('click',function(){p2('sim')});
+$('p2-nao').addEventListener('click',function(){p2('nao')});
 
 // atalho: na prévia os horários são só a próxima tela (sem agenda real); na instalação vêm do receptor
 function agenda(){var box=$('dias'),dt=new Date(),n=0,fmt=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long'});box.textContent='';
@@ -310,9 +417,36 @@ function agenda(){var box=$('dias'),dt=new Date(),n=0,fmt=new Intl.DateTimeForma
       bt.addEventListener('click',function(){[].forEach.call(box.querySelectorAll('button'),function(o){o.setAttribute('aria-pressed','false')});bt.setAttribute('aria-pressed','true')});h.appendChild(bt)});
     dia.append(b,h);box.appendChild(dia)}}
 
-// celular: a barra some quando o formulário aparece
-var barra=$('barra');if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(x){barra.classList.toggle('some',x.isIntersecting)})},{threshold:.15}).observe($('form'))}
-barra.querySelector('a').addEventListener('click',function(e){e.preventDefault();$('form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(function(){$('nome').focus({preventScroll:true})},350)});
+// faixa de logos: lista duplicada (cópia escondida do leitor de tela) = volta sem salto; toque pausa
+var tr=document.querySelector('.trilho'),orig=tr.querySelector('.logos'),cp=orig.cloneNode(true);cp.setAttribute('aria-hidden','true');
+[].forEach.call(cp.querySelectorAll('li'),function(li){li.removeAttribute('role');li.removeAttribute('aria-label')});tr.appendChild(cp);
+var fx=$('faixa');fx.addEventListener('pointerdown',function(){fx.classList.add('para')});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){fx.addEventListener(ev,function(){fx.classList.remove('para')})});
+function escala(){var k=matchMedia('(max-width:900px)').matches?.8:1;document.documentElement.style.setProperty('--k',k)}escala();addEventListener('resize',escala);
+
+// simulações por área (copy v6); abre na área marcada no formulário
+var C='c',S='s';
+var SIM={
+'Advocacia':[[C,'Boa noite. Fui desligado do trabalho e fiquei com dúvida sobre as verbas. Vocês atendem isso?'],[S,'Boa noite! O escritório atende casos trabalhistas. Posso saber quando foi o desligamento?'],[C,'Foi no mês passado.'],[S,'Obrigada. Para a análise do caso, há horário quinta às 10h ou sexta às 15h. Algum deles fica bom?'],[C,'Quinta às 10h.'],[S,'Reunião marcada para quinta às 10h. Se tiver os documentos da rescisão, eles ajudam na conversa.']],
+'Contabilidade':[[C,'Oi, quero trocar de contador. Como funciona?'],[S,'Oi! Para entender: qual é o ramo da empresa e o regime de impostos hoje?'],[C,'Comércio, no Simples.'],[S,'Certo. Tenho quarta às 14h ou quinta às 9h. Qual fica melhor?'],[C,'Quarta às 14h.'],[S,'Reunião marcada para quarta às 14h.']],
+'Mentoria':[[C,'Vi a mentoria e queria saber se serve para mim.'],[S,'Que bom ter você aqui. Em que fase está o seu negócio hoje?'],[C,'Já vendo, mas dependo de indicação.'],[S,'E o que você quer mudar primeiro?'],[C,'Ter cliente chegando com mais constância.'],[S,'Vale uma conversa. Terça às 11h fica bom? Se sim, já deixo marcado.']],
+'Consultoria':[[C,'Preciso de ajuda para organizar os processos da empresa.'],[S,'Posso ajudar com o agendamento. Qual área está mais travada hoje?'],[C,'O comercial.'],[S,'Entendi. Há horário segunda às 9h ou terça às 16h. Qual prefere?'],[C,'Segunda às 9h.'],[S,'Sua reunião ficou marcada para segunda às 9h.']],
+'Corretora':[[C,'Quero fazer um seguro para o meu carro.'],[S,'Claro! Qual é o modelo e o ano do carro?'],[C,'Um sedã 2022.'],[S,'O corretor pode falar com você amanhã às 11h ou às 16h. Qual fica bom?'],[C,'Às 16h.'],[S,'Marcado para amanhã às 16h, já com essas informações.']],
+'BPO financeiro':[[C,'Vocês cuidam do contas a pagar e receber?'],[S,'Cuidamos, sim. Como o financeiro é feito hoje aí?'],[C,'Eu mesmo faço, numa planilha.'],[S,'Entendi. Temos quinta às 17h ou sexta às 10h. Qual fica melhor?'],[C,'Quinta às 17h.'],[S,'Reunião marcada para quinta às 17h.']],
+'Consórcio':[[C,'Queria entender o consórcio de imóvel.'],[S,'Claro! Qual valor de crédito você tem em mente?'],[C,'Em torno de 300 mil.'],[S,'O consultor explica as opções na sexta às 10h ou às 15h. Qual prefere?'],[C,'Às 10h.'],[S,'Anotado. Sua reunião está marcada para sexta às 10h.']]};
+var abas=$('abas'),nomes=Object.keys(SIM);
+nomes.forEach(function(n,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='aba-'+i;b.setAttribute('aria-controls','painel');b.textContent=n;
+  b.addEventListener('click',function(){abre_sim(n,true)});abas.appendChild(b)});
+abas.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var bs=[].slice.call(abas.children),i=bs.indexOf(document.activeElement);if(i<0)return;
+  e.preventDefault();var n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.focus();n.click()});
+function abre_sim(n,anima){var box=$('conversa');box.textContent='';box.classList.remove('troca');
+  [].forEach.call(abas.children,function(b){var on=b.textContent===n;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
+    if(on){$('painel').setAttribute('aria-labelledby',b.id);var l=b.offsetLeft-abas.offsetLeft-8;abas.scrollTo({left:l,behavior:'auto'})}});
+  var antes='';SIM[n].forEach(function(m){var d=document.createElement('div');d.className='balao '+(m[0]===S?'eu':'ele');
+    if(m[0]!==antes){var q=document.createElement('small');q.textContent=m[0]===S?'Secretária':'Cliente';d.appendChild(q)}antes=m[0];
+    d.appendChild(document.createTextNode(m[1]));box.appendChild(d)});
+  if(anima){void box.offsetWidth;box.classList.add('troca')}}
+abre_sim(nomes[0],false);
 })();
 </script>
 </body>
