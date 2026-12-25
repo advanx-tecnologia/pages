@@ -531,7 +531,7 @@ function celularBR(v){var d=String(v==null?'':v).split('@')[0].replace(/\D/g,'')
 function digitosCelular(v){var d=String(v==null?'':v).replace(/\D/g,'');if(d.length>11&&d.slice(0,2)==='55')d=d.slice(2);if(d.length>11&&d.charAt(0)==='0')d=d.slice(1);return d.slice(0,11)}
 function mascaraCelular(v){var d=digitosCelular(v);if(!d)return'';if(d.length<3)return'('+d;var p='('+d.slice(0,2)+') ';if(d.length<=7)return p+d.slice(2);return p+d.slice(2,7)+'-'+d.slice(7)}
 
-  var WA='5571981897865',f=d.getElementById('diag'),ok=d.getElementById('ok');
+  var WA='https://wa.advanx.com.br/r',f=d.getElementById('diag'),ok=d.getElementById('ok');
   f.noValidate=true;
   var REGRA={
     nome:function(v){return v.trim().length>=2?'':'Digite o seu nome.'},
@@ -553,7 +553,7 @@ function mascaraCelular(v){var d=digitosCelular(v);if(!d)return'';if(d.length<3)
     var ruins=campos.filter(function(i){return !confere(i)});
     if(ruins.length){ruins[0].focus();return}
     var linhas=['Oi! Quero meu diagnóstico gratuito.'].concat(campos.map(function(i){return {nome:'Nome',whatsapp:'WhatsApp',email:'E-mail'}[i.name]+': '+i.value.trim()}));
-    ok.querySelector('a').href='https://wa.me/'+WA+'?text='+encodeURIComponent(linhas.join('\n'));
+    ok.querySelector('a').href=WA+'?text='+encodeURIComponent(linhas.join('\n'));
     f.hidden=true;ok.hidden=false;ok.querySelector('p').focus();
     var erro=d.getElementById('e-envio');erro.hidden=true;
     var r={};campos.forEach(function(i){r[i.name]=i.value.trim()});

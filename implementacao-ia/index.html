@@ -576,7 +576,7 @@ function celularBR(v){var d=String(v==null?'':v).split('@')[0].replace(/\D/g,'')
 function digitosCelular(v){var d=String(v==null?'':v).replace(/\D/g,'');if(d.length>11&&d.slice(0,2)==='55')d=d.slice(2);if(d.length>11&&d.charAt(0)==='0')d=d.slice(1);return d.slice(0,11)}
 function mascaraCelular(v){var d=digitosCelular(v);if(!d)return'';if(d.length<3)return'('+d;var p='('+d.slice(0,2)+') ';if(d.length<=7)return p+d.slice(2);return p+d.slice(2,7)+'-'+d.slice(7)}
 
-  var WA='5571981897865',f=d.getElementById('diag'),ok=d.getElementById('ok'),linhas=['Oi! Quero meu diagnóstico gratuito.'];
+  var WA='https://wa.advanx.com.br/r',f=d.getElementById('diag'),ok=d.getElementById('ok'),linhas=['Oi! Quero meu diagnóstico gratuito.'];
   f.noValidate=true;
   // agenda depois do lead (mesmo fluxo do quiz: /quiz/slots e /quiz/book, Bearer = SID da aba)
   function api(rota,corpo){
@@ -590,7 +590,7 @@ function mascaraCelular(v){var d=digitosCelular(v);if(!d)return'';if(d.length<3)
   function quando(iso){return fmt(new Date(iso).toLocaleDateString('sv-SE',{timeZone:TZ}),{weekday:'long',day:'numeric',month:'long'})+', às '+hora(iso)}
   function final(q){
     travar('final');f.hidden=true;ag.hidden=true;ok.hidden=false;
-    ok.querySelector('a').href='https://wa.me/'+WA+'?text='+encodeURIComponent((q?linhas.concat('Horário: '+q):linhas).join('\n'));
+    ok.querySelector('a').href=WA+'?text='+encodeURIComponent((q?linhas.concat('Horário: '+q):linhas).join('\n'));
     var p=ok.querySelector('p');p.textContent=(q?'Diagnóstico marcado para '+q+'. ':'')+'Falta um passo: envie seus dados pelo WhatsApp.';p.focus();
   }
   // sem horário livre ou agenda fora: final sem horário (o WhatsApp confirma)

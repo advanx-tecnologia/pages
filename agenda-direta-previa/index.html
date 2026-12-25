@@ -474,7 +474,7 @@ function valida(){var ok=true,primeiro=null;
 
 var ENVIO='https://cs.advanx.com.br/api/agenda-direta/'; // receptor do pacote p30 (sem instalar); a prévia nunca chama
 // WhatsApp comercial que recebe a mensagem pronta depois de marcar. Número e texto: confirmar com o Rafael antes de publicar.
-var WA='5571996888885';function textoWa(q){return 'Oi! Acabei de marcar minha reunião para '+fmtDia.format(q)+', às '+fmtHora.format(q)+'.'}
+var WA='https://wa.advanx.com.br/r';function textoWa(q){return 'Oi! Acabei de marcar minha reunião para '+fmtDia.format(q)+', às '+fmtHora.format(q)+'.'}
 function utm(){var q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){var v=q.get(k);if(v)o[k]=v.slice(0,200)});
   // cookies do Meta (_fbp/_fbc) para o evento do servidor casar com o do navegador; sem _fbc, monta pelo fbclid
   ['_fbp','_fbc'].forEach(function(k){var m=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]{1,200})'));if(m)o[k.slice(1)]=m[1]});if(!o.fbc&&o.fbclid)o.fbc='fb.1.'+Date.now()+'.'+o.fbclid;return o}
@@ -530,8 +530,8 @@ $('marcar').addEventListener('click',function(){if(enviando||!escolha)return;env
   api('book',{submission_id:sid,start:escolha}).then(function(r){marcado=true;var q=new Date(r.start||escolha);
     $('ag-tit').textContent='Reunião marcada para '+fmtDia.format(q)+', às '+fmtHora.format(q)+'.';
     var p=document.createElement('p');p.textContent='O convite com o link chega no seu e-mail. Para confirmar, mande a mensagem pronta no WhatsApp.';
-    var a=document.createElement('a');a.className='enviar';a.id='wa';a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(textoWa(q));a.textContent='CONFIRMAR NO WHATSAPP →';
-    $('dias').textContent='';$('dias').append(p,a);$('marcar').hidden=true;$('fim-sim').focus({preventScroll:true});
+    var a=document.createElement('a');a.className='enviar';a.id='wa';a.href=WA+'?text='+encodeURIComponent(textoWa(q));a.textContent='CONFIRMAR NO WHATSAPP →';
+    $('dias').textContent='';$('dias').append(p,a);$('marcar').hidden=true;$('fim-sim').focus({preventScroll:true});$('form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
     if(!r.previa){push('schedule');setTimeout(function(){location.href=a.href},1500)}}) // schedule = gatilho do GTM (Meta Schedule); a prévia não dispara nem sai da página
     .catch(function(e){if(e.status===409&&/ocupado/.test(e.msg)){agenda();aviso3(e.msg)}else aviso3(e.msg||'Não foi possível confirmar agora. Tente de novo.')})
     .finally(function(){enviando=false;$('marcar').disabled=false})});
