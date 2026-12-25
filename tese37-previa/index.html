@@ -117,6 +117,7 @@ h1 .l2{display:block;color:var(--destaque);margin-top:.28em}
 
 .enviar{display:flex;align-items:center;justify-content:center;width:100%;height:60px;border:0;border-radius:999px;background:var(--botao);color:var(--botao-tx);font-size:18px;font-weight:600;letter-spacing:.02em;transition:transform .16s var(--ease),opacity .16s var(--ease)}
 .enviar:active{transform:scale(.98)}
+a.enviar{text-decoration:none;margin-top:16px}
 .enviar[disabled],.opcoes button[disabled]{opacity:.6;cursor:progress}
 .priv{font-size:12.5px;color:var(--tx-50);text-align:center;margin:12px 0 0}
 .falha{font-size:14px;color:var(--erro);text-align:center;margin:10px 0 0}
@@ -302,11 +303,14 @@ var min=function(p){return p[4]||max(p)};
 function formata(dig,p){var m=p[3],o='',i=0;for(var k=0;k<m.length&&i<dig.length;k++){if(/\d/.test(m[k]))o+=dig[i++];else o+=m[k]}return o}
 function digitos(){return $('fone').value.replace(/\D/g,'')}
 function foneOk(){var d=digitos(),p=pais;if(d.length<min(p)||d.length>max(p))return false;if(p[0]==='br')return /^[1-9][1-9]9\d{8}$/.test(d);if(p[2]==='1')return /^[2-9]/.test(d);return true}
-// tira o 0 de tronco (menos Itália) e o DDI repetido
-function normaliza(d,p){if(p[0]!=='it')d=d.replace(/^0+/,'');if(d.length===max(p)+p[2].length&&d.indexOf(p[2])===0)d=d.slice(p[2].length);return d}
+// tira o 0 de tronco (menos Itália) e o DDI repetido (país de tamanho variável: sobra entre o mínimo e o máximo; Kiara P1, Baixa 4)
+function normaliza(d,p){if(p[0]!=='it')d=d.replace(/^0+/,'');if(d.length>max(p)&&d.indexOf(p[2])===0&&d.length-p[2].length>=min(p))d=d.slice(p[2].length);return d}
+// colado sem "+" e maior que o país escolhido: acha o país pelo DDI se o resto tiver o tamanho dele (Kiara P1, Baixa 3)
+function paisDoColado(d){var a=null;P.forEach(function(p){var r=d.length-p[2].length;if(d.indexOf(p[2])===0&&r>=min(p)&&r<=max(p)&&(!a||p[2].length>a[2].length))a=p});return a}
+var MSG_FONE='Confira o número com DDD';function avisoFone(t){$('e-fone').textContent=t||MSG_FONE}
 var ultimo=''; // último valor aceito: dígito além do tamanho do país não entra, nem digitado nem colado
 var recusado=false; // dígito a mais recusado: segura o envio até a pessoa mexer no número (Kiara, Média P1)
-function poeFone(d,p){var f=$('fone');recusado=false;if(d.length>max(p)){f.value=d;ruim('c-fone')}else{f.value=formata(d,p);limpa('c-fone')}ultimo=f.value}
+function poeFone(d,p){var f=$('fone');recusado=false;avisoFone();if(d.length>max(p)){f.value=d;ruim('c-fone')}else{f.value=formata(d,p);limpa('c-fone')}ultimo=f.value}
 
 function escolhe(p,foco){pais=p;$('pais-img').src='a/flags/'+p[0]+'.png';$('pais-ddi').textContent='+'+p[2];$('pais').setAttribute('aria-label','País: '+p[1]+' +'+p[2]);
   var rf=p[0]==='br'?'Seu WhatsApp com DDD':'Seu WhatsApp';$('fone').placeholder=rf;$('fone').setAttribute('aria-label',rf);poeFone(normaliza(digitos(),p),p);fecha();if(foco)$('fone').focus()}
@@ -339,9 +343,10 @@ $('fone').addEventListener('input',function(e){var v=this.value,d=v.replace(/\D/
     if(!ach){if(raw.length>3){this.value=ultimo;return}this.value='+'+raw;return} // ainda digitando o DDI
     if(ach[2]==='1'&&pais[2]==='1')ach=pais;alvo=ach;d=raw.slice(ach[2].length)}
   d=normaliza(d,alvo);
+  if(t==='insertFromPaste'&&d.length>max(alvo)){var cp=paisDoColado(d);if(cp){alvo=cp;d=d.slice(cp[2].length)}}
   if(d.length>max(alvo)){ // DDI digitado sem "+": aceita até max+DDI, marcado como erro, e o normaliza tira o DDI no último dígito
     if(d.indexOf(alvo[2])===0&&d.length<max(alvo)+alvo[2].length){if(alvo!==pais){pais=alvo;escolhe(alvo,false)}poeFone(d,alvo);return}
-    this.value=ultimo;recusado=true;ruim('c-fone');return} // sobrou dígito: não aceita, mantém o que havia e avisa
+    this.value=ultimo;recusado=true;avisoFone('Sobrou um dígito. Confira o número.');ruim('c-fone');return} // sobrou dígito: não aceita, mantém o que havia e avisa
   if(alvo!==pais){pais=alvo;escolhe(alvo,false)}
   poeFone(d,pais)});
 
@@ -377,8 +382,12 @@ function valida(){var ok=true,primeiro=null;
   if(!document.querySelector('input[name=p1]:checked')){ruim('c-p1');ok=false;primeiro=primeiro||document.querySelector('input[name=p1]')}
   if(primeiro)primeiro.focus();return ok}
 
-var ENVIO='https://cs.advanx.com.br/api/implementacao-ia/tese37/'; // receptor do pacote p30 r3 (sem instalar); a prévia nunca chama
-function utm(){var q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){var v=q.get(k);if(v)o[k]=v.slice(0,200)});return o}
+var ENVIO='https://cs.advanx.com.br/api/agenda-direta/'; // receptor do pacote p30 (sem instalar); a prévia nunca chama
+// WhatsApp comercial que recebe a mensagem pronta depois de marcar. Número e texto: confirmar com o Rafael antes de publicar.
+var WA='5571996888885';function textoWa(q){return 'Oi! Acabei de marcar minha reunião para '+fmtDia.format(q)+', às '+fmtHora.format(q)+'.'}
+function utm(){var q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){var v=q.get(k);if(v)o[k]=v.slice(0,200)});
+  // cookies do Meta (_fbp/_fbc) para o evento do servidor casar com o do navegador; sem _fbc, monta pelo fbclid
+  ['_fbp','_fbc'].forEach(function(k){var m=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]{1,200})'));if(m)o[k.slice(1)]=m[1]});if(!o.fbc&&o.fbclid)o.fbc='fb.1.'+Date.now()+'.'+o.fbclid;return o}
 // rota 'lead' (POST, submission_id no corpo), 'slots' (GET) e 'book' (POST): a sessão é o sid. Prévia: só registra em window.__envios.
 function api(rota,d){if(window.PREVIA){window.__envios=(window.__envios||[]).concat([Object.assign({rota:rota},d||{})]);return Promise.resolve({ok:true,previa:true})}
   var c=new AbortController(),t=setTimeout(function(){c.abort()},20000),h=d?{'Content-Type':'application/json'}:{'Authorization':'Bearer '+sid};
@@ -430,7 +439,10 @@ function agenda(){if(marcado)return;var box=$('dias');box.textContent='Carregand
 $('marcar').addEventListener('click',function(){if(enviando||!escolha)return;enviando=true;$('marcar').disabled=true;$('falha3').hidden=true;
   api('book',{submission_id:sid,start:escolha}).then(function(r){marcado=true;var q=new Date(r.start||escolha);
     $('ag-tit').textContent='Reunião marcada para '+fmtDia.format(q)+', às '+fmtHora.format(q)+'.';
-    var p=document.createElement('p');p.textContent='O convite com o link chega no seu e-mail. Até lá!';$('dias').textContent='';$('dias').appendChild(p);$('marcar').hidden=true;$('fim-sim').focus({preventScroll:true})})
+    var p=document.createElement('p');p.textContent='O convite com o link chega no seu e-mail. Para confirmar, mande a mensagem pronta no WhatsApp.';
+    var a=document.createElement('a');a.className='enviar';a.id='wa';a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(textoWa(q));a.textContent='CONFIRMAR NO WHATSAPP →';
+    $('dias').textContent='';$('dias').append(p,a);$('marcar').hidden=true;$('fim-sim').focus({preventScroll:true});
+    if(!r.previa){push('schedule');setTimeout(function(){location.href=a.href},1500)}}) // schedule = gatilho do GTM (Meta Schedule); a prévia não dispara nem sai da página
     .catch(function(e){if(e.status===409&&/ocupado/.test(e.msg)){agenda();aviso3(e.msg)}else aviso3(e.msg||'Não foi possível confirmar agora. Tente de novo.')})
     .finally(function(){enviando=false;$('marcar').disabled=false})});
 
