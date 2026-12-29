@@ -104,21 +104,52 @@
   };
   TXT = TXT[lang] || TXT.pt;
 
-  var q = new URLSearchParams(location.search);
   var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
-  function tem() { return UTM.some(function (k) { return q.get(k); }); }
-  if (!tem()) {
-    try { // segundo artigo da mesma visita: o endereço já não traz as UTMs
-      var salvo = JSON.parse(sessionStorage.getItem('advanx_blog_attribution_v1') || '{}') || {};
-      UTM.concat('fbclid', 'gclid').forEach(function (k) { if (!q.get(k) && typeof salvo[k] === 'string') q.set(k, salvo[k]); });
-    } catch (_) {}
-  }
-  var temUtm = tem();
+  /* E6-b: origem do anúncio (ids, placement, _fbp e URL limpa). Mesmos formatos e caminhos do receptor (receber-lead/lib.ts). Só valor válido vira chave; qualquer falha devolve o que deu, nunca impede o envio. Texto igual em todas as páginas. */
+  function origemAnuncio(){
+    var o={},ID=/^\d{5,30}$/,PL=/^(audience_network_(classic|rewarded_video)|facebook_(feed|instream|marketplace|right_column)|instagram_(feed|stories)|messenger_(inbox|sponsored_messages)|threads_stream|facebook_(reels|stories|search|(desktop|mobile)_(feed|reels|right_column))|instagram_(reels|explore|explore_grid_home|search|profile_feed)|messenger_(home|stories))$/i;
+    try{
+      var q=new URLSearchParams(location.search),g=function(k){return (q.get(k)||'').trim()},limpa=new URLSearchParams();
+      ['campaign_id','adset_id','ad_id'].forEach(function(k){var v=g(k);if(ID.test(v)){o[k]=v;limpa.set(k,v)}}); // id só pelo parâmetro próprio, nunca pelo texto das UTMs
+      [g('placement'),g('utm_placement'),g('utm_term')].some(function(v){if(!PL.test(v))return false;o.placement=v;return true});
+      if(PL.test(g('placement')))limpa.set('placement',g('placement'));
+      if(/^https:\/\/((www|form|blog)\.)?advanx\.com\.br$/.test(location.origin)){
+        var c=location.pathname,s=limpa.toString();
+        c=['/advanx-ia-advogados-14-dias/','/agenda-direta/','/bio/','/blog/','/diagnostico-ia/','/implementacao-de-ia/','/implementacao-ia/','/quiz-implementacao-ia/','/6-a-12-em-37d-black/','/advogado37d/','/diagnostico-advanx-ia/'].filter(function(x){return c===x||c+'/'===x||c===x+'index.html'})[0]||(c.indexOf('/blog/')===0?'/blog/':'/');
+        o.pagina_url=location.origin+c+(s&&'?'+s)}
+    }catch(e){}
+    try{var m=/(?:^|; )_fbp=(fb\.\d{1,2}\.\d{10,13}\.\d{1,20}(?:\.[\w-]{1,20})?)(?:;|$)/.exec(document.cookie);if(m)o.fbp=m[1]}catch(e){}
+    return o}
+  /* E6-b: registro único da chegada: UTMs, ids e placement gravados e lidos juntos, numa chave só. Texto igual em unified-lead-form.js e post-ux.js.
+     Visita nova = a URL traz utm_source ou utm_campaign com valor, algum campaign_id, adset_id ou ad_id (mesmo vazio ou "{{ad.id}}"), ou um clique (fbclid, gclid, gbraid, wbraid) diferente do guardado. Ela troca o registro inteiro: nada da visita anterior completa a nova.
+     O resto (utm_* vazio; utm_medium, utm_content, utm_term ou placement sozinhos) é navegação interna: o registro fica como está.
+     O texto guardado termina com um espaço. A versão antiga destes scripts relê e regrava o JSON ao abrir a página, e o espaço some: aí ela pode ter passado por outra campanha, então os ids não valem, nem o "|id" no fim das UTMs. */
+  function registro(){
+    var CHAVE='advanx_blog_attribution_v1',CLIQUES=['fbclid','gclid','gbraid','wbraid'],UTMS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].concat(CLIQUES),ANUNCIO=['campaign_id','adset_id','ad_id','placement'];
+    var q=new URLSearchParams(location.search),r={utm:{},ids:{}},g={},cru='',o;
+    function v(k){return (q.get(k)||'').trim().replace(/\s+/g,' ')}
+    function semId(x){return x.replace(/\s*\|\d*$/,'')}
+    function pessoal(x){return /[^\s@]+@[^\s@]+\.[^\s@]+/.test(x)||/^(\+|00)?(55)?0?[1-9]{2}9\d{8}$/.test(x.replace(/[\s().-]/g,''))} // e-mail ou celular na UTM: não guarda
+    try{cru=sessionStorage.getItem(CHAVE)||'';g=JSON.parse(cru||'{}')||{}}catch(e){}
+    var nova=v('utm_source')||v('utm_campaign')||['campaign_id','adset_id','ad_id'].some(function(k){return q.has(k)})||CLIQUES.some(function(k){return v(k)&&v(k).slice(0,300)!==g[k]});
+    if(!nova&&(g.anuncio||UTMS.some(function(k){return g[k]}))){
+      var inteiro=/ $/.test(cru);o=g.anuncio||{};
+      UTMS.forEach(function(k){if(typeof g[k]==='string'&&g[k])r.utm[k]=inteiro||CLIQUES.indexOf(k)>=0?g[k]:semId(g[k])});
+      if(inteiro)ANUNCIO.forEach(function(k){if(typeof o[k]==='string')r.ids[k]=o[k]});
+      return r}
+    UTMS.forEach(function(k){var x=v(k);if(x&&!pessoal(x))r.utm[k]=x.length>300?semId(x.slice(0,300)):x}); // cortada: um id pela metade é outro id
+    o=origemAnuncio();ANUNCIO.forEach(function(k){if(o[k])r.ids[k]=o[k]});
+    try{sessionStorage.setItem(CHAVE,JSON.stringify(Object.assign({},r.utm,{anuncio:r.ids}))+' ')}catch(e){}
+    return r}
+  // Tudo que o botão leva vem do registro: UTMs, clique e ids são sempre da mesma visita.
+  var reg = registro(), temUtm = UTM.some(function (k) { return reg.utm[k]; });
+  function corta(v) { v = v || ''; return v.length > 250 ? v.slice(0, 250).replace(/\s*\|\d*$/, '') : v; } // id cortado pela metade é outro id
   function link(pos) {
     var u = new URL('https://advanx.com.br/implementacao-de-ia/');
-    if (temUtm) UTM.forEach(function (k) { var v = (q.get(k) || '').slice(0, 250); if (v) u.searchParams.set(k, v); });
+    if (temUtm) UTM.forEach(function (k) { var v = corta(reg.utm[k]); if (v) u.searchParams.set(k, v); });
     else { u.searchParams.set('utm_source', 'blog'); u.searchParams.set('utm_medium', 'artigo'); u.searchParams.set('utm_campaign', slug); u.searchParams.set('utm_content', pos); }
-    ['fbclid', 'gclid'].forEach(function (k) { var v = (q.get(k) || '').slice(0, 250); if (v) u.searchParams.set(k, v); });
+    ['fbclid', 'gclid'].forEach(function (k) { var v = corta(reg.utm[k]); if (v) u.searchParams.set(k, v); });
+    ['campaign_id', 'adset_id', 'ad_id', 'placement'].forEach(function (k) { if (reg.ids[k]) u.searchParams.set(k, reg.ids[k]); });
     return u.href;
   }
   function botao(pos, classe, texto) {
