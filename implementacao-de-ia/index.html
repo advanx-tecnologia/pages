@@ -1305,13 +1305,11 @@ function vai(k,foco){
   volta.style.display=k?'block':'none'; erro.textContent='';
   if(foco) $('input',etapas[k]).focus({preventScroll:true});
 }
-/* envio: grava no banco "Advanx gestão" (edge receber-lead) e no CRM (entrada "Implementação de IA - Formulário de diagnóstico"),
-   os dois juntos; espera até 2,5 s pelo CRM e 6 s pelo gestão (é ele que confirma o lead) e vai para o WhatsApp de qualquer jeito. keepalive termina o envio após a troca de página.
-   No CRM o external_id é o telefone: reenviar (mesmo após recarregar) devolve o mesmo lead, igual ao gestão, que junta por telefone. */
+/* envio: porta única de cadastros (o nosso banco); espera até 6 s e vai para o WhatsApp de qualquer jeito. keepalive termina o envio
+   após a troca de página. Cópia para outro sistema sai do motor, nunca daqui. */
 // 22/12: banco oficial primeiro (4 s); GESTAO (edge antiga) fica de reserva. Mesmo corpo e submission_id: não duplica.
 const NOVO='https://cs.advanx.com.br/leads/formulario';
 const GESTAO='https://rbhdpchaawbclzjcwkoe.supabase.co/functions/v1/receber-lead';
-const CRM='https://crm.advanx.com.br/api/v1/webhooks/in/keXoQVJleNeXqNqmWPZ_NWKIeH4aZteO';
 const WA='https://wa.advanx.com.br/r', ORIGEM='LP Implementação de IA (Valente)';
 const ids={}, novoId=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
 function falhou(destino,codigo){ // só destino e código: nunca dado pessoal no console
@@ -1366,18 +1364,13 @@ function envia(){
   const o=origemAnuncio();['campaign_id','adset_id','ad_id'].forEach(k=>{if(!q.get(k))delete o[k]});
   const g=comOrigem({formulario:ORIGEM,submission_id:sid,...d,telefone:'+'+d.telefone,...utm,site_extra:val('site_extra'),
     fbclid:q.get('fbclid')||undefined,gclid:q.get('gclid')||undefined,respostas:{pagina:location.origin+location.pathname,faixa:fx.value}},32768,0,o);
-  const c=new URLSearchParams({external_id:'lp-implementacao-ia:'+d.telefone,nome:d.nome,telefone:'+'+d.telefone,email:d.email,
-    instagram_pessoal:'@'+d.instagram,faturamento_mensal:d.faturamento,...utm});
   const corte=ms=>AbortSignal.timeout?AbortSignal.timeout(ms):undefined;
   if(g.site_extra) return Promise.resolve(); // robô (honeypot): não grava nada, só segue para o WhatsApp
   const post=(url,ms)=>fetch(url,{method:'POST',keepalive:true,credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(g),signal:corte(ms)});
   // rede, tempo, 429 ou 5xx no banco oficial: reserva. 400/413 = dado recusado, não repete.
   const p1=post(NOVO,4000).then(r=>r.ok||r.status===400||r.status===413?r:post(GESTAO,10000),()=>post(GESTAO,10000))
     .then(r=>r.json().catch(()=>({})).then(j=>{if(r.ok&&j.ok===true)return contaLead(sid);falhou('gestao',r.status+(j.erro?' '+j.erro:''))}),e=>falhou('gestao',e&&e.name||'rede'));
-  // o webhook do CRM não libera CORS: no-cors só acusa falha de rede (status fica opaco)
-  const p2=fetch(CRM,{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',body:c,signal:corte(10000)})
-    .catch(e=>falhou('crm',e&&e.name||'rede'));
-  return Promise.all([Promise.race([p1,espera(6000)]),Promise.race([p2,espera(2500)])]);
+  return Promise.race([p1,espera(6000)]);
 }
 form.addEventListener('submit',ev=>{ev.preventDefault();
   if(form.classList.contains('pronto')) return;
